@@ -15,7 +15,8 @@ export class TitleScene {
     this.glints = this.glints.filter(gl => (gl.t += dt) < 0.4);
     if (!this.menu) {
       if (input.pressed('start') || input.pressed('a')) {
-        if (this.t < 3) this.t = 3.2; else if (this.t > ATTRACT_AT) this.t = 3.2; else { this.menu = true; this.g.audio.sfx('confirm'); }
+        if (this.t < 3.2) { this.t = 3.2; this.lampsOn = true; }   // one press skips the intro and opens the menu
+        this.menu = true; this.g.audio.sfx('confirm');
       }
       return;
     }

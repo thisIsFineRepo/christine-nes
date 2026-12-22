@@ -27,6 +27,7 @@ export class Input {
     this.storage = storage;
     this.keys = this.load(); LABELS.keys = this.keys;
     this.down = new Set();
+    this.tapped = new Set();   // keys pressed since the last poll: a tap shorter than a frame still counts
     this.state = {}; this.prev = {};
     for (const b of BUTTONS) { this.state[b] = false; this.prev[b] = false; }
     this.devPressed = new Set();
@@ -38,7 +39,7 @@ export class Input {
   attach(target) {
     target.addEventListener('keydown', e => {
       if (!this.down.has(e.code)) this.devPressed.add(e.code);
-      this.down.add(e.code); LABELS.mode = 'keys';
+      this.down.add(e.code); this.tapped.add(e.code); LABELS.mode = 'keys';
       if (Object.values(this.keys).flat().includes(e.code)) e.preventDefault();
     });
     target.addEventListener('keyup', e => this.down.delete(e.code));
@@ -47,7 +48,8 @@ export class Input {
   poll(gamepads = globalThis.navigator?.getGamepads?.() || []) {
     for (const b of BUTTONS) this.prev[b] = this.state[b];
     const s = {};
-    for (const b of BUTTONS) s[b] = this.keys[b].some(k => this.down.has(k));
+    for (const b of BUTTONS) s[b] = this.keys[b].some(k => this.down.has(k) || this.tapped.has(k));
+    this.tapped.clear();
     this.axis = { x: (s.right ? 1 : 0) - (s.left ? 1 : 0), y: (s.down ? 1 : 0) - (s.up ? 1 : 0) };
     for (const gp of gamepads) {
       if (!gp) continue;

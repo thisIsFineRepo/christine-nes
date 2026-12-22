@@ -329,5 +329,27 @@ t('epilogue: the press, the last image, credits that fit and name the film cast'
   assert(E.press_secs >= 3, 'the press takes long enough to feel');
 });
 
+t('input: a tap shorter than one frame still registers as a press', () => {
+  const ev = {}; const target = { addEventListener: (n, f) => { ev[n] = f; } };
+  const inp = new Input(memStore()); inp.attach(target);
+  ev.keydown({ code: 'Escape', preventDefault() {} }); ev.keyup({ code: 'Escape' });
+  inp.poll([]); assert(inp.pressed('start'), 'START seen on the next frame');
+  inp.poll([]); assert(!inp.held('start'), 'and released on the one after');
+});
+
+await (async () => {
+  const { TitleScene } = await import('../src/scenes/title.js');
+  t('title: pressing START or A opens the menu, at any time after the intro', () => {
+    for (const btn of ['start', 'a']) for (const at of [0.2, 3.5, 12, 60]) {
+      const started = [], sfx = { sfx() {}, play() {} };
+      const g = { audio: sfx, progress: () => null, startPrologue: () => started.push('new') };
+      const sc = new TitleScene(g); sc.enter(); sc.t = at;
+      const press = b => ({ pressed: x => x === b, held: () => false });
+      sc.update(1 / 60, press(btn)); assert(sc.menu, `${btn} at ${at}s opens the menu`);
+      sc.update(1 / 60, press(btn)); assert(started[0] === 'new', `${btn} again starts a new game`);
+    }
+  });
+})();
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
