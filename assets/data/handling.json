@@ -1,0 +1,13 @@
+{
+  "christine": {
+    "accel": 118, "brake": 230, "reverseAccel": 80, "maxSpeed": 156, "maxReverse": 48,
+    "turnRate": 2.5, "turnAtLowSpeed": 14, "turnFalloff": 0.004,
+    "grip": 7.0, "drag": 0.32, "rollingDrag": 22, "restitution": 0.25,
+    "collider": { "length": 46, "width": 18 },
+    "damageSteerPull": 0.22, "substepPx": 3
+  },
+  "regen": { "rate": 0.30, "cost": 0.26, "recharge": 0.035, "maxSpeed": 6, "minCharge": 0.03, "settleLinger": 0.6 },
+  "damage": { "minImpact": 16, "impactScale": 0.0055, "stages": { "light": 0.12, "damaged": 0.4, "mangled": 0.72 } },
+  "camera": { "lookahead": 0.38, "maxLookahead": 52, "smoothing": 6.5 },
+  "van": { "restitution": 0.3, "pauseAfterHit": 1.2 }
+}

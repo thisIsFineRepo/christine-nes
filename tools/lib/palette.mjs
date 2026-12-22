@@ -1,0 +1,87 @@
+// CHRISTINE master palette, built on the art bible's suggested colors (ART-BIBLE.md). NES-inspired restraint.
+export const P = {
+  ink: '#07080f',
+  night: '#11152a',
+  indigo: '#1b2142',
+  slate: '#2c3556',
+  steel: '#55617e',
+  steelL: '#8592a8',
+  pale: '#b9c4d2',
+  snow: '#e6edf2',
+  white: '#fbfcf6',
+
+  // Christine: Fury red body (art bible #6D1425 / #B52832 / #E35042)
+  furyK: '#2e0812',
+  furyD: '#6d1425',
+  fury: '#b52832',
+  furyL: '#e35042',
+  furyH: '#f4917a',
+  // white roof (warm ivory #EEE7D4)
+  ivory: '#eee7d4',
+  ivoryS: '#bdb49e',
+  ivoryD: '#7d7564',
+  // silver side band / fin insert
+  insertD: '#6f7887',
+  insert: '#aab3bb',
+  insertL: '#dde2e2',
+  // chrome (kept intentionally dim, per art direction)
+  chromeD: '#3d4658',
+  chrome: '#8c97a8',
+  chromeL: '#d6dde4',
+  // glass
+  glassK: '#0b1326',
+  glass: '#1c2d4f',
+  glassL: '#4f73a0',
+  glassH: '#a9c7e3',
+  // lamps
+  lamp: '#fff3c2',
+  lampM: '#f1d27e',
+  lampD: '#6d6243',
+  tail: '#d8402e',
+  tailD: '#6e1c18',
+  // tyres
+  tire: '#101014',
+  tireL: '#2b2b33',
+  wall: '#e4e1d4',
+  // regeneration: metal under strain, sheen returning
+  strainH: '#fff3e2',
+  strain: '#ffab8a',
+  // neglect / primer / rust
+  rustD: '#4a2616',
+  rust: '#86482a',
+  rustL: '#b36a3c',
+  primer: '#7c7f78',
+  primerD: '#53564f',
+  // oxidized red (as found at LeBay's)
+  dullD: '#43191b',
+  dull: '#74352f',
+  dullL: '#9a5b4c',
+
+  // environment
+  amberD: '#6e4618',
+  amber: '#d0913a',
+  amberL: '#f3c66e',
+  brickD: '#3b1f1c',
+  brick: '#6a3a2c',
+  concreteD: '#34363b',
+  concrete: '#5c5b57',
+  concreteL: '#87847a',
+  oil: '#1b1b20',
+  woodD: '#3a2416',
+  wood: '#6b4528',
+  woodL: '#9c6a3e',
+  redD: '#5a1416',
+  red: '#a8282a',
+  redL: '#dd5a3e',
+  olive: '#4f5a2e',
+  oliveL: '#7c8a46',
+  asphalt: '#262a33',
+  asphaltL: '#363b47',
+  line: '#c9b46a',
+  pine: '#0f2a26',
+  pineL: '#1f4a3e',
+  skin: '#e2a982',
+  skinL: '#f2c9a4',
+  skinS: '#b97a5a',
+  skinD: '#7d4a38',
+};

@@ -1,0 +1,96 @@
+{
+ "id": "chapter8",
+ "card": [
+  "CHAPTER 8",
+  "DARNELL'S",
+  "FINAL SHOWDOWN"
+ ],
+ "night_card": [
+  "THE NEXT NIGHT",
+  "DARNELL'S AUTO WRECKING, CLOSED"
+ ],
+ "leigh": {
+  "walk": 56,
+  "idle": 1.7,
+  "aim": 1.1,
+  "speed": 250,
+  "ends": [
+   92,
+   432
+  ],
+  "switch_secs": 1.1,
+  "stun": 1.0
+ },
+ "loader": {
+  "speed": 38,
+  "hp": 6,
+  "slam_secs": 0.5,
+  "drop_from": 0.5,
+  "restart_secs": 2.0,
+  "restart_hp": 3
+ },
+ "her": {
+  "idle": 0.9,
+  "aim": 1.0,
+  "speed": 220,
+  "hit_damage": 0.12,
+  "glance_damage": 0.04,
+  "mend_at": 0.4,
+  "mend_secs": [
+   4.2,
+   3.4,
+   2.8,
+   2.4
+  ],
+  "mend_heal": 0.4,
+  "interrupt_damage": 0.18,
+  "home_gap": 200,
+  "crush_secs": 2.4,
+  "again_aim": 0.45,
+  "again_back": 60
+ },
+ "shouts": {
+  "aim": [
+   "leigh",
+   "HER LIGHTS, DENNIS! SHE'S COMING!"
+  ],
+  "crushed": [
+   "leigh",
+   "YOU HURT HER! DO IT AGAIN!"
+  ],
+  "rammed": [
+   "leigh",
+   "DROP THE BUCKET AS SHE HITS!"
+  ],
+  "mend": [
+   "leigh",
+   "SHE'S FIXING HERSELF! STOP HER!"
+  ],
+  "interrupt": [
+   "dennis",
+   "NOT THIS TIME."
+  ],
+  "mended": [
+   "leigh",
+   "SHE'S WHOLE AGAIN..."
+  ],
+  "stall": [
+   "leigh",
+   "IT STALLED! DENNIS, START IT!"
+  ],
+  "beaten": [
+   "leigh",
+   "SHE'S DOWN! FINISH IT!"
+  ],
+  "double": [
+   "leigh",
+   "TWO HORNS! SHE'LL HIT TWICE!"
+  ]
+ },
+ "end_card": [
+  "END OF CHAPTER 8",
+  "SHE STOPPED MOVING.",
+  "",
+  "NEXT: EPILOGUE"
+ ]
+}

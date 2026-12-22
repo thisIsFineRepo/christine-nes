@@ -1,0 +1,1471 @@
+{
+ "notes": "Newly written lines in the characters' voices. No film dialogue is reproduced.",
+ "speakers": {
+  "arnie": {
+   "name": "ARNIE",
+   "portrait": {
+    "early": "arnie_early_portrait",
+    "late": "arnie_transformed_portrait",
+    "mid": "arnie_mid_portrait"
+   }
+  },
+  "darnell": {
+   "name": "DARNELL",
+   "portrait": "darnell_portrait"
+  },
+  "dennis": {
+   "name": "DENNIS",
+   "portrait": "dennis_portrait"
+  },
+  "leigh": {
+   "name": "LEIGH",
+   "portrait": "leigh_portrait"
+  },
+  "radio": {
+   "name": "AM RADIO",
+   "portrait": null
+  },
+  "none": {
+   "name": "",
+   "portrait": null
+  },
+  "lebay": {
+   "name": "LEBAY",
+   "portrait": "lebay_portrait"
+  },
+  "buddy": {
+   "name": "BUDDY",
+   "portrait": "buddy_portrait"
+  },
+  "patron": {
+   "name": "MOVIEGOER"
+  },
+  "moochie": {
+   "name": "MOOCHIE"
+  },
+  "richie": {
+   "name": "RICHIE"
+  },
+  "vandenberg": {
+   "name": "VANDENBERG"
+  },
+  "junkins": {
+   "name": "JUNKINS",
+   "portrait": "junkins_portrait"
+  }
+ },
+ "lines": {
+  "car_neglected": [
+   [
+    "arnie",
+    "A '58 PLYMOUTH FURY. TWO HUNDRED FIFTY BUCKS. EVERYBODY SAYS I GOT TAKEN."
+   ],
+   [
+    "arnie",
+    "THEY DON'T SEE HER YET. I DO."
+   ]
+  ],
+  "car_restoring": [
+   [
+    "arnie",
+    "PRIMER ON THE DOOR. ONE MORE PAYCHECK AND SHE'S RED AGAIN."
+   ]
+  ],
+  "car_pristine": [
+   [
+    "arnie",
+    "NOT A SCRATCH ON HER. I NEVER ORDERED THAT GRILLE... DID I?"
+   ]
+  ],
+  "car_damaged": [
+   [
+    "arnie",
+    "LOOK WHAT THEY DID TO YOU."
+   ],
+   [
+    "none",
+    "HOLD SELECT."
+   ]
+  ],
+  "car_pristine_late": [
+   [
+    "arnie",
+    "NOBODY TOUCHES HER. NOBODY."
+   ]
+  ],
+  "car_damaged_late": [
+   [
+    "arnie",
+    "IT'S ALL RIGHT. WE'LL FIX IT. WE ALWAYS DO."
+   ],
+   [
+    "none",
+    "HOLD SELECT."
+   ]
+  ],
+  "darnell": [
+   [
+    "darnell",
+    "THAT STALL'S YOURS, CUNNINGHAM. RENT'S DUE FRIDAY. NO EXCUSES."
+   ],
+   [
+    "darnell",
+    "READ THE RULES ON THE WALL. I DON'T SAY THEM TWICE."
+   ]
+  ],
+  "darnell_late": [
+   [
+    "darnell",
+    "YOU'RE NOT THE SAME KID WHO TOWED THAT WRECK IN HERE."
+   ],
+   [
+    "darnell",
+    "CAR LOOKS GOOD. TOO GOOD. WHERE ARE THE PARTS RECEIPTS?"
+   ]
+  ],
+  "darnell_after_mend": [
+   [
+    "darnell",
+    "..."
+   ],
+   [
+    "darnell",
+    "I DIDN'T SEE NOTHING. GET THAT THING OUT OF MY GARAGE."
+   ]
+  ],
+  "radio": [
+   [
+    "radio",
+    "...A FIFTIES SONG CRACKLES THROUGH. THE DIAL ISN'T ON ANY STATION."
+   ]
+  ],
+  "calendar": [
+   [
+    "arnie",
+    "SEPTEMBER 1978. SENIOR YEAR. EVERYTHING'S GOING TO CHANGE."
+   ]
+  ],
+  "door": [
+   [
+    "none",
+    "TAKE HER OUT FOR A NIGHT DRIVE?"
+   ]
+  ],
+  "mend_done": [
+   [
+    "none",
+    "CHRISTINE IS WHOLE AGAIN."
+   ]
+  ],
+  "mend_none": [
+   [
+    "none",
+    "SHE'S ALREADY PERFECT."
+   ]
+  ],
+  "mend_charge": [
+   [
+    "none",
+    "THE RADIO ONLY HISSES. SHE NEEDS TO REST."
+   ]
+  ],
+  "drive_goal": [
+   [
+    "none",
+    "ROCKBRIDGE CITY LIMITS. THE RADIO TURNS ITSELF ON."
+   ]
+  ],
+  "ch2_arrive": [
+   [
+    "darnell",
+    "WHAT IS THAT? I RUN A GARAGE, KID. NOT A FUNERAL PARLOR."
+   ],
+   [
+    "arnie",
+    "SHE'S A '58 FURY, MR. DARNELL. SHE JUST NEEDS WORK."
+   ],
+   [
+    "dennis",
+    "ARNIE, THE TOW TRUCK WOULD HAVE COST MORE THAN THE CAR."
+   ],
+   [
+    "darnell",
+    "TWENTY A WEEK FOR STALL TWENTY. TOOLS EXTRA. GET IT INSIDE."
+   ]
+  ],
+  "ch2_rules": [
+   [
+    "darnell",
+    "MY RULES ARE ON THE WALL. BREAK ONE AND YOU'RE OUT."
+   ],
+   [
+    "darnell",
+    "PARTS ARE WHEREVER YOU FIND 'EM. DON'T ASK ME."
+   ],
+   [
+    "none",
+    "FIND A GRILLE BAR AND A LAMP POD FOR HER."
+   ]
+  ],
+  "ch2_found_grille": [
+   [
+    "arnie",
+    "A FURY GRILLE BAR, IN THIS JUNK? THAT'S... LUCKY."
+   ]
+  ],
+  "ch2_found_headlamp": [
+   [
+    "arnie",
+    "A QUAD LAMP POD. STILL IN THE BOX. I NEVER ORDERED ONE."
+   ]
+  ],
+  "ch2_installed_1": [
+   [
+    "arnie",
+    "THERE. SHE'S STARTING TO LOOK LIKE HERSELF."
+   ]
+  ],
+  "ch2_installed_2": [
+   [
+    "arnie",
+    "...ONE MORE COAT ON THE HOOD. JUST ONE MORE."
+   ]
+  ],
+  "ch2_carrying": [
+   [
+    "none",
+    "BRING IT TO HER FIRST."
+   ]
+  ],
+  "ch2_need_parts": [
+   [
+    "arnie",
+    "NOT YET. SHE STILL NEEDS PARTS."
+   ]
+  ],
+  "ch2_possessed_radio": [
+   [
+    "radio",
+    "...A SLOW FIFTIES BALLAD RISES OUT OF THE STATIC. NOBODY TOUCHED THE DIAL."
+   ],
+   [
+    "arnie",
+    "I'M NOT TIRED. I'LL STAY WITH HER TONIGHT."
+   ]
+  ],
+  "ch2_morning": [
+   [
+    "darnell",
+    "YOU WERE HERE ALL NIGHT? WHERE'D THAT HUBCAP COME FROM?"
+   ],
+   [
+    "arnie",
+    "I... DON'T KNOW. I DIDN'T HAVE ONE."
+   ],
+   [
+    "darnell",
+    "WHATEVER. GET HER OUT OF MY SHOP FOR AN HOUR. LET HER BREATHE."
+   ],
+   [
+    "none",
+    "TAKE HER OUT THROUGH THE DOOR."
+   ]
+  ],
+  "ch2_morning_darnell": [
+   [
+    "darnell",
+    "HER LIGHTS WERE ON WHEN I OPENED UP. YOU LEAVE 'EM ON?"
+   ]
+  ],
+  "ch2_door_locked": [
+   [
+    "arnie",
+    "NOT LIKE THIS. SHE ISN'T READY."
+   ]
+  ],
+  "ch2_released": [
+   [
+    "arnie",
+    "MY HANDS... WEREN'T ON THE WHEEL."
+   ],
+   [
+    "radio",
+    "...THE RADIO CLICKS OFF BY ITSELF."
+   ]
+  ],
+  "ch2_goal": [
+   [
+    "none",
+    "ROCKBRIDGE CITY LIMITS. SHE IDLES, PATIENT, WARM UNDER HIS HANDS."
+   ]
+  ],
+  "ch1_school_open": [
+   [
+    "none",
+    "ROCKBRIDGE HIGH. FIRST WEEK OF SENIOR YEAR."
+   ],
+   [
+    "arnie",
+    "ONE MORE YEAR. KEEP YOUR HEAD DOWN, CUNNINGHAM."
+   ]
+  ],
+  "ch1_sign": [
+   [
+    "arnie",
+    "SENIOR YEAR. MOM SAYS THIS IS THE YEAR I 'APPLY MYSELF.'"
+   ]
+  ],
+  "ch1_doors": [
+   [
+    "arnie",
+    "NOT GOING BACK IN THERE. SHOP CLASS WAS BAD ENOUGH."
+   ]
+  ],
+  "ch1_dcar_early": [
+   [
+    "arnie",
+    "DENNIS'S CAR. IT RUNS, WHICH PUTS IT AHEAD OF ANYTHING I OWN."
+   ]
+  ],
+  "ch1_dennis": [
+   [
+    "dennis",
+    "THERE HE IS. HOW WAS SHOP?"
+   ],
+   [
+    "arnie",
+    "SOMEBODY SAT ON MY LUNCH. THEN TRIED TO SIT ON ME."
+   ],
+   [
+    "dennis",
+    "REPPERTON AGAIN? STICK CLOSE TO ME THIS YEAR."
+   ],
+   [
+    "arnie",
+    "I DON'T NEED A BODYGUARD, DENNIS. I NEED A CAR."
+   ],
+   [
+    "dennis",
+    "GET IN. I'LL DRIVE YOU HOME THE LONG WAY."
+   ]
+  ],
+  "ch1_spot": [
+   [
+    "arnie",
+    "DENNIS, STOP THE CAR. STOP!"
+   ],
+   [
+    "dennis",
+    "WHAT? WHAT IS IT?"
+   ],
+   [
+    "arnie",
+    "BACK UP. LOOK AT HER."
+   ],
+   [
+    "dennis",
+    "ARNIE, THAT'S NOT A CAR. THAT'S A TETANUS SHOT."
+   ]
+  ],
+  "ch1_look_fins": [
+   [
+    "arnie",
+    "LOOK AT THOSE FINS. NOBODY BUILDS ANYTHING LIKE THIS ANYMORE."
+   ]
+  ],
+  "ch1_look_sign": [
+   [
+    "none",
+    "A HAND-LETTERED CARD, CURLED BY THE SUN: FOR SALE."
+   ],
+   [
+    "arnie",
+    "SHE'S FOR SALE, DENNIS."
+   ]
+  ],
+  "ch1_look_radio": [
+   [
+    "none",
+    "THE DASH IS CRACKED. FOR A SECOND THE RADIO DIAL GLOWS."
+   ],
+   [
+    "none",
+    "THERE IS NO BATTERY IN THE CAR."
+   ]
+  ],
+  "ch1_look_hood": [
+   [
+    "arnie",
+    "A '58 PLYMOUTH FURY. FOUR HEADLIGHTS. SHE'S A WRECK..."
+   ],
+   [
+    "arnie",
+    "...AND SHE'S BEAUTIFUL."
+   ]
+  ],
+  "ch1_looked": [
+   [
+    "arnie",
+    "I'VE LOOKED. I WANT TO KEEP LOOKING."
+   ]
+  ],
+  "ch1_dennis_yard": [
+   [
+    "dennis",
+    "SHE'S BEEN ROTTING HERE SINCE NIXON. COME ON, LET'S GO."
+   ]
+  ],
+  "ch1_lebay_out": [
+   [
+    "lebay",
+    "YOU BOYS LOOKING, OR BUYING?"
+   ]
+  ],
+  "ch1_lebay": [
+   [
+    "lebay",
+    "SHE WAS MY BROTHER ROLAND'S. HE BOUGHT HER NEW, BACK IN '57."
+   ],
+   [
+    "lebay",
+    "NOBODY ELSE EVER LAID A HAND ON HER. HE WOULDN'T HAVE IT."
+   ],
+   [
+    "arnie",
+    "HOW MUCH?"
+   ],
+   [
+    "lebay",
+    "TWO-FIFTY. AND I'M DOING YOU A KINDNESS."
+   ],
+   [
+    "dennis",
+    "ARNIE. TWO HUNDRED FIFTY DOLLARS. FOR RUST."
+   ],
+   [
+    "lebay",
+    "WELL, SON? WHAT'S IT GOING TO BE?"
+   ]
+  ],
+  "ch1_bought": [
+   [
+    "arnie",
+    "I'LL TAKE HER."
+   ],
+   [
+    "lebay",
+    "THEN SHE'S YOURS. ALL OF HER."
+   ],
+   [
+    "none",
+    "LEBAY PRESSES THE KEYS INTO ARNIE'S PALM. THEY ARE WARM."
+   ],
+   [
+    "dennis",
+    "YOUR PARENTS ARE GOING TO KILL YOU."
+   ]
+  ],
+  "ch1_bought_her": [
+   [
+    "arnie",
+    "I... I'LL TAKE HER."
+   ],
+   [
+    "lebay",
+    "THEN SHE'S YOURS. ALL OF HER."
+   ],
+   [
+    "none",
+    "LEBAY PRESSES THE KEYS INTO ARNIE'S PALM. THEY ARE WARM."
+   ],
+   [
+    "dennis",
+    "ARNIE. DID YOU EVEN MEAN TO SAY YES?"
+   ]
+  ],
+  "ch1_running": [
+   [
+    "lebay",
+    "SHE'S DRY AS A BONE. NEEDS GAS AND A CHARGE."
+   ],
+   [
+    "dennis",
+    "I'VE GOT JUMPER CABLES IN MY TRUNK. THERE'S A GAS CAN BY HIS WALL."
+   ]
+  ],
+  "ch1_got_gas": [
+   [
+    "arnie",
+    "HALF A CAN. ENOUGH TO GET HER TO A GARAGE."
+   ]
+  ],
+  "ch1_got_cables": [
+   [
+    "dennis",
+    "THOSE COME BACK TO ME. I MEAN IT."
+   ]
+  ],
+  "ch1_fit_gas": [
+   [
+    "none",
+    "GAS GLUGS INTO THE TANK."
+   ]
+  ],
+  "ch1_fit_cables": [
+   [
+    "none",
+    "CABLES ON THE BATTERY POSTS. DENNIS'S ENGINE IDLES BESIDE HER."
+   ]
+  ],
+  "ch1_need": [
+   [
+    "arnie",
+    "NOT YET. SHE NEEDS GAS AND A CHARGE."
+   ]
+  ],
+  "ch1_carrying": [
+   [
+    "arnie",
+    "BRING IT TO HER FIRST."
+   ]
+  ],
+  "ch1_crank_fail": [
+   [
+    "none",
+    "THE STARTER GRINDS AND GRINDS. NOTHING."
+   ]
+  ],
+  "ch1_alive": [
+   [
+    "none",
+    "SHE COUGHS. SHE CATCHES. HE HAD ALREADY LET GO OF THE KEY."
+   ],
+   [
+    "dennis",
+    "YOU LET GO. I SAW YOU LET GO."
+   ],
+   [
+    "arnie",
+    "SHE WANTED TO GO, DENNIS."
+   ],
+   [
+    "lebay",
+    "TAKE GOOD CARE OF HER, SON. SHE'LL TAKE CARE OF YOU."
+   ]
+  ],
+  "ch1_lebay_after": [
+   [
+    "lebay",
+    "ROLAND NEVER LET ANYBODY ELSE DRIVE HER. NOT EVEN ME."
+   ]
+  ],
+  "ch1_dennis_after": [
+   [
+    "dennis",
+    "LET'S JUST GET HER SOMEWHERE THAT ISN'T HERE."
+   ]
+  ],
+  "ch1_dcar_cables": [
+   [
+    "dennis",
+    "THE CABLES ARE IN MY TRUNK."
+   ]
+  ],
+  "ch3_wait": [
+   [
+    "dennis",
+    "FIRST DAY ARNIE DRIVES HIMSELF TO SCHOOL. THIS I HAVE TO SEE."
+   ]
+  ],
+  "ch3_arrive": [
+   [
+    "none",
+    "EVERY HEAD IN THE LOT TURNS."
+   ],
+   [
+    "none",
+    "NOT A SCRATCH. NOT A SPOT OF RUST. SHE LOOKS LIKE SHE ROLLED OFF THE LINE THIS MORNING."
+   ],
+   [
+    "dennis",
+    "...ARNIE?"
+   ]
+  ],
+  "ch3_arnie": [
+   [
+    "dennis",
+    "WHERE ARE YOUR GLASSES?"
+   ],
+   [
+    "arnie",
+    "DON'T NEED THEM ANYMORE."
+   ],
+   [
+    "dennis",
+    "A MONTH AGO SHE WAS A PILE OF RUST. WHERE'D YOU GET THE PARTS?"
+   ],
+   [
+    "arnie",
+    "HERE AND THERE. SHE KNEW WHAT SHE NEEDED."
+   ],
+   [
+    "dennis",
+    "YOU SOUND LIKE THAT OLD MAN."
+   ],
+   [
+    "arnie",
+    "DON'T LEAN ON THE PAINT, DENNIS."
+   ]
+  ],
+  "ch3_leigh_walk": [
+   [
+    "dennis",
+    "LEIGH CABOT. NEW THIS YEAR. HALF THE TEAM'S ALREADY STRUCK OUT."
+   ],
+   [
+    "arnie",
+    "WATCH THIS."
+   ]
+  ],
+  "ch3_leigh": [
+   [
+    "leigh",
+    "IS THAT YOUR CAR? SHE'S GORGEOUS."
+   ],
+   [
+    "arnie",
+    "SHE IS."
+   ],
+   [
+    "leigh",
+    "YOU'RE ARNIE, RIGHT? YOU SIT BEHIND ME IN CHEMISTRY."
+   ],
+   [
+    "none",
+    "SHE'S WAITING FOR HIM TO SAY SOMETHING."
+   ]
+  ],
+  "ch3_ask": [
+   [
+    "arnie",
+    "THE GAME'S FRIDAY. I COULD PICK YOU UP."
+   ],
+   [
+    "leigh",
+    "...OKAY. YES. FRIDAY."
+   ]
+  ],
+  "ch3_ask_her": [
+   [
+    "arnie",
+    "THE GAME'S FRIDAY. YOU'RE COMING WITH ME."
+   ],
+   [
+    "leigh",
+    "...OKAY. YES. FRIDAY."
+   ],
+   [
+    "none",
+    "HE DOESN'T REMEMBER DECIDING TO SAY IT."
+   ]
+  ],
+  "ch3_dennis_after": [
+   [
+    "dennis",
+    "WHO ARE YOU, AND WHAT DID YOU DO WITH ARNIE CUNNINGHAM?"
+   ]
+  ],
+  "ch3_leigh_after": [
+   [
+    "leigh",
+    "FRIDAY. DON'T BE LATE."
+   ]
+  ],
+  "ch3_car_dennis": [
+   [
+    "none",
+    "NOT ONE MARK ON HER. NOT ONE."
+   ],
+   [
+    "arnie",
+    "HANDS OFF, DENNIS."
+   ]
+  ],
+  "ch3_car_arnie": [
+   [
+    "none",
+    "THE CHROME IS WARM, THOUGH THE MORNING IS COLD."
+   ]
+  ],
+  "ch3_doors": [
+   [
+    "dennis",
+    "BELL'S NOT FOR TEN MINUTES. I'M NOT MISSING THIS."
+   ]
+  ],
+  "ch3_ride_1": [
+   [
+    "leigh",
+    "DOES YOUR RADIO GET ANYTHING FROM THIS DECADE?"
+   ],
+   [
+    "arnie",
+    "SHE LIKES WHAT SHE LIKES."
+   ]
+  ],
+  "ch3_ride_2": [
+   [
+    "leigh",
+    "YOU TALK ABOUT HER LIKE SHE'S A GIRL."
+   ],
+   [
+    "arnie",
+    "..."
+   ],
+   [
+    "leigh",
+    "ARNIE?"
+   ],
+   [
+    "arnie",
+    "WE'RE GOING TO BE LATE."
+   ]
+  ],
+  "ch3_ride_hit": [
+   [
+    "arnie",
+    "HEY. EASY. EASY WITH HER."
+   ],
+   [
+    "none",
+    "HE ISN'T TALKING TO LEIGH."
+   ]
+  ],
+  "ch3_ride_end": [
+   [
+    "leigh",
+    "DENNIS IS STARTING TONIGHT, ISN'T HE?"
+   ],
+   [
+    "arnie",
+    "WE'LL PARK WHERE HE CAN SEE US."
+   ]
+  ],
+  "ch6_buddy_sees": [
+   [
+    "buddy",
+    "CUNTINGHAM? THAT YOU?"
+   ],
+   [
+    "vandenberg",
+    "BUDDY... THAT'S HIS CAR."
+   ],
+   [
+    "richie",
+    "CAN'T BE. WE TORE IT TO PIECES. I WAS THERE."
+   ],
+   [
+    "buddy",
+    "THERE'S NOBODY IN IT. THERE'S NOBODY DRIVING."
+   ]
+  ],
+  "ch4_talk": [
+   [
+    "none",
+    "RAIN ON THE ROOF. A MOVIE NOBODY IS WATCHING."
+   ],
+   [
+    "leigh",
+    "ARNIE... DO YOU EVER HEAR HOW YOU TALK ABOUT HER?"
+   ],
+   [
+    "arnie",
+    "ABOUT WHO?"
+   ],
+   [
+    "leigh",
+    "THE CAR. LIKE SHE'S A PERSON. LIKE SHE'S LISTENING."
+   ],
+   [
+    "leigh",
+    "SOMETIMES I THINK SHE HATES ME."
+   ]
+  ],
+  "ch4_reply_0": [
+   [
+    "arnie",
+    "SHE'S JUST A CAR, LEIGH."
+   ],
+   [
+    "none",
+    "THE RADIO CLICKS ON BY ITSELF. NOBODY TOUCHED IT."
+   ]
+  ],
+  "ch4_reply_1": [
+   [
+    "arnie",
+    "DON'T. DON'T TALK ABOUT HER LIKE THAT."
+   ],
+   [
+    "leigh",
+    "...LIKE WHAT, ARNIE?"
+   ]
+  ],
+  "ch4_leave": [
+   [
+    "arnie",
+    "I'LL GET US SOMETHING FROM THE SNACK BAR. STAY PUT."
+   ],
+   [
+    "none",
+    "THE DOOR SHUTS. LEIGH IS ALONE WITH HER."
+   ]
+  ],
+  "ch4_alone": [
+   [
+    "none",
+    "THE DASH LIGHTS COME UP GREEN. THE KEY IS IN ARNIE'S POCKET."
+   ]
+  ],
+  "ch4_radio": [
+   [
+    "none",
+    "THE KNOB WON'T TURN. THE MUSIC GETS LOUDER."
+   ]
+  ],
+  "ch4_bite": [
+   [
+    "none",
+    "SHE TRIES TO IGNORE IT. SHE TAKES A BITE OF HER BURGER."
+   ]
+  ],
+  "ch4_choke": [
+   [
+    "none",
+    "IT CATCHES. SHE CAN'T BREATHE."
+   ]
+  ],
+  "ch4_door": [
+   [
+    "arnie",
+    "LEIGH! LEIGH, OPEN THE DOOR!"
+   ]
+  ],
+  "ch4_hint": [
+   [
+    "none",
+    "THE LOCK ISN'T WHAT HE HAS TO ASK."
+   ]
+  ],
+  "ch4_plead": [
+   [
+    "arnie",
+    "LET HER GO."
+   ],
+   [
+    "arnie",
+    "PLEASE. LET HER GO."
+   ]
+  ],
+  "ch4_patron": [
+   [
+    "patron",
+    "HEY! MOVE! I KNOW WHAT TO DO!"
+   ]
+  ],
+  "ch4_after": [
+   [
+    "leigh",
+    "THAT CAR TRIED TO KILL ME, ARNIE."
+   ],
+   [
+    "arnie",
+    "YOU CHOKED. IT HAPPENS TO PEOPLE."
+   ],
+   [
+    "leigh",
+    "THE LOCKS WENT DOWN. YOU SAW THEM GO DOWN."
+   ],
+   [
+    "arnie",
+    "SHE'S A CAR, LEIGH."
+   ],
+   [
+    "none",
+    "HE DOESN'T SAY IT LIKE HE BELIEVES IT."
+   ]
+  ],
+  "ch5_in": [
+   [
+    "buddy",
+    "THERE SHE IS. CUNTINGHAM'S SWEETHEART."
+   ],
+   [
+    "richie",
+    "HE WAXES IT EVERY NIGHT. I SEEN HIM."
+   ],
+   [
+    "moochie",
+    "BUDDY, THIS IS DARNELL'S PLACE. LET'S JUST GO."
+   ],
+   [
+    "buddy",
+    "HE PULLED A KNIFE ON ME OVER THIS CAR. NOBODY'S GOING ANYWHERE."
+   ]
+  ],
+  "ch5_light": [
+   [
+    "vandenberg",
+    "...BUDDY. THAT LIGHT JUST CAME ON."
+   ],
+   [
+    "moochie",
+    "IT'S A BATTERY. IT'S A CAR. COME ON."
+   ],
+   [
+    "buddy",
+    "YEAH. IT'S A CAR. IT'S CUNTINGHAM'S PIECE OF JUNK CAR."
+   ]
+  ],
+  "ch5_morning": [
+   [
+    "arnie",
+    "NO."
+   ],
+   [
+    "arnie",
+    "NO, NO, NO..."
+   ],
+   [
+    "darnell",
+    "THEY CAME IN THROUGH THE BACK. I DIDN'T HEAR A THING."
+   ],
+   [
+    "arnie",
+    "I KNOW WHO IT WAS."
+   ],
+   [
+    "darnell",
+    "THEN YOU TELL THE COPS, AND YOU LEAVE IT WITH THEM."
+   ],
+   [
+    "arnie",
+    "GO HOME, WILL. LEAVE US ALONE."
+   ],
+   [
+    "none",
+    "HE SAT WITH HER UNTIL IT GOT DARK."
+   ]
+  ],
+  "ch5_night": [
+   [
+    "none",
+    "THE RADIO CAME ON. HE NEVER TOUCHED IT."
+   ],
+   [
+    "arnie",
+    "...OKAY."
+   ],
+   [
+    "arnie",
+    "OKAY. SHOW ME."
+   ]
+  ],
+  "ch5_done": [
+   [
+    "none",
+    "SHE SHOWED HIM."
+   ],
+   [
+    "arnie",
+    "YOU'RE BEAUTIFUL. YOU KNOW THAT?"
+   ]
+  ],
+  "ch5_not_yet": [
+   [
+    "none",
+    "NOT YET."
+   ]
+  ],
+  "ch5_watch": [
+   [
+    "none",
+    "SHE CAN'T MOVE. NOT YET."
+   ],
+   [
+    "none",
+    "BUT SHE CAN LOOK AT THEM. AND SHE CAN REMEMBER."
+   ]
+  ],
+  "ch5_hint": [
+   [
+    "none",
+    "LOOK AT THEM. ALL OF THEM."
+   ]
+  ],
+  "ch6_alley": [
+   [
+    "none",
+    "MOOCHIE WELLS. WALKING HOME ALONE, PAST MIDNIGHT."
+   ],
+   [
+    "none",
+    "FIRST ON HER LIST."
+   ]
+  ],
+  "ch6_moochie_sees": [
+   [
+    "moochie",
+    "...CUNNINGHAM? HEY. IS THAT YOU?"
+   ]
+  ],
+  "ch6_moochie_trapped": [
+   [
+    "moochie",
+    "YOU CAN'T FIT IN HERE. YOU CAN'T. YOU'RE TOO BIG."
+   ]
+  ],
+  "ch6_heal": [
+   [
+    "none",
+    "SHE'S CRUSHED TO THE DOORS. NOBODY IS COMING TO FIX HER."
+   ],
+   [
+    "none",
+    "SHE DOESN'T NEED ANYBODY."
+   ]
+  ],
+  "ch6_junkins_wait": [
+   [
+    "none",
+    "ROCKBRIDGE HIGH. THE MORNING AFTER."
+   ],
+   [
+    "none",
+    "SOMEBODY IS WAITING BY HER."
+   ]
+  ],
+  "ch6_junkins": [
+   [
+    "junkins",
+    "ARNIE CUNNINGHAM? RUDY JUNKINS. STATE POLICE."
+   ],
+   [
+    "junkins",
+    "YOU KNEW A KID CALLED MOOCHIE WELLS. AND BUDDY REPPERTON. AND THE OTHER TWO."
+   ],
+   [
+    "arnie",
+    "I KNEW WHO THEY WERE."
+   ],
+   [
+    "junkins",
+    "FOUR BOYS WHO TOOK HAMMERS TO YOUR CAR. ALL FOUR DEAD IN A WEEK."
+   ],
+   [
+    "arnie",
+    "LAST NIGHT I WAS HAULING PARTS FOR WILL DARNELL. THREE HUNDRED MILES FROM HERE."
+   ],
+   [
+    "junkins",
+    "I KNOW. I CALLED HIM. MIND IF I LOOK AT HER?"
+   ]
+  ],
+  "ch6_junkins_car": [
+   [
+    "junkins",
+    "..."
+   ],
+   [
+    "junkins",
+    "NOT A DENT. NOT A SCRATCH. NOT A CHIP IN THE GLASS."
+   ],
+   [
+    "junkins",
+    "THEY TOOK SLEDGEHAMMERS TO THIS CAR, SON."
+   ],
+   [
+    "arnie",
+    "I FIXED HER."
+   ],
+   [
+    "junkins",
+    "YEAH. SURE YOU DID."
+   ],
+   [
+    "junkins",
+    "I'LL BE AROUND, ARNIE."
+   ]
+  ],
+  "ch6_after_junkins": [
+   [
+    "arnie",
+    "EASY, GIRL. HE'S JUST A COP."
+   ]
+  ],
+  "ch7_ride_1": [
+   [
+    "dennis",
+    "YOU DIDN'T HAVE TO DRIVE ME, ARNIE."
+   ],
+   [
+    "arnie",
+    "SURE I DID. NEW YEAR'S EVE. LAST RIDE OF THE YEAR."
+   ]
+  ],
+  "ch7_ride_2": [
+   [
+    "arnie",
+    "YOU KNOW WHAT SHE DID FOR ME? SHE MADE ME SOMEBODY."
+   ],
+   [
+    "dennis",
+    "YOU WERE ALWAYS SOMEBODY."
+   ]
+  ],
+  "ch7_seize_1": [
+   [
+    "dennis",
+    "ARNIE... YOUR HANDS. YOU'RE NOT STEERING."
+   ],
+   [
+    "arnie",
+    "SHE KNOWS THE WAY."
+   ]
+  ],
+  "ch7_ride_3": [
+   [
+    "dennis",
+    "BUDDY. MOOCHIE. THE STATION. ARNIE, WHAT IS SHE?"
+   ],
+   [
+    "arnie",
+    "SHE'S MINE. THAT'S ALL SHE IS."
+   ]
+  ],
+  "ch7_seize_2": [
+   [
+    "arnie",
+    "LISTEN TO HER. TWENTY YEARS OLD AND SHE PURRS LIKE SHE'S NEW."
+   ],
+   [
+    "dennis",
+    "SLOW DOWN. ARNIE, SLOW HER DOWN."
+   ]
+  ],
+  "ch7_ride_hit": [
+   [
+    "arnie",
+    "DON'T WORRY. SHE FIXES HERSELF."
+   ]
+  ],
+  "ch7_ride_end": [
+   [
+    "arnie",
+    "HAPPY NEW YEAR, DENNIS."
+   ],
+   [
+    "none",
+    "THE DASH GLOWS RED. HE DOESN'T LOOK AT YOU AGAIN."
+   ]
+  ],
+  "ch7_den_in": [
+   [
+    "none",
+    "WILL DARNELL. HOME ALONE ON NEW YEAR'S NIGHT."
+   ],
+   [
+    "darnell",
+    "...WHO'S OUT THERE? THIS IS PRIVATE PROPERTY."
+   ]
+  ],
+  "ch7_den_caught": [
+   [
+    "darnell",
+    "STAY DOWN, WILL. STAY OUT OF THE LIGHT."
+   ]
+  ],
+  "ch7_phone": [
+   [
+    "darnell",
+    "OPERATOR? THE STATE POLICE. GET ME JUNKINS. GET ME—"
+   ],
+   [
+    "none",
+    "THE LINE HISSES. THEN, FAR AWAY, A RADIO. A SONG OLDER THAN THE PHONE."
+   ],
+   [
+    "darnell",
+    "...CUNNINGHAM? IS THAT YOU ON THERE?"
+   ],
+   [
+    "none",
+    "HER LAMPS GO OUT. THE YARD GOES QUIET."
+   ]
+  ],
+  "ch7_quiet": [
+   [
+    "darnell",
+    "...GONE. SHE'S GONE."
+   ]
+  ],
+  "ch7_junkins": [
+   [
+    "junkins",
+    "GUILDER. YOU'RE CUNNINGHAM'S FRIEND."
+   ],
+   [
+    "junkins",
+    "SOMETHING WENT IN THROUGH WILL DARNELL'S FRONT WALL LAST NIGHT, AND OUT THE BACK. RED PAINT ON THE STUDS."
+   ],
+   [
+    "dennis",
+    "AND ARNIE?"
+   ],
+   [
+    "junkins",
+    "HOME WITH HIS FOLKS. THIRTY PEOPLE SAW HIM AT MIDNIGHT."
+   ],
+   [
+    "junkins",
+    "HIS CAR'S IN THERE. BAY TWENTY. NOT A SCRATCH ON HER. YOU TELL ME HOW."
+   ]
+  ],
+  "ch7_junkins_tell": [
+   [
+    "dennis",
+    "SHE DRIVES HERSELF."
+   ],
+   [
+    "junkins",
+    "...GO HOME, SON. GET SOME SLEEP."
+   ]
+  ],
+  "ch7_junkins_quiet": [
+   [
+    "junkins",
+    "YEAH. NOBODY ELSE WILL TELL ME EITHER."
+   ]
+  ],
+  "ch7_tracks": [
+   [
+    "dennis",
+    "TIRE TRACKS. WIDE ONES. WHITEWALLS."
+   ],
+   [
+    "dennis",
+    "THEY GO STRAIGHT INTO BAY TWENTY."
+   ]
+  ],
+  "ch7_bay": [
+   [
+    "dennis",
+    "SHE'S IN THERE. I CAN HEAR HER RADIO."
+   ]
+  ],
+  "ch7_leigh_comes": [
+   [
+    "leigh",
+    "DENNIS. I CALLED GEORGE LEBAY."
+   ],
+   [
+    "leigh",
+    "HE KNOWS WHAT SHE IS. HE'S KNOWN THE WHOLE TIME."
+   ]
+  ],
+  "ch7_lebay": [
+   [
+    "lebay",
+    "CUNNINGHAM'S FRIENDS. I WONDERED WHEN YOU'D COME."
+   ],
+   [
+    "lebay",
+    "MY BROTHER ROLAND LOVED THAT CAR MORE THAN ANYTHING WITH A PULSE."
+   ],
+   [
+    "lebay",
+    "HIS LITTLE GIRL CHOKED IN HER BACK SEAT. ROLAND WAS RIGHT THERE IN THE FRONT."
+   ],
+   [
+    "lebay",
+    "HIS WIFE WENT SIX MONTHS LATER. IN THE GARAGE, WITH THE ENGINE RUNNING."
+   ],
+   [
+    "leigh",
+    "SHE ISN'T A CAR."
+   ],
+   [
+    "lebay",
+    "NO. AND SHE DOESN'T SHARE."
+   ]
+  ],
+  "ch7_lebay_garage": [
+   [
+    "dennis",
+    "THIS IS WHERE SHE SAT. TWENTY YEARS, IN THE DARK."
+   ],
+   [
+    "dennis",
+    "WAITING FOR SOMEBODY LIKE ARNIE."
+   ]
+  ],
+  "ch7_plan": [
+   [
+    "leigh",
+    "IT'S HER. IT'S BEEN HER THE WHOLE TIME."
+   ],
+   [
+    "dennis",
+    "THEN WE FINISH HER."
+   ],
+   [
+    "leigh",
+    "HOW DO YOU KILL A CAR?"
+   ],
+   [
+    "dennis",
+    "DARNELL'S. THERE'S A BULLDOZER IN THE BACK LOT."
+   ],
+   [
+    "leigh",
+    "AND ARNIE?"
+   ],
+   [
+    "dennis",
+    "...ARNIE'S ALWAYS WITH HER NOW."
+   ]
+  ],
+  "ch8_in": [
+   [
+    "leigh",
+    "IT'S SO QUIET IN HERE."
+   ],
+   [
+    "dennis",
+    "SHE'S IN BAY TWENTY. SHE'S ALWAYS IN BAY TWENTY."
+   ],
+   [
+    "dennis",
+    "I'LL START THE LOADER OUT IN THE LOT. WHEN YOU HEAR IT, OPEN THE BACK DOOR."
+   ],
+   [
+    "leigh",
+    "DENNIS... BE CAREFUL."
+   ]
+  ],
+  "ch8_arnie": [
+   [
+    "arnie",
+    "LEIGH. YOU SHOULDN'T HAVE COME HERE."
+   ],
+   [
+    "leigh",
+    "ARNIE? ARNIE, GET OUT OF HER. PLEASE."
+   ],
+   [
+    "arnie",
+    "SHE WON'T LET ME."
+   ]
+  ],
+  "ch8_arnie_gone": [
+   [
+    "none",
+    "SHE HITS THE OFFICE WALL. THE WINDSHIELD GOES, AND ARNIE GOES WITH IT."
+   ],
+   [
+    "none",
+    "HE DOESN'T GET UP."
+   ],
+   [
+    "leigh",
+    "...ARNIE."
+   ],
+   [
+    "none",
+    "SHE BACKS AWAY FROM HIM. SHE DOESN'T NEED A DRIVER ANYMORE."
+   ]
+  ],
+  "ch8_leigh_go": [
+   [
+    "none",
+    "OUT IN THE LOT, A DIESEL COUGHS AND CATCHES. THE DOOR SWITCH IS ON THE FAR WALL."
+   ]
+  ],
+  "ch8_door": [
+   [
+    "leigh",
+    "DENNIS! IT'S OPEN!"
+   ],
+   [
+    "dennis",
+    "GET UP THE STAIRS, LEIGH. STAY UP THERE."
+   ]
+  ],
+  "ch8_win": [
+   [
+    "dennis",
+    "...LEIGH? SHE'S NOT MOVING."
+   ],
+   [
+    "leigh",
+    "IS SHE DEAD? CAN SHE EVEN BE DEAD?"
+   ],
+   [
+    "dennis",
+    "THERE'S A CRUSHER OUT BACK. LET'S MAKE SURE."
+   ]
+  ],
+  "ep_in": [
+   [
+    "junkins",
+    "THE STATE WANTS A REPORT. I DON'T KNOW WHAT I'M GOING TO PUT IN IT."
+   ],
+   [
+    "dennis",
+    "PUT THAT IT'S OVER."
+   ],
+   [
+    "junkins",
+    "THE PRESS IS ALL YOURS, SON. I'M NOT TOUCHING THAT CAR."
+   ]
+  ],
+  "ep_cube": [
+   [
+    "leigh",
+    "IS THAT ALL OF HER?"
+   ],
+   [
+    "dennis",
+    "THAT'S ALL OF HER."
+   ],
+   [
+    "junkins",
+    "A TRUCK TAKES IT TO THE MILL ON MONDAY. THEN IT'S RAZOR BLADES."
+   ]
+  ],
+  "ep_leave": [
+   [
+    "leigh",
+    "ARNIE LOVED THAT CAR."
+   ],
+   [
+    "dennis",
+    "I THINK IT WAS THE OTHER WAY AROUND."
+   ],
+   [
+    "junkins",
+    "GO HOME, KIDS. GET SOME SLEEP."
+   ]
+  ],
+  "ep_radio": [
+   [
+    "leigh",
+    "...DENNIS. DO YOU HEAR MUSIC?"
+   ],
+   [
+    "dennis",
+    "SOMEBODY'S RADIO. DON'T LOOK BACK, LEIGH."
+   ]
+  ]
+ }
+}

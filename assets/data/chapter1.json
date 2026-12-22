@@ -1,0 +1,86 @@
+{
+ "id": "chapter1",
+ "card": [
+  "CHAPTER 1",
+  "THE GIRL WITH FOUR HEADLIGHTS",
+  "ROCKBRIDGE, CALIFORNIA",
+  "SEPTEMBER 1978"
+ ],
+ "ride_card": [
+  "THE LONG WAY HOME..."
+ ],
+ "end_card": [
+  "END OF CHAPTER 1",
+  "SHE CHOSE HIM.",
+  "",
+  "NEXT: DARNELL'S AUTO WRECKING"
+ ],
+ "beats": [
+  "card",
+  "school",
+  "arrive",
+  "inspect",
+  "lebay",
+  "running",
+  "start",
+  "end"
+ ],
+ "inspect": [
+  {
+   "id": "fins",
+   "label": "LOOK",
+   "x0": 108,
+   "x1": 128,
+   "say": "ch1_look_fins"
+  },
+  {
+   "id": "sign",
+   "label": "LOOK",
+   "x0": 132,
+   "x1": 152,
+   "say": "ch1_look_sign"
+  },
+  {
+   "id": "radio",
+   "label": "LOOK",
+   "x0": 154,
+   "x1": 178,
+   "say": "ch1_look_radio"
+  },
+  {
+   "id": "hood",
+   "label": "LOOK",
+   "x0": 196,
+   "x1": 240,
+   "say": "ch1_look_hood"
+  }
+ ],
+ "inspect_needed": 3,
+ "parts": [
+  {
+   "id": "gas",
+   "label": "GAS CAN",
+   "frame": "gas",
+   "x": 70,
+   "found": "ch1_got_gas",
+   "fitted": "ch1_fit_gas"
+  },
+  {
+   "id": "cables",
+   "label": "CABLES",
+   "frame": "cables",
+   "from": "dennis_car",
+   "found": "ch1_got_cables",
+   "fitted": "ch1_fit_cables"
+  }
+ ],
+ "crank": {
+  "fill": 1.6,
+  "failures": 2,
+  "seize_at": 0.55,
+  "catch_after": 1.1
+ },
+ "sale_possession": {
+  "linger": 1.6
+ }
+}

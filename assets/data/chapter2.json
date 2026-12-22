@@ -1,0 +1,124 @@
+{
+  "id": "chapter2",
+  "card": [
+    "CHAPTER 2",
+    "DARNELL'S AUTO WRECKING",
+    "ROCKBRIDGE, CALIFORNIA",
+    "SEPTEMBER 1978"
+  ],
+  "beats": [
+    "card",
+    "arrive",
+    "garage_intro",
+    "find_parts",
+    "possession_garage",
+    "overnight",
+    "morning",
+    "drive_tutorial",
+    "possession_drive",
+    "drive_free",
+    "end"
+  ],
+  "parts": [
+    {
+      "id": "grille",
+      "label": "GRILLE BAR",
+      "frame": "grille",
+      "x": 48,
+      "found": "ch2_found_grille",
+      "installed": "ch2_installed_1",
+      "car_after": "restoring"
+    },
+    {
+      "id": "headlamp",
+      "label": "LAMP POD",
+      "frame": "headlamp",
+      "x": 152,
+      "found": "ch2_found_headlamp",
+      "installed": "ch2_installed_2",
+      "car_after": "restoring_2"
+    }
+  ],
+  "garage": {
+    "darnellX": 226,
+    "carX": 128
+  },
+  "overnight": {
+    "frames": [
+      {
+        "t": 0.0,
+        "sheet": "christine_garage",
+        "frame": 6
+      },
+      {
+        "t": 1.6,
+        "sheet": "christine_regeneration",
+        "frame": 6,
+        "sfx": "groan",
+        "k": 4
+      },
+      {
+        "t": 2.4,
+        "sheet": "christine_regeneration",
+        "frame": 6,
+        "sfx": "groan",
+        "k": 6
+      },
+      {
+        "t": 3.2,
+        "sheet": "christine_garage",
+        "frame": 2,
+        "sfx": "mend_done",
+        "lamps": true
+      }
+    ],
+    "length": 5.2
+  },
+  "tutorial": [
+    {
+      "id": "gas",
+      "text": "HOLD X (A) TO GAS",
+      "until": "speed",
+      "value": 45
+    },
+    {
+      "id": "steer",
+      "text": "ARROWS STEER. SHE IS HEAVY.",
+      "until": "distance",
+      "value": 180
+    },
+    {
+      "id": "brake",
+      "text": "Z (B) BRAKES. HOLD IT TO REVERSE.",
+      "until": "brake",
+      "value": 0.6
+    },
+    {
+      "id": "follow",
+      "text": "FOLLOW THE ROAD PAST ROCKBRIDGE HIGH",
+      "until": "checkpoint",
+      "value": "bend"
+    }
+  ],
+  "possession_drive": {
+    "audio": "possession",
+    "seize": 0.0,
+    "black": 4.5,
+    "station": 5.0,
+    "road": 7.5,
+    "release": 10.0,
+    "autopilot": {
+      "lookahead": 70,
+      "maxSpeed": 150,
+      "gain": 2.6
+    },
+    "ignite": false,
+    "visions": false
+  },
+  "end_card": [
+    "END OF CHAPTER 2",
+    "HE NEVER BOUGHT THOSE PARTS.",
+    "",
+    "NEXT: A NEW ARNIE"
+  ]
+}

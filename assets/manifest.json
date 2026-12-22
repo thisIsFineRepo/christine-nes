@@ -1,0 +1,2241 @@
+{
+ "schema_version": 1,
+ "project": "CHRISTINE (1990 NES-style fan adaptation, Phase 1 proof)",
+ "notes": "Hand-edited. Swap any PNG (same frame contract) and press F9 in-game or Reload in the inspector; no code changes needed. Status 'proof' = Phase 1 art awaiting approval.",
+ "logical_resolution": {
+  "width": 256,
+  "height": 240
+ },
+ "assets_root": "assets/",
+ "assets": [
+  {
+   "id": "christine_drive",
+   "type": "sprite-sheet",
+   "path": "vehicles/christine-drive.png",
+   "status": "proof",
+   "frame_width": 64,
+   "frame_height": 64,
+   "columns": 16,
+   "rows": 11,
+   "origin": {
+    "x": 32,
+    "y": 32
+   },
+   "headings": [
+    "N",
+    "NNE",
+    "NE",
+    "ENE",
+    "E",
+    "ESE",
+    "SE",
+    "SSE",
+    "S",
+    "SSW",
+    "SW",
+    "WSW",
+    "W",
+    "WNW",
+    "NW",
+    "NNW"
+   ],
+   "heading_subset_8": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14
+   ],
+   "condition_rows": [
+    "pristine",
+    "light",
+    "damaged",
+    "mangled",
+    "rebuild_1",
+    "rebuild_2",
+    "rebuild_3",
+    "rebuild_4",
+    "rebuild_5",
+    "rebuild_6",
+    "burning"
+   ],
+   "collider": {
+    "type": "obb",
+    "length": 46,
+    "width": 18
+   },
+   "index_rule": "row * 16 + heading",
+   "layers": {
+    "lights": "christine_lights",
+    "fire": "christine_flames"
+   },
+   "palette_budget": 64,
+   "palette_note": "row 10 (burning) adds the fire-lit scorch ramp"
+  },
+  {
+   "id": "christine_lights",
+   "type": "sprite-sheet",
+   "path": "vehicles/christine-lights.png",
+   "status": "proof",
+   "frame_width": 64,
+   "frame_height": 64,
+   "columns": 16,
+   "rows": 2,
+   "origin": {
+    "x": 32,
+    "y": 32
+   },
+   "rows_meaning": [
+    "lamps_intact",
+    "lamps_smashed"
+   ],
+   "spare_frames_note": "row 1 may be dark where smashed lamps face away",
+   "optional_rows": [
+    1
+   ],
+   "blend": "additive-glow"
+  },
+  {
+   "id": "christine_garage",
+   "type": "sprite-sheet",
+   "spare_frames": [
+    7
+   ],
+   "path": "vehicles/christine-garage.png",
+   "status": "proof",
+   "frame_width": 128,
+   "frame_height": 64,
+   "columns": 8,
+   "rows": 1,
+   "origin": {
+    "x": 64,
+    "y": 55
+   },
+   "state_frames": {
+    "neglected": 0,
+    "restoring": 1,
+    "pristine": 2,
+    "light": 3,
+    "damaged": 4,
+    "mangled": 5,
+    "restoring_2": 6
+   },
+   "layers": {
+    "lights": "christine_garage_lights"
+   }
+  },
+  {
+   "id": "fury_beige",
+   "type": "image",
+   "path": "vehicles/fury-1958-beige.png",
+   "status": "proof",
+   "frame_width": 128,
+   "frame_height": 64,
+   "origin": {
+    "x": 64,
+    "y": 55
+   },
+   "notes": "Stock 1958 Fury: Buckskin Beige, gold anodized side trim"
+  },
+  {
+   "id": "christine_for_sale",
+   "type": "image",
+   "path": "vehicles/christine-for-sale.png",
+   "status": "proof",
+   "frame_width": 128,
+   "frame_height": 64,
+   "origin": {
+    "x": 64,
+    "y": 55
+   },
+   "notes": "overlay layer for christine_garage: hand-lettered card in the rear glass"
+  },
+  {
+   "id": "dennis_car",
+   "type": "image",
+   "path": "vehicles/dennis-car.png",
+   "status": "proof",
+   "frame_width": 112,
+   "frame_height": 40,
+   "origin": {
+    "x": 56,
+    "y": 38
+   }
+  },
+  {
+   "id": "christine_regeneration",
+   "type": "sprite-sheet",
+   "path": "vehicles/christine-rebuild.png",
+   "status": "proof",
+   "frame_width": 128,
+   "frame_height": 64,
+   "columns": 8,
+   "rows": 1,
+   "origin": {
+    "x": 64,
+    "y": 55
+   },
+   "animations": {
+    "regenerate": {
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "frame_ms": [
+      260,
+      150,
+      150,
+      150,
+      170,
+      150,
+      220,
+      400
+     ],
+     "loop": false
+    }
+   },
+   "frame_labels": [
+    "mangled",
+    "bumper straightens",
+    "hood & fender rise",
+    "side panels smooth",
+    "glass returns",
+    "panels & chrome realign",
+    "lights & sheen return",
+    "pristine"
+   ],
+   "endpoint_match": {
+    "start": "christine_garage:mangled",
+    "end": "christine_garage:pristine"
+   }
+  },
+  {
+   "id": "christine_garage_lights",
+   "type": "sprite-sheet",
+   "path": "vehicles/christine-garage-lights.png",
+   "status": "proof",
+   "frame_width": 128,
+   "frame_height": 64,
+   "columns": 3,
+   "rows": 1,
+   "origin": {
+    "x": 64,
+    "y": 55
+   },
+   "state_frames": {
+    "pristine": 0,
+    "damaged": 1,
+    "mangled": 2
+   }
+  },
+  {
+   "id": "christine_front",
+   "type": "sprite-sheet",
+   "path": "vehicles/christine-front.png",
+   "status": "proof",
+   "frame_width": 144,
+   "frame_height": 80,
+   "columns": 2,
+   "rows": 1,
+   "origin": {
+    "x": 72,
+    "y": 77
+   },
+   "state_frames": {
+    "body": 0,
+    "lamps": 1
+   }
+  },
+  {
+   "id": "christine_burning_side",
+   "type": "sprite-sheet",
+   "path": "vehicles/christine-burning-side.png",
+   "status": "proof",
+   "frame_width": 128,
+   "frame_height": 96,
+   "columns": 8,
+   "rows": 1,
+   "origin": {
+    "x": 64,
+    "y": 87
+   },
+   "notes": "garage-scale burning Fury, same pivot and ground line as christine_garage",
+   "animations": {
+    "burn": {
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "frame_ms": 70,
+     "loop": true
+    }
+   }
+  },
+  {
+   "id": "christine_burning_front",
+   "type": "sprite-sheet",
+   "path": "vehicles/christine-burning-front.png",
+   "status": "proof",
+   "frame_width": 192,
+   "frame_height": 144,
+   "columns": 8,
+   "rows": 1,
+   "origin": {
+    "x": 96,
+    "y": 141
+   },
+   "notes": "head-on hero shot for the premonition cinematic",
+   "animations": {
+    "burn": {
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "frame_ms": 70,
+     "loop": true
+    }
+   }
+  },
+  {
+   "id": "dairy_van",
+   "type": "sprite-sheet",
+   "path": "vehicles/dairy-van.png",
+   "status": "proof",
+   "frame_width": 64,
+   "frame_height": 64,
+   "columns": 16,
+   "rows": 1,
+   "origin": {
+    "x": 32,
+    "y": 32
+   },
+   "collider": {
+    "type": "obb",
+    "length": 40,
+    "width": 18
+   },
+   "index_rule": "heading"
+  },
+  {
+   "id": "arnie_early",
+   "type": "sprite-sheet",
+   "spare_frames": [
+    4,
+    5,
+    6,
+    7,
+    20,
+    21,
+    22,
+    23,
+    28,
+    29,
+    30,
+    31
+   ],
+   "path": "characters/arnie-early.png",
+   "status": "proof",
+   "frame_width": 24,
+   "frame_height": 40,
+   "columns": 8,
+   "rows": 4,
+   "origin": {
+    "x": 12,
+    "y": 36
+   },
+   "animations": {
+    "idle": {
+     "frames": [
+      0,
+      1,
+      2,
+      1,
+      0,
+      0,
+      3,
+      0
+     ],
+     "frame_ms": 220,
+     "loop": true
+    },
+    "walk": {
+     "frames": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "frame_ms": 95,
+     "loop": true
+    },
+    "interact": {
+     "frames": [
+      16,
+      17,
+      18,
+      19
+     ],
+     "frame_ms": 90,
+     "loop": false
+    },
+    "pose": {
+     "frames": [
+      24,
+      25,
+      26,
+      27
+     ],
+     "frame_ms": 200,
+     "loop": true
+    }
+   }
+  },
+  {
+   "id": "arnie_transformed",
+   "type": "sprite-sheet",
+   "spare_frames": [
+    4,
+    5,
+    6,
+    7,
+    20,
+    21,
+    22,
+    23,
+    28,
+    29,
+    30,
+    31
+   ],
+   "path": "characters/arnie-transformed.png",
+   "status": "proof",
+   "frame_width": 24,
+   "frame_height": 40,
+   "columns": 8,
+   "rows": 4,
+   "origin": {
+    "x": 12,
+    "y": 36
+   },
+   "animations": {
+    "idle": {
+     "frames": [
+      0,
+      1,
+      2,
+      1,
+      0,
+      0,
+      3,
+      0
+     ],
+     "frame_ms": 240,
+     "loop": true
+    },
+    "walk": {
+     "frames": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "frame_ms": 100,
+     "loop": true
+    },
+    "interact": {
+     "frames": [
+      16,
+      17,
+      18,
+      19
+     ],
+     "frame_ms": 90,
+     "loop": false
+    },
+    "pose": {
+     "frames": [
+      24,
+      25,
+      26,
+      27
+     ],
+     "frame_ms": 260,
+     "loop": true
+    }
+   }
+  },
+  {
+   "id": "darnell",
+   "type": "sprite-sheet",
+   "spare_frames": [
+    4,
+    5,
+    6,
+    7,
+    20,
+    21,
+    22,
+    23,
+    28,
+    29,
+    30,
+    31
+   ],
+   "path": "characters/darnell.png",
+   "status": "proof",
+   "frame_width": 24,
+   "frame_height": 40,
+   "columns": 8,
+   "rows": 4,
+   "origin": {
+    "x": 12,
+    "y": 36
+   },
+   "animations": {
+    "idle": {
+     "frames": [
+      0,
+      1,
+      2,
+      1,
+      0,
+      3,
+      0,
+      0
+     ],
+     "frame_ms": 260,
+     "loop": true
+    },
+    "walk": {
+     "frames": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "frame_ms": 110,
+     "loop": true
+    },
+    "pose": {
+     "frames": [
+      24,
+      25,
+      26,
+      27
+     ],
+     "frame_ms": 300,
+     "loop": true
+    }
+   }
+  },
+  {
+   "id": "dennis",
+   "type": "sprite-sheet",
+   "spare_frames": [
+    4,
+    5,
+    6,
+    7,
+    20,
+    21,
+    22,
+    23,
+    28,
+    29,
+    30,
+    31
+   ],
+   "path": "characters/dennis.png",
+   "status": "proof",
+   "frame_width": 24,
+   "frame_height": 40,
+   "columns": 8,
+   "rows": 4,
+   "origin": {
+    "x": 12,
+    "y": 36
+   },
+   "animations": {
+    "idle": {
+     "frames": [
+      0,
+      1,
+      2,
+      1,
+      0,
+      0,
+      3,
+      0
+     ],
+     "frame_ms": 220,
+     "loop": true
+    },
+    "walk": {
+     "frames": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "frame_ms": 95,
+     "loop": true
+    },
+    "interact": {
+     "frames": [
+      16,
+      17,
+      18,
+      19
+     ],
+     "frame_ms": 90,
+     "loop": false
+    },
+    "pose": {
+     "frames": [
+      24,
+      25,
+      26,
+      27
+     ],
+     "frame_ms": 200,
+     "loop": true
+    }
+   },
+   "notes": "Dennis Guilder (John Stockwell): varsity jacket, gray hoodie, jeans"
+  },
+  {
+   "id": "lebay",
+   "type": "sprite-sheet",
+   "spare_frames": [
+    4,
+    5,
+    6,
+    7,
+    20,
+    21,
+    22,
+    23,
+    28,
+    29,
+    30,
+    31
+   ],
+   "path": "characters/lebay.png",
+   "status": "proof",
+   "frame_width": 24,
+   "frame_height": 40,
+   "columns": 8,
+   "rows": 4,
+   "origin": {
+    "x": 12,
+    "y": 36
+   },
+   "animations": {
+    "idle": {
+     "frames": [
+      0,
+      1,
+      2,
+      1,
+      0,
+      0,
+      3,
+      0
+     ],
+     "frame_ms": 220,
+     "loop": true
+    },
+    "walk": {
+     "frames": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "frame_ms": 95,
+     "loop": true
+    },
+    "interact": {
+     "frames": [
+      16,
+      17,
+      18,
+      19
+     ],
+     "frame_ms": 90,
+     "loop": false
+    },
+    "pose": {
+     "frames": [
+      24,
+      25,
+      26,
+      27
+     ],
+     "frame_ms": 200,
+     "loop": true
+    }
+   },
+   "notes": "George LeBay (Roberts Blossom): stooped, gray hair and beard, undershirt, back brace"
+  },
+  {
+   "id": "worker_1957",
+   "type": "sprite-sheet",
+   "spare_frames": [
+    4,
+    5,
+    6,
+    7,
+    20,
+    21,
+    22,
+    23,
+    28,
+    29,
+    30,
+    31
+   ],
+   "path": "characters/worker-1957.png",
+   "status": "proof",
+   "frame_width": 24,
+   "frame_height": 40,
+   "columns": 8,
+   "rows": 4,
+   "origin": {
+    "x": 12,
+    "y": 36
+   },
+   "animations": {
+    "idle": {
+     "frames": [
+      0,
+      1,
+      2,
+      1,
+      0,
+      0,
+      3,
+      0
+     ],
+     "frame_ms": 220,
+     "loop": true
+    },
+    "walk": {
+     "frames": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "frame_ms": 95,
+     "loop": true
+    },
+    "interact": {
+     "frames": [
+      16,
+      17,
+      18,
+      19
+     ],
+     "frame_ms": 90,
+     "loop": false
+    },
+    "pose": {
+     "frames": [
+      24,
+      25,
+      26,
+      27
+     ],
+     "frame_ms": 200,
+     "loop": true
+    }
+   },
+   "notes": "Detroit line worker, 1957 (prologue extras)"
+  },
+  {
+   "id": "arnie_early_portrait",
+   "type": "image",
+   "path": "portraits/arnie-early.png",
+   "status": "proof",
+   "frame_width": 64,
+   "frame_height": 64
+  },
+  {
+   "id": "arnie_mid_portrait",
+   "type": "image",
+   "path": "portraits/arnie-mid.png",
+   "status": "proof",
+   "frame_width": 64,
+   "frame_height": 64,
+   "notes": "Chapter 2: the change begins (tape gone, hair pushed back)"
+  },
+  {
+   "id": "arnie_transformed_portrait",
+   "type": "image",
+   "path": "portraits/arnie-transformed.png",
+   "status": "proof",
+   "frame_width": 64,
+   "frame_height": 64
+  },
+  {
+   "id": "darnell_portrait",
+   "type": "image",
+   "path": "portraits/darnell.png",
+   "status": "proof",
+   "frame_width": 64,
+   "frame_height": 64
+  },
+  {
+   "id": "dennis_portrait",
+   "type": "image",
+   "path": "portraits/dennis.png",
+   "status": "proof",
+   "frame_width": 64,
+   "frame_height": 64
+  },
+  {
+   "id": "lebay_portrait",
+   "type": "image",
+   "path": "portraits/lebay.png",
+   "status": "proof",
+   "frame_width": 64,
+   "frame_height": 64
+  },
+  {
+   "id": "leigh_portrait",
+   "type": "image",
+   "path": "portraits/leigh.png",
+   "status": "proof",
+   "frame_width": 64,
+   "frame_height": 64
+  },
+  {
+   "id": "garage_background",
+   "type": "image",
+   "path": "backgrounds/darnells-garage.png",
+   "status": "proof",
+   "frame_width": 256,
+   "frame_height": 240,
+   "scene": {
+    "carGroundY": 188,
+    "carX": 128,
+    "walkY": 206,
+    "walkMin": 10,
+    "walkMax": 246
+   }
+  },
+  {
+   "id": "factory_day",
+   "type": "image",
+   "path": "backgrounds/factory-1957.png",
+   "status": "proof",
+   "frame_width": 256,
+   "frame_height": 240,
+   "scene": {
+    "lineY": 190,
+    "floorY": 206
+   }
+  },
+  {
+   "id": "factory_night",
+   "type": "image",
+   "path": "backgrounds/factory-1957-night.png",
+   "status": "proof",
+   "frame_width": 256,
+   "frame_height": 240,
+   "scene": {
+    "lineY": 190,
+    "floorY": 206
+   }
+  },
+  {
+   "id": "rockbridge_high",
+   "type": "image",
+   "path": "backgrounds/rockbridge-high.png",
+   "status": "proof",
+   "frame_width": 256,
+   "frame_height": 240,
+   "scene": {
+    "walkY": 206,
+    "walkMin": 8,
+    "walkMax": 248
+   }
+  },
+  {
+   "id": "lebay_yard",
+   "type": "image",
+   "path": "backgrounds/lebay-yard.png",
+   "status": "proof",
+   "frame_width": 256,
+   "frame_height": 240,
+   "scene": {
+    "walkY": 208,
+    "walkMin": 8,
+    "walkMax": 248,
+    "carX": 170,
+    "carGroundY": 204,
+    "doorX": 150
+   }
+  },
+  {
+   "id": "darnells_exterior",
+   "type": "image",
+   "path": "backgrounds/darnells-exterior.png",
+   "status": "proof",
+   "frame_width": 256,
+   "frame_height": 240,
+   "scene": {
+    "groundY": 206,
+    "bayX": 196
+   }
+  },
+  {
+   "id": "premonition_station",
+   "type": "image",
+   "path": "backgrounds/premonition-station.png",
+   "status": "proof",
+   "frame_width": 256,
+   "frame_height": 240,
+   "scene": {
+    "groundY": 200
+   }
+  },
+  {
+   "id": "premonition_road",
+   "type": "image",
+   "path": "backgrounds/premonition-road.png",
+   "status": "proof",
+   "frame_width": 256,
+   "frame_height": 240,
+   "scene": {
+    "groundY": 236,
+    "vanishX": 128,
+    "vanishY": 104
+   }
+  },
+  {
+   "id": "ch2_props",
+   "type": "sprite-sheet",
+   "path": "props/chapter2-parts.png",
+   "status": "proof",
+   "frame_width": 16,
+   "frame_height": 16,
+   "columns": 4,
+   "rows": 1,
+   "origin": {
+    "x": 8,
+    "y": 15
+   },
+   "frames": {
+    "headlamp": 0,
+    "grille": 1,
+    "hubcap": 2,
+    "glint": 3
+   }
+  },
+  {
+   "id": "ch1_props",
+   "type": "sprite-sheet",
+   "path": "props/chapter1-items.png",
+   "status": "proof",
+   "frame_width": 16,
+   "frame_height": 16,
+   "columns": 4,
+   "rows": 1,
+   "origin": {
+    "x": 8,
+    "y": 15
+   },
+   "frames": {
+    "gas": 0,
+    "battery": 1,
+    "cables": 2,
+    "glint": 3
+   }
+  },
+  {
+   "id": "title_backdrop",
+   "type": "image",
+   "path": "backgrounds/title.png",
+   "status": "proof",
+   "frame_width": 256,
+   "frame_height": 240
+  },
+  {
+   "id": "title_word",
+   "type": "image",
+   "path": "ui/christine-title.png",
+   "status": "proof"
+  },
+  {
+   "id": "road_night",
+   "type": "image",
+   "path": "levels/rockbridge-night.png",
+   "status": "proof",
+   "level": "levels/rockbridge-night.json"
+  },
+  {
+   "id": "font",
+   "type": "font",
+   "spare_frames": [
+    36,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63
+   ],
+   "path": "ui/font.png",
+   "status": "proof",
+   "frame_width": 8,
+   "frame_height": 8,
+   "columns": 16,
+   "rows": 4,
+   "chars": "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 .,!?'\"-:/&()+><*#%=_~"
+  },
+  {
+   "id": "ui_frame",
+   "type": "nine-slice",
+   "path": "ui/frame.png",
+   "status": "proof",
+   "frame_width": 24,
+   "frame_height": 24,
+   "slice": 6
+  },
+  {
+   "id": "ui_dash",
+   "type": "image",
+   "path": "ui/dash.png",
+   "status": "proof",
+   "frame_width": 256,
+   "frame_height": 24
+  },
+  {
+   "id": "fx_sparks",
+   "type": "sprite-sheet",
+   "path": "effects/sparks.png",
+   "status": "proof",
+   "frame_width": 8,
+   "frame_height": 8,
+   "columns": 4,
+   "rows": 1,
+   "origin": {
+    "x": 4,
+    "y": 4
+   },
+   "animations": {
+    "burst": {
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "frame_ms": 50,
+     "loop": false
+    }
+   }
+  },
+  {
+   "id": "fx_smoke",
+   "type": "sprite-sheet",
+   "path": "effects/smoke.png",
+   "status": "proof",
+   "frame_width": 16,
+   "frame_height": 16,
+   "columns": 4,
+   "rows": 1,
+   "origin": {
+    "x": 8,
+    "y": 8
+   },
+   "animations": {
+    "puff": {
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "frame_ms": 140,
+     "loop": false
+    }
+   }
+  },
+  {
+   "id": "fx_glints",
+   "type": "sprite-sheet",
+   "path": "effects/chrome-glints.png",
+   "status": "proof",
+   "frame_width": 8,
+   "frame_height": 8,
+   "columns": 4,
+   "rows": 1,
+   "origin": {
+    "x": 4,
+    "y": 4
+   },
+   "animations": {
+    "twinkle": {
+     "frames": [
+      0,
+      1,
+      2,
+      1,
+      3
+     ],
+     "frame_ms": 70,
+     "loop": false
+    }
+   }
+  },
+  {
+   "id": "christine_flames",
+   "type": "sprite-sheet",
+   "path": "effects/christine-flames.png",
+   "status": "proof",
+   "frame_width": 64,
+   "frame_height": 96,
+   "columns": 16,
+   "rows": 8,
+   "origin": {
+    "x": 32,
+    "y": 64
+   },
+   "index_rule": "frame * 16 + heading",
+   "notes": "fire layer drawn over christine_drive row 'burning'; 8-frame seamless loop per heading",
+   "animations": {
+    "burn": {
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "frame_ms": 70,
+     "loop": true
+    }
+   }
+  },
+  {
+   "id": "fx_rain",
+   "type": "sprite-sheet",
+   "path": "effects/rain.png",
+   "status": "proof",
+   "frame_width": 4,
+   "frame_height": 4,
+   "columns": 3,
+   "rows": 1,
+   "origin": {
+    "x": 2,
+    "y": 2
+   }
+  },
+  {
+   "id": "leigh",
+   "type": "sprite-sheet",
+   "spare_frames": [
+    4,
+    5,
+    6,
+    7,
+    20,
+    21,
+    22,
+    23,
+    28,
+    29,
+    30,
+    31
+   ],
+   "path": "characters/leigh.png",
+   "status": "proof",
+   "frame_width": 24,
+   "frame_height": 40,
+   "columns": 8,
+   "rows": 4,
+   "origin": {
+    "x": 12,
+    "y": 36
+   },
+   "animations": {
+    "idle": {
+     "frames": [
+      0,
+      1,
+      2,
+      1,
+      0,
+      0,
+      3,
+      0
+     ],
+     "frame_ms": 220,
+     "loop": true
+    },
+    "walk": {
+     "frames": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "frame_ms": 95,
+     "loop": true
+    },
+    "interact": {
+     "frames": [
+      16,
+      17,
+      18,
+      19
+     ],
+     "frame_ms": 90,
+     "loop": false
+    },
+    "pose": {
+     "frames": [
+      24,
+      25,
+      26,
+      27
+     ],
+     "frame_ms": 200,
+     "loop": true
+    }
+   },
+   "notes": "Dennis Guilder (John Stockwell): varsity jacket, gray hoodie, jeans"
+  },
+  {
+   "id": "dennis_football",
+   "type": "sprite-sheet",
+   "spare_frames": [
+    4,
+    5,
+    6,
+    7,
+    20,
+    21,
+    22,
+    23,
+    28,
+    29,
+    30,
+    31
+   ],
+   "path": "characters/dennis-football.png",
+   "status": "proof",
+   "frame_width": 24,
+   "frame_height": 40,
+   "columns": 8,
+   "rows": 4,
+   "origin": {
+    "x": 12,
+    "y": 36
+   },
+   "animations": {
+    "idle": {
+     "frames": [
+      0,
+      1,
+      2,
+      1,
+      0,
+      0,
+      3,
+      0
+     ],
+     "frame_ms": 220,
+     "loop": true
+    },
+    "walk": {
+     "frames": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "frame_ms": 95,
+     "loop": true
+    },
+    "interact": {
+     "frames": [
+      16,
+      17,
+      18,
+      19
+     ],
+     "frame_ms": 90,
+     "loop": false
+    },
+    "pose": {
+     "frames": [
+      24,
+      25,
+      26,
+      27
+     ],
+     "frame_ms": 200,
+     "loop": true
+    }
+   },
+   "notes": "Dennis Guilder (John Stockwell): varsity jacket, gray hoodie, jeans"
+  },
+  {
+   "id": "opponent",
+   "type": "sprite-sheet",
+   "spare_frames": [
+    4,
+    5,
+    6,
+    7,
+    20,
+    21,
+    22,
+    23,
+    28,
+    29,
+    30,
+    31
+   ],
+   "path": "characters/opponent.png",
+   "status": "proof",
+   "frame_width": 24,
+   "frame_height": 40,
+   "columns": 8,
+   "rows": 4,
+   "origin": {
+    "x": 12,
+    "y": 36
+   },
+   "animations": {
+    "idle": {
+     "frames": [
+      0,
+      1,
+      2,
+      1,
+      0,
+      0,
+      3,
+      0
+     ],
+     "frame_ms": 220,
+     "loop": true
+    },
+    "walk": {
+     "frames": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "frame_ms": 95,
+     "loop": true
+    },
+    "interact": {
+     "frames": [
+      16,
+      17,
+      18,
+      19
+     ],
+     "frame_ms": 90,
+     "loop": false
+    },
+    "pose": {
+     "frames": [
+      24,
+      25,
+      26,
+      27
+     ],
+     "frame_ms": 200,
+     "loop": true
+    }
+   },
+   "notes": "Dennis Guilder (John Stockwell): varsity jacket, gray hoodie, jeans"
+  },
+  {
+   "id": "rockbridge_field",
+   "type": "image",
+   "path": "backgrounds/rockbridge-field.png",
+   "status": "proof",
+   "frame_width": 768,
+   "frame_height": 240,
+   "scene": {
+    "walkY": 214,
+    "endZone": [
+     576,
+     656
+    ],
+    "goalX": 664,
+    "fenceX": 676,
+    "lotY": 150,
+    "carX": 724
+   }
+  },
+  {
+   "id": "christine_far",
+   "type": "sprite-sheet",
+   "path": "vehicles/christine-far.png",
+   "status": "proof",
+   "frame_width": 64,
+   "frame_height": 32,
+   "columns": 2,
+   "rows": 1,
+   "origin": {
+    "x": 32,
+    "y": 28
+   },
+   "state_frames": {
+    "dark": 0,
+    "lit": 1
+   }
+  },
+  {
+   "id": "buddy",
+   "type": "sprite-sheet",
+   "spare_frames": [
+    4,
+    5,
+    6,
+    7,
+    20,
+    21,
+    22,
+    23,
+    28,
+    29,
+    30,
+    31
+   ],
+   "path": "characters/buddy.png",
+   "status": "proof",
+   "frame_width": 24,
+   "frame_height": 40,
+   "columns": 8,
+   "rows": 4,
+   "origin": {
+    "x": 12,
+    "y": 36
+   },
+   "animations": {
+    "idle": {
+     "frames": [
+      0,
+      1,
+      2,
+      1,
+      0,
+      0,
+      3,
+      0
+     ],
+     "frame_ms": 220,
+     "loop": true
+    },
+    "walk": {
+     "frames": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "frame_ms": 95,
+     "loop": true
+    },
+    "interact": {
+     "frames": [
+      16,
+      17,
+      18,
+      19
+     ],
+     "frame_ms": 90,
+     "loop": false
+    },
+    "pose": {
+     "frames": [
+      24,
+      25,
+      26,
+      27
+     ],
+     "frame_ms": 200,
+     "loop": true
+    }
+   },
+   "notes": "Dennis Guilder (John Stockwell): varsity jacket, gray hoodie, jeans"
+  },
+  {
+   "id": "buddy_portrait",
+   "type": "image",
+   "path": "portraits/buddy.png",
+   "status": "proof",
+   "frame_width": 64,
+   "frame_height": 64
+  },
+  {
+   "id": "drivein_lot",
+   "type": "image",
+   "path": "backgrounds/drivein-lot.png",
+   "status": "proof",
+   "frame_width": 256,
+   "frame_height": 240,
+   "scene": {
+    "groundY": 204,
+    "walkY": 208,
+    "carX": 104,
+    "doorX": 214,
+    "screen": [
+     16,
+     16,
+     132,
+     66
+    ],
+    "postX": 34
+   }
+  },
+  {
+   "id": "cabin",
+   "type": "image",
+   "path": "backgrounds/fury-cabin.png",
+   "status": "proof",
+   "frame_width": 256,
+   "frame_height": 240,
+   "scene": {
+    "screen": [
+     96,
+     36,
+     64,
+     30
+    ],
+    "knobs": [
+     [
+      16,
+      127
+     ],
+     [
+      239,
+      127
+     ]
+    ],
+    "glass": [
+     [
+      34,
+      16
+     ],
+     [
+      222,
+      16
+     ],
+     [
+      246,
+      124
+     ],
+     [
+      10,
+      124
+     ]
+    ],
+    "arnieX": 78,
+    "leighX": 180,
+    "peopleY": 206
+   }
+  },
+  {
+   "id": "cabin_seat",
+   "type": "image",
+   "path": "backgrounds/fury-cabin-seat.png",
+   "status": "proof",
+   "frame_width": 256,
+   "frame_height": 240
+  },
+  {
+   "id": "cabin_glow",
+   "type": "image",
+   "path": "effects/fury-cabin-glow.png",
+   "status": "proof",
+   "frame_width": 256,
+   "frame_height": 240
+  },
+  {
+   "id": "cabin_people",
+   "type": "sprite-sheet",
+   "path": "characters/cabin-people.png",
+   "status": "proof",
+   "frame_width": 112,
+   "frame_height": 100,
+   "columns": 4,
+   "rows": 1,
+   "origin": {
+    "x": 56,
+    "y": 99
+   },
+   "state_frames": {
+    "arnie": 0,
+    "leigh": 1,
+    "leigh_choke": 2,
+    "leigh_pound": 3
+   }
+  },
+  {
+   "id": "patron",
+   "type": "sprite-sheet",
+   "spare_frames": [
+    4,
+    5,
+    6,
+    7,
+    20,
+    21,
+    22,
+    23,
+    28,
+    29,
+    30,
+    31
+   ],
+   "path": "characters/patron.png",
+   "status": "proof",
+   "frame_width": 24,
+   "frame_height": 40,
+   "columns": 8,
+   "rows": 4,
+   "origin": {
+    "x": 12,
+    "y": 36
+   },
+   "animations": {
+    "idle": {
+     "frames": [
+      0,
+      1,
+      2,
+      1,
+      0,
+      0,
+      3,
+      0
+     ],
+     "frame_ms": 220,
+     "loop": true
+    },
+    "walk": {
+     "frames": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "frame_ms": 95,
+     "loop": true
+    },
+    "interact": {
+     "frames": [
+      16,
+      17,
+      18,
+      19
+     ],
+     "frame_ms": 90,
+     "loop": false
+    },
+    "pose": {
+     "frames": [
+      24,
+      25,
+      26,
+      27
+     ],
+     "frame_ms": 200,
+     "loop": true
+    }
+   },
+   "notes": "Dennis Guilder (John Stockwell): varsity jacket, gray hoodie, jeans"
+  },
+  {
+   "id": "moochie",
+   "type": "sprite-sheet",
+   "spare_frames": [
+    4,
+    5,
+    6,
+    7,
+    20,
+    21,
+    22,
+    23,
+    28,
+    29,
+    30,
+    31
+   ],
+   "path": "characters/moochie.png",
+   "status": "proof",
+   "frame_width": 24,
+   "frame_height": 40,
+   "columns": 8,
+   "rows": 4,
+   "origin": {
+    "x": 12,
+    "y": 36
+   },
+   "animations": {
+    "idle": {
+     "frames": [
+      0,
+      1,
+      2,
+      1,
+      0,
+      0,
+      3,
+      0
+     ],
+     "frame_ms": 220,
+     "loop": true
+    },
+    "walk": {
+     "frames": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "frame_ms": 95,
+     "loop": true
+    },
+    "interact": {
+     "frames": [
+      16,
+      17,
+      18,
+      19
+     ],
+     "frame_ms": 90,
+     "loop": false
+    },
+    "pose": {
+     "frames": [
+      24,
+      25,
+      26,
+      27
+     ],
+     "frame_ms": 200,
+     "loop": true
+    }
+   },
+   "notes": "Dennis Guilder (John Stockwell): varsity jacket, gray hoodie, jeans"
+  },
+  {
+   "id": "richie",
+   "type": "sprite-sheet",
+   "spare_frames": [
+    4,
+    5,
+    6,
+    7,
+    20,
+    21,
+    22,
+    23,
+    28,
+    29,
+    30,
+    31
+   ],
+   "path": "characters/richie.png",
+   "status": "proof",
+   "frame_width": 24,
+   "frame_height": 40,
+   "columns": 8,
+   "rows": 4,
+   "origin": {
+    "x": 12,
+    "y": 36
+   },
+   "animations": {
+    "idle": {
+     "frames": [
+      0,
+      1,
+      2,
+      1,
+      0,
+      0,
+      3,
+      0
+     ],
+     "frame_ms": 220,
+     "loop": true
+    },
+    "walk": {
+     "frames": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "frame_ms": 95,
+     "loop": true
+    },
+    "interact": {
+     "frames": [
+      16,
+      17,
+      18,
+      19
+     ],
+     "frame_ms": 90,
+     "loop": false
+    },
+    "pose": {
+     "frames": [
+      24,
+      25,
+      26,
+      27
+     ],
+     "frame_ms": 200,
+     "loop": true
+    }
+   },
+   "notes": "Dennis Guilder (John Stockwell): varsity jacket, gray hoodie, jeans"
+  },
+  {
+   "id": "vandenberg",
+   "type": "sprite-sheet",
+   "spare_frames": [
+    4,
+    5,
+    6,
+    7,
+    20,
+    21,
+    22,
+    23,
+    28,
+    29,
+    30,
+    31
+   ],
+   "path": "characters/vandenberg.png",
+   "status": "proof",
+   "frame_width": 24,
+   "frame_height": 40,
+   "columns": 8,
+   "rows": 4,
+   "origin": {
+    "x": 12,
+    "y": 36
+   },
+   "animations": {
+    "idle": {
+     "frames": [
+      0,
+      1,
+      2,
+      1,
+      0,
+      0,
+      3,
+      0
+     ],
+     "frame_ms": 220,
+     "loop": true
+    },
+    "walk": {
+     "frames": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "frame_ms": 95,
+     "loop": true
+    },
+    "interact": {
+     "frames": [
+      16,
+      17,
+      18,
+      19
+     ],
+     "frame_ms": 90,
+     "loop": false
+    },
+    "pose": {
+     "frames": [
+      24,
+      25,
+      26,
+      27
+     ],
+     "frame_ms": 200,
+     "loop": true
+    }
+   },
+   "notes": "Dennis Guilder (John Stockwell): varsity jacket, gray hoodie, jeans"
+  },
+  {
+   "id": "alley",
+   "type": "image",
+   "path": "backgrounds/decatur-alley.png",
+   "status": "proof",
+   "frame_width": 512,
+   "frame_height": 240,
+   "scene": {
+    "groundY": 204,
+    "walkY": 206,
+    "bayX0": 418,
+    "bayX1": 500,
+    "lintelY": 182,
+    "deadEnd": 492,
+    "lampX": 150,
+    "w": 512
+   }
+  },
+  {
+   "id": "alley_fg",
+   "type": "image",
+   "path": "backgrounds/decatur-alley-fg.png",
+   "status": "proof",
+   "frame_width": 512,
+   "frame_height": 240
+  },
+  {
+   "id": "junkins",
+   "type": "sprite-sheet",
+   "spare_frames": [
+    4,
+    5,
+    6,
+    7,
+    20,
+    21,
+    22,
+    23,
+    28,
+    29,
+    30,
+    31
+   ],
+   "path": "characters/junkins.png",
+   "status": "proof",
+   "frame_width": 24,
+   "frame_height": 40,
+   "columns": 8,
+   "rows": 4,
+   "origin": {
+    "x": 12,
+    "y": 36
+   },
+   "animations": {
+    "idle": {
+     "frames": [
+      0,
+      1,
+      2,
+      1,
+      0,
+      0,
+      3,
+      0
+     ],
+     "frame_ms": 220,
+     "loop": true
+    },
+    "walk": {
+     "frames": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "frame_ms": 95,
+     "loop": true
+    },
+    "interact": {
+     "frames": [
+      16,
+      17,
+      18,
+      19
+     ],
+     "frame_ms": 90,
+     "loop": false
+    },
+    "pose": {
+     "frames": [
+      24,
+      25,
+      26,
+      27
+     ],
+     "frame_ms": 200,
+     "loop": true
+    }
+   },
+   "notes": "Dennis Guilder (John Stockwell): varsity jacket, gray hoodie, jeans"
+  },
+  {
+   "id": "junkins_portrait",
+   "type": "image",
+   "path": "portraits/junkins.png",
+   "status": "proof",
+   "frame_width": 64,
+   "frame_height": 64
+  },
+  {
+   "id": "den",
+   "type": "image",
+   "path": "backgrounds/darnell-den.png",
+   "status": "proof",
+   "frame_width": 256,
+   "frame_height": 240,
+   "scene": {
+    "groundY": 200,
+    "walkY": 206,
+    "walkMin": 34,
+    "walkMax": 230,
+    "windows": [
+     [
+      66,
+      92,
+      44,
+      50
+     ],
+     [
+      146,
+      92,
+      44,
+      50
+     ]
+    ],
+    "phoneX": 222,
+    "chairX": 40,
+    "doorX": 14
+   }
+  },
+  {
+   "id": "arena",
+   "type": "image",
+   "path": "backgrounds/darnell-arena.png",
+   "status": "proof",
+   "frame_width": 512,
+   "frame_height": 240,
+   "scene": {
+    "w": 512,
+    "groundY": 204,
+    "walkY": 206,
+    "door": [
+     0,
+     58
+    ],
+    "switchX": 66,
+    "pit": [
+     156,
+     206
+    ],
+    "stairs": [
+     262,
+     300
+    ],
+    "landingY": 150,
+    "office": [
+     300,
+     392
+    ],
+    "bayX": 432
+   }
+  },
+  {
+   "id": "loader",
+   "type": "sprite-sheet",
+   "path": "vehicles/loader.png",
+   "status": "proof",
+   "frame_width": 120,
+   "frame_height": 80,
+   "origin": {
+    "x": 56,
+    "y": 78
+   },
+   "frame_labels": [
+    "bucket low a",
+    "bucket low b",
+    "bucket high a",
+    "bucket high b",
+    "bucket mid"
+   ],
+   "columns": 5,
+   "rows": 1
+  },
+  {
+   "id": "yard",
+   "type": "image",
+   "path": "backgrounds/salvage-yard.png",
+   "status": "proof",
+   "frame_width": 256,
+   "frame_height": 240,
+   "scene": {
+    "groundY": 204,
+    "walkY": 206,
+    "chamber": [
+     82,
+     206
+    ],
+    "chamberTop": 160,
+    "ramX": 60,
+    "boxX": 36,
+    "stackX": 214
+   }
+  },
+  {
+   "id": "cube",
+   "type": "sprite-sheet",
+   "path": "vehicles/christine-cube.png",
+   "status": "proof",
+   "frame_width": 64,
+   "frame_height": 48,
+   "columns": 2,
+   "rows": 1,
+   "origin": {
+    "x": 32,
+    "y": 47
+   },
+   "frame_labels": [
+    "still",
+    "grille flexes"
+   ]
+  },
+  {
+   "id": "cube_close",
+   "type": "sprite-sheet",
+   "path": "backgrounds/christine-cube-close.png",
+   "status": "proof",
+   "frame_width": 256,
+   "frame_height": 240,
+   "columns": 3,
+   "rows": 1,
+   "origin": {
+    "x": 0,
+    "y": 0
+   },
+   "frame_labels": [
+    "still",
+    "grille flexes",
+    "a lamp glows"
+   ]
+  }
+ ],
+ "data": {
+  "handling": "data/handling.json",
+  "dialogue": "data/dialogue.json",
+  "level": "levels/rockbridge-night.json",
+  "chapter2": "data/chapter2.json",
+  "chapter1": "data/chapter1.json",
+  "chapter3": "data/chapter3.json",
+  "chapter6": "data/chapter6.json",
+  "chapter4": "data/chapter4.json",
+  "chapter5": "data/chapter5.json",
+  "chapter7": "data/chapter7.json",
+  "chapter8": "data/chapter8.json",
+  "epilogue": "data/epilogue.json"
+ },
+ "audio": {
+  "possession": "audio/possession.wav"
+ },
+ "audio_notes": {
+  "possession": "User-supplied 10 s chiptune (pulse/triangle/noise, 'horror' preset). Two phrases split by a silence at 4.5-5.0 s; the drive possession and premonition are timed to it."
+ }
+}

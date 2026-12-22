@@ -1,0 +1,75 @@
+{
+ "id": "chapter7",
+ "card": [
+  "CHAPTER 7",
+  "THE LAST RIDE"
+ ],
+ "nye_card": [
+  "NEW YEAR'S EVE, 1978",
+  "ARNIE OFFERS DENNIS A RIDE HOME."
+ ],
+ "ride": {
+  "goal": "bend",
+  "banner": "NEW YEAR'S EVE",
+  "objective": "DRIVE DENNIS HOME",
+  "lines": [
+   {
+    "at": 40,
+    "key": "ch7_ride_1"
+   },
+   {
+    "at": 120,
+    "key": "ch7_ride_2"
+   },
+   {
+    "at": 285,
+    "key": "ch7_ride_3"
+   }
+  ],
+  "seize": [
+   {
+    "at": 170,
+    "len": 100,
+    "speed": 240,
+    "line": "ch7_seize_1"
+   },
+   {
+    "at": 330,
+    "len": 100000,
+    "speed": 270,
+    "line": "ch7_seize_2"
+   }
+  ],
+  "hit": "ch7_ride_hit",
+  "end": "ch7_ride_end"
+ },
+ "den_card": [
+  "THAT NIGHT",
+  "ACROSS TOWN"
+ ],
+ "den": {
+  "sweep_secs": 5.0,
+  "on": 0.5,
+  "caught_hold": 1.1,
+  "grace": 1.8,
+  "push": 14,
+  "walk": 40,
+  "quiet": 2.2
+ },
+ "morning_card": [
+  "JANUARY 1, 1979",
+  "WILL DARNELL WAS FOUND",
+  "IN WHAT WAS LEFT OF HIS DEN."
+ ],
+ "lebay_card": [
+  "THAT AFTERNOON",
+  "GEORGE LEBAY'S HOUSE"
+ ],
+ "end_card": [
+  "END OF CHAPTER 7",
+  "DENNIS AND LEIGH KNOW",
+  "WHAT SHE IS.",
+  "",
+  "NEXT: DARNELL'S - FINAL SHOWDOWN"
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "card": [
+  "CHAPTER 4",
+  "UNDER THE DRIVE-IN LIGHTS",
+  "",
+  "ROCKBRIDGE, CALIFORNIA",
+  "NOVEMBER 1978"
+ ],
+ "reply_choice": [
+  "SHE'S JUST A CAR",
+  "DON'T TALK ABOUT HER"
+ ],
+ "breath": {
+  "drain_inside": 0.05,
+  "drain_outside": 0.028,
+  "floor": 0.12
+ },
+ "locks": {
+  "pulls_before_seize": 3,
+  "seize_after": 8,
+  "seize_hold": 3.2
+ },
+ "lot": {
+  "start_x": 206,
+  "door_x": 132,
+  "run": 64,
+  "tugs_before_hint": 2
+ },
+ "rescue_card": [
+  "A MAN FROM THE NEXT ROW",
+  "GOT HER BREATHING AGAIN."
+ ],
+ "end_card": [
+  "END OF CHAPTER 4",
+  "",
+  "THREE WAS A CROWD.",
+  "",
+  "NEXT: THE RESURRECTION"
+ ]
+}

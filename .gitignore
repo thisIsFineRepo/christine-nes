@@ -1,0 +1,4 @@
+# review screenshots and machine files stay local
+captures/
+.DS_Store
+node_modules/

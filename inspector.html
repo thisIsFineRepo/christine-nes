@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CHRISTINE — Art Inspector</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg:#0b0d16; --panel:#131728; --line:#262c45; --ink:#c9d2de; --dim:#6b7590; --acc:#97e4d3; --warn:#f3c66e; --err:#ff7a63; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:12px/1.4 ui-monospace, Menlo, monospace; display:grid; grid-template-columns: 250px minmax(0,1fr) 290px; height:100vh; }
+  aside, section { overflow:auto; }
+  aside { background:var(--panel); border-right:1px solid var(--line); padding:10px; }
+  #side { border-left:1px solid var(--line); border-right:0; }
+  h1 { font-size:13px; letter-spacing:.12em; color:var(--acc); margin:0 0 10px; }
+  h2 { font-size:11px; color:var(--dim); letter-spacing:.1em; margin:14px 0 6px; text-transform:uppercase; }
+  .asset { padding:4px 6px; border-radius:4px; cursor:pointer; display:flex; justify-content:space-between; gap:6px; }
+  .asset:hover { background:#1b2038; } .asset.on { background:#1f2a44; color:var(--acc); }
+  .asset small { color:var(--dim); }
+  .badge { font-size:10px; padding:0 5px; border-radius:8px; background:#2a2f48; color:var(--warn); }
+  section { display:grid; grid-template-rows:auto minmax(0,1fr) auto; grid-template-columns:minmax(0,1fr); min-width:0; min-height:0; }
+  #bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:8px 10px; border-bottom:1px solid var(--line); background:var(--panel); }
+  #bar label { display:flex; gap:4px; align-items:center; color:var(--dim); }
+  button, select, input[type=range] { accent-color: var(--acc); }
+  button, select { background:#1b2038; color:var(--ink); border:1px solid var(--line); border-radius:4px; padding:3px 8px; font:inherit; cursor:pointer; }
+  button:hover { border-color:var(--acc); }
+  #stage { overflow:auto; display:grid; place-items:center; padding:20px; }
+  canvas { image-rendering:pixelated; image-rendering:crisp-edges; }
+  #strip { display:flex; gap:4px; padding:8px; overflow-x:auto; border-top:1px solid var(--line); background:var(--panel); }
+  #strip canvas { border:1px solid var(--line); cursor:pointer; background:#1b2142; }
+  #strip canvas.on { border-color:var(--acc); }
+  dl { display:grid; grid-template-columns: 110px 1fr; gap:2px 8px; margin:0; } dt { color:var(--dim); } dd { margin:0; word-break:break-all; }
+  .diag { padding:3px 6px; border-radius:3px; margin:2px 0; } .diag.error { background:#3a1616; color:var(--err); } .diag.ok { background:#12301f; color:#7fe0a0; } .diag.warn { background:#3a3016; color:var(--warn); }
+  #drop { border:1px dashed var(--line); border-radius:6px; padding:10px; text-align:center; color:var(--dim); margin-top:6px; }
+  #drop.hot { border-color:var(--acc); color:var(--acc); }
+  .row { display:flex; gap:6px; flex-wrap:wrap; margin:4px 0; }
+  .note { color:var(--dim); }
+</style>
+</head>
+<body>
+<aside>
+  <h1>CHRISTINE · ART INSPECTOR</h1>
+  <div class="note">Phase 1 assets from <b>assets/manifest.json</b>. Status <span class="badge">proof</span> = awaiting visual approval.</div>
+  <h2>Assets</h2>
+  <div id="list"></div>
+</aside>
+<section>
+  <div id="bar">
+    <label>zoom <select id="zoom"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>6</option><option>8</option></select></label>
+    <label><input type="checkbox" id="grid"> pixel grid</label>
+    <label><input type="checkbox" id="frames" checked> frame grid</label>
+    <label><input type="checkbox" id="anchor" checked> anchor + collider</label>
+    <label><input type="checkbox" id="lights"> light layer</label>
+    <label><input type="checkbox" id="fire"> fire layer</label>
+    <label>bg <select id="bg"><option value="#1b2142">night</option><option value="#5c5b57">garage floor</option><option value="#30343b">asphalt</option><option value="#262a33">asphalt</option><option value="checker">checker</option></select></label>
+    <label>view <select id="mode"><option value="frame">single frame</option><option value="sheet">whole sheet</option></select></label>
+    <button id="reload">⟳ Reload from disk</button>
+  </div>
+  <div id="stage"><canvas id="view"></canvas></div>
+  <div>
+    <div id="bar2" style="display:flex;gap:10px;align-items:center;padding:8px 10px;border-top:1px solid var(--line);background:var(--panel)">
+      <button id="play">▶ play</button>
+      <label style="color:var(--dim)">frame <input type="range" id="scrub" min="0" max="0" value="0" style="width:260px"></label>
+      <span id="fi"></span>
+      <label style="color:var(--dim)" id="animwrap">anim <select id="anim"></select></label>
+      <label style="color:var(--dim)" id="headwrap">headings <select id="hset"><option value="8">8-way</option><option value="16">16-way</option></select></label>
+      <label style="color:var(--dim)" id="rowwrap">condition <select id="row"></select></label>
+    </div>
+    <div id="strip"></div>
+  </div>
+</section>
+<aside id="side">
+  <h2>Contract</h2><dl id="meta"></dl>
+  <h2>Validation</h2><div id="diag"></div>
+  <h2>Replace art</h2>
+  <div class="note">Drop a PNG (same frame contract) to preview it in place — in the game too, via F9 after saving it over the file on disk.</div>
+  <div id="drop">drop PNG here or <input type="file" id="file" accept="image/png"></div>
+  <div class="row"><button id="revert">Revert replacement</button></div>
+  <h2>Origin / timing (live, not saved)</h2>
+  <div class="row"><label>origin x <input type="number" id="ox" style="width:56px"></label><label>y <input type="number" id="oy" style="width:56px"></label></div>
+  <div class="row"><label>frame ms <input type="number" id="fms" style="width:70px"></label></div>
+  <div class="note">Edit these in manifest.json to make them permanent; the game reads them on F9.</div>
+</aside>
+<script type="module">
+import { Assets } from './src/engine/assets.js';
+const A = new Assets('assets/');
+const $ = id => document.getElementById(id);
+let cur = null, frame = 0, playing = false, t0 = 0, override = {};
+const view = $('view'), vctx = view.getContext('2d');
+
+async function boot(bust) {
+  await A.load(bust);
+  $('list').innerHTML = '';
+  for (const a of A.manifest.assets) {
+    const d = document.createElement('div'); d.className = 'asset'; d.dataset.id = a.id;
+    d.innerHTML = `<span>${a.id}</span><small>${a.type.replace('sprite-sheet', 'sheet')} <span class="badge">${a.status}</span></small>`;
+    d.onclick = () => select(a.id); $('list').append(d);
+  }
+  select(cur?.id || 'christine_drive');
+}
+function frames(a) { return (a.columns || 1) * (a.rows || 1); }
+function select(id) {
+  cur = A.get(id); frame = 0; override = {};
+  document.querySelectorAll('.asset').forEach(e => e.classList.toggle('on', e.dataset.id === id));
+  const isDrive = !!cur.headings, rows = cur.condition_rows || cur.rows_meaning;
+  $('headwrap').style.display = isDrive ? '' : 'none';
+  $('rowwrap').style.display = rows ? '' : 'none';
+  $('row').innerHTML = (rows || []).map((r, i) => `<option value="${i}">${i}: ${r}</option>`).join('');
+  const anims = Object.keys(cur.animations || {});
+  $('animwrap').style.display = anims.length ? '' : 'none';
+  $('anim').innerHTML = anims.map(n => `<option>${n}</option>`).join('');
+  $('scrub').max = frames(cur) - 1; $('scrub').value = 0;
+  $('ox').value = cur.origin?.x ?? ''; $('oy').value = cur.origin?.y ?? '';
+  const an = cur.animations && cur.animations[anims[0]]; $('fms').value = an ? (Array.isArray(an.frame_ms) ? an.frame_ms[0] : an.frame_ms) : '';
+  $('mode').value = frames(cur) > 1 ? 'frame' : 'sheet';
+  meta(); validate(); strip(); draw();
+}
+function meta() {
+  const a = cur, img = A.img(a.id);
+  const rows = [['id', a.id], ['path', a.path], ['type', a.type], ['status', a.status], ['image', img ? `${img.width}×${img.height}` : 'missing'],
+    ['frame', a.frame_width ? `${a.frame_width}×${a.frame_height}` : '—'], ['grid', a.columns ? `${a.columns} × ${a.rows || 1}` : '—'],
+    ['origin', a.origin ? `${a.origin.x}, ${a.origin.y}` : '—'], ['collider', a.collider ? `${a.collider.type} ${a.collider.length}×${a.collider.width}` : '—'],
+    ['index rule', a.index_rule || '—'], ['layers', a.layers ? Object.entries(a.layers).map(([k, v]) => `${k}: ${v}`).join(', ') : '—']];
+  if (a.frame_labels) rows.push(['labels', a.frame_labels.map((l, i) => `${i} ${l}`).join(' · ')]);
+  if (a.endpoint_match) rows.push(['endpoints', `${a.endpoint_match.start} → ${a.endpoint_match.end}`]);
+  $('meta').innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+}
+function pixelsOf(id, index) {
+  const a = A.get(id), img = A.img(id); const fw = a.frame_width || img.width, fh = a.frame_height || img.height;
+  const c = document.createElement('canvas'); c.width = fw; c.height = fh; const x = c.getContext('2d');
+  x.drawImage(img, (index % (a.columns || 1)) * fw, Math.floor(index / (a.columns || 1)) * fh, fw, fh, 0, 0, fw, fh);
+  return x.getImageData(0, 0, fw, fh).data;
+}
+function validate() {
+  const a = cur, img = A.img(a.id), out = [];
+  const add = (level, msg) => out.push(`<div class="diag ${level}">${msg}</div>`);
+  if (!img) { add('error', 'image failed to load'); $('diag').innerHTML = out.join(''); return; }
+  if (a.columns) { const ew = a.frame_width * a.columns, eh = a.frame_height * (a.rows || 1);
+    add(img.width === ew && img.height === eh ? 'ok' : 'error', `sheet ${img.width}×${img.height} vs contract ${ew}×${eh}`); }
+  if (a.columns && frames(a) > 1) {
+    let empty = []; for (let i = 0; i < frames(a); i++) { const p = pixelsOf(a.id, i); let any = false; for (let k = 3; k < p.length; k += 4) if (p[k]) { any = true; break; } if (!any) empty.push(i); }
+    const allowed = [...(a.spare_frames || []), ...(a.optional_rows || []).flatMap(r => [...Array(a.columns).keys()].map(c => r * a.columns + c))];
+    const bad = empty.filter(i => !allowed.includes(i));
+    add(bad.length ? 'error' : 'ok', bad.length ? `empty frames: ${bad.join(', ')}` : `all ${frames(a) - allowed.length} required frames have pixels`);
+  }
+  if (a.headings && a.origin) { // anchor drift: alpha-weighted centroid of each heading in pristine row
+    let worst = 0; for (let h = 0; h < a.columns; h++) { const p = pixelsOf(a.id, h); let sx = 0, sy = 0, n = 0;
+      for (let y = 0; y < a.frame_height; y++) for (let x = 0; x < a.frame_width; x++) if (p[(y * a.frame_width + x) * 4 + 3]) { sx += x; sy += y; n++; }
+      const dx = sx / n - a.origin.x, dy = sy / n - (a.origin.y - 4); worst = Math.max(worst, Math.hypot(dx, dy)); }
+    add(worst < 4 ? 'ok' : 'warn', `heading centroid drift ≤ ${worst.toFixed(1)}px from shared pivot`);
+  }
+  if (a.endpoint_match) {
+    const [sid, sk] = a.endpoint_match.start.split(':'), [eid, ek] = a.endpoint_match.end.split(':');
+    const same = (p, q) => p.length === q.length && p.every((v, i) => v === q[i]);
+    add(same(pixelsOf(a.id, 0), pixelsOf(sid, A.get(sid).state_frames[sk])) ? 'ok' : 'error', `frame 0 == ${a.endpoint_match.start}`);
+    add(same(pixelsOf(a.id, frames(a) - 1), pixelsOf(eid, A.get(eid).state_frames[ek])) ? 'ok' : 'error', `last frame == ${a.endpoint_match.end}`);
+  }
+  for (const d of A.diagnostics.filter(d => d.id === a.id)) add(d.level, d.msg);
+  if (override.replaced) add('warn', 'showing in-memory replacement');
+  $('diag').innerHTML = out.join('');
+}
+function headingList() { if (!cur.headings) return null; return $('hset').value === '8' ? cur.heading_subset_8 : [...Array(16).keys()]; }
+function strip() {
+  const s = $('strip'); s.innerHTML = '';
+  if (!cur.columns || frames(cur) < 2) return;
+  let idxs = [...Array(frames(cur)).keys()];
+  const hl = headingList(); if (hl) idxs = hl.map(h => +$('row').value * cur.columns + h);
+  for (const i of idxs) {
+    const c = document.createElement('canvas'); c.width = cur.frame_width; c.height = cur.frame_height;
+    c.style.width = `${cur.frame_width * (cur.frame_width > 64 ? 1 : 1.5)}px`;
+    const x = c.getContext('2d'); A.draw(x, cur.id, i, cur.origin?.x ?? 0, cur.origin?.y ?? 0);
+    c.title = `frame ${i}` + (hl ? ` · ${cur.headings[i % cur.columns]}` : '');
+    c.onclick = () => { frame = i; $('scrub').value = i; draw(); };
+    if (i === frame) c.classList.add('on');
+    s.append(c);
+  }
+}
+function bgFill(ctx, w, h, z) {
+  const v = $('bg').value;
+  if (v === 'checker') { for (let y = 0; y < h; y += 8) for (let x = 0; x < w; x += 8) { ctx.fillStyle = ((x + y) / 8) % 2 ? '#2a2f48' : '#1b2038'; ctx.fillRect(x, y, 8, 8); } }
+  else { ctx.fillStyle = v; ctx.fillRect(0, 0, w, h); }
+}
+function draw() {
+  if (!cur) return;
+  const img = A.img(cur.id); if (!img) return;
+  const z = +$('zoom').value, sheetMode = $('mode').value === 'sheet' || !cur.columns;
+  const fw = sheetMode ? img.width : cur.frame_width, fh = sheetMode ? img.height : cur.frame_height;
+  view.width = fw * z; view.height = fh * z; vctx.imageSmoothingEnabled = false;
+  bgFill(vctx, view.width, view.height, z);
+  const ox = +$('ox').value || 0, oy = +$('oy').value || 0;
+  if (sheetMode) vctx.drawImage(img, 0, 0, fw * z, fh * z);
+  else {
+    const c = document.createElement('canvas'); c.width = fw; c.height = fh; const x = c.getContext('2d');
+    const save = cur.origin; cur.origin = cur.origin ? { x: ox, y: oy } : undefined;
+    A.draw(x, cur.id, frame, ox, oy);
+    if ($('lights').checked && cur.layers?.lights) { const L = A.get(cur.layers.lights); const li = cur.id === 'christine_drive' ? (frame >= 48 && frame < 64 ? 16 : 0) + (frame % 16) : 0; A.draw(x, L.id, li, ox, oy); }
+    if ($('fire').checked) A.draw(x, 'christine_flames', A.animFrame('christine_flames', 'burn', performance.now()), ox, oy + 4);
+    cur.origin = save;
+    vctx.drawImage(c, 0, 0, fw * z, fh * z);
+  }
+  if ($('grid').checked && z >= 3) { vctx.strokeStyle = 'rgba(255,255,255,.07)'; vctx.beginPath(); for (let x = 0; x <= fw; x++) { vctx.moveTo(x * z + .5, 0); vctx.lineTo(x * z + .5, fh * z); } for (let y = 0; y <= fh; y++) { vctx.moveTo(0, y * z + .5); vctx.lineTo(fw * z, y * z + .5); } vctx.stroke(); }
+  if (sheetMode && $('frames').checked && cur.columns) { vctx.strokeStyle = 'rgba(151,228,211,.45)'; for (let c = 0; c <= cur.columns; c++) { vctx.beginPath(); vctx.moveTo(c * cur.frame_width * z + .5, 0); vctx.lineTo(c * cur.frame_width * z + .5, fh * z); vctx.stroke(); } for (let r = 0; r <= (cur.rows || 1); r++) { vctx.beginPath(); vctx.moveTo(0, r * cur.frame_height * z + .5); vctx.lineTo(fw * z, r * cur.frame_height * z + .5); vctx.stroke(); } }
+  if (!sheetMode && $('anchor').checked && cur.origin) {
+    const ax = ox * z, ay = oy * z;
+    vctx.strokeStyle = '#ff5a40'; vctx.beginPath(); vctx.moveTo(ax - 8, ay + .5); vctx.lineTo(ax + 8, ay + .5); vctx.moveTo(ax + .5, ay - 8); vctx.lineTo(ax + .5, ay + 8); vctx.stroke();
+    if (cur.collider) { // oriented collider for this heading, from the manifest – never from pixels
+      const h = frame % cur.columns, a = -Math.PI / 2 + h * (Math.PI * 2 / cur.columns), L = cur.collider.length * z / 2, W = cur.collider.width * z / 2;
+      const pts = [[L, W], [L, -W], [-L, -W], [-L, W]].map(([u, v]) => [ax + u * Math.cos(a) - v * Math.sin(a), ay + u * Math.sin(a) + v * Math.cos(a)]);
+      vctx.strokeStyle = '#97e4d3'; vctx.setLineDash([4, 3]); vctx.beginPath(); pts.forEach(([x, y], i) => (i ? vctx.lineTo(x, y) : vctx.moveTo(x, y))); vctx.closePath(); vctx.stroke(); vctx.setLineDash([]);
+      vctx.fillStyle = '#97e4d3'; const [fx, fy] = [ax + Math.cos(a) * L, ay + Math.sin(a) * L]; vctx.fillRect(fx - 2, fy - 2, 4, 4);
+    }
+    if (cur.id.startsWith('cast_') || cur.id.startsWith('christine_garage') || cur.id === 'christine_regeneration') { vctx.strokeStyle = 'rgba(243,198,110,.6)'; vctx.beginPath(); vctx.moveTo(0, ay + .5); vctx.lineTo(fw * z, ay + .5); vctx.stroke(); }
+  }
+  const hl = cur.headings ? ` · ${cur.headings[frame % cur.columns]} · ${(cur.condition_rows || [])[Math.floor(frame / cur.columns)] || ''}` : '';
+  const lab = cur.frame_labels ? ` · ${cur.frame_labels[frame]}` : '';
+  $('fi').textContent = `${frame} / ${frames(cur) - 1}${hl}${lab}`;
+  document.querySelectorAll('#strip canvas').forEach(c => c.classList.toggle('on', c.title.startsWith(`frame ${frame}`)));
+}
+function tick(now) {
+  if (playing && cur) {
+    const name = $('anim').value; const an = cur.animations?.[name];
+    if (an) { const ms = +$('fms').value; const c2 = { ...an, frame_ms: Array.isArray(an.frame_ms) && ms === an.frame_ms[0] ? an.frame_ms : ms || an.frame_ms };
+      cur.animations[name] = c2; frame = A.animFrame(cur.id, name, now - t0); cur.animations[name] = an; }
+    else if (cur.headings) { const hl = headingList(); const k = Math.floor((now - t0) / 140) % hl.length; frame = +$('row').value * cur.columns + hl[k]; }
+    else frame = Math.floor((now - t0) / 120) % frames(cur);
+    $('scrub').value = frame; draw();
+  } else if ($('fire').checked) draw();
+  requestAnimationFrame(tick);
+}
+$('play').onclick = () => { playing = !playing; t0 = performance.now(); $('play').textContent = playing ? '❚❚ pause' : '▶ play'; };
+$('scrub').oninput = e => { frame = +e.target.value; draw(); };
+for (const id of ['zoom', 'grid', 'frames', 'anchor', 'lights', 'fire', 'bg', 'mode', 'ox', 'oy']) $(id).oninput = draw;
+$('hset').oninput = () => { strip(); draw(); };
+$('row').oninput = () => { frame = +$('row').value * cur.columns + (frame % cur.columns); $('scrub').value = frame; strip(); draw(); };
+$('reload').onclick = async () => { await boot(true); };
+async function replaceWith(file) {
+  const url = URL.createObjectURL(file); const img = new Image(); img.src = url; await img.decode();
+  A.replace(cur.id, img); override.replaced = true; validate(); strip(); draw();
+}
+$('file').onchange = e => e.target.files[0] && replaceWith(e.target.files[0]);
+const drop = $('drop');
+drop.ondragover = e => { e.preventDefault(); drop.classList.add('hot'); };
+drop.ondragleave = () => drop.classList.remove('hot');
+drop.ondrop = e => { e.preventDefault(); drop.classList.remove('hot'); const f = e.dataTransfer.files[0]; if (f) replaceWith(f); };
+$('revert').onclick = async () => { A.clearOverride(cur.id); await A.loadImage(cur, `?v=${Date.now()}`); A.version++; override = {}; validate(); strip(); draw(); };
+addEventListener('keydown', e => { if (e.key === 'ArrowRight') { frame = Math.min(frames(cur) - 1, frame + 1); draw(); } if (e.key === 'ArrowLeft') { frame = Math.max(0, frame - 1); draw(); } });
+boot(); requestAnimationFrame(tick);
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+{
+ "id": "chapter3",
+ "card": [
+  "CHAPTER 3",
+  "A NEW ARNIE",
+  "ROCKBRIDGE, CALIFORNIA",
+  "OCTOBER 1978"
+ ],
+ "friday_card": [
+  "FRIDAY NIGHT",
+  "KICKOFF AT SEVEN"
+ ],
+ "route_choice": [
+  "DRIVE ACROSS TOWN",
+  "GO STRAIGHT TO THE GAME"
+ ],
+ "route": {
+  "goal": "bend",
+  "banner": "FRIDAY NIGHT",
+  "objective": "DRIVE LEIGH TO THE GAME",
+  "lines": [
+   {
+    "at": 160,
+    "key": "ch3_ride_1"
+   },
+   {
+    "at": 520,
+    "key": "ch3_ride_2"
+   }
+  ],
+  "hit": "ch3_ride_hit",
+  "end": "ch3_ride_end"
+ },
+ "kickoff_card": [
+  "ROCKBRIDGE HIGH",
+  "KICKOFF"
+ ],
+ "game": {
+  "tacklers": [
+   300,
+   470
+  ],
+  "window": [
+   6,
+   34
+  ],
+  "run": 92,
+  "tackler_speed": 84,
+  "seize_x": 548,
+  "hit_after": 3.2
+ },
+ "hospital_card": [
+  "DENNIS GUILDER",
+  "SPENT THE REST OF THE SEASON",
+  "IN A HOSPITAL BED."
+ ],
+ "end_card": [
+  "END OF CHAPTER 3",
+  "SHE DOESN'T LIKE TO SHARE.",
+  "",
+  "NEXT: UNDER THE DRIVE-IN LIGHTS"
+ ],
+ "leigh_possession": {
+  "linger": 1.6
+ },
+ "beats": [
+  "card",
+  "lot",
+  "leigh",
+  "friday",
+  "route",
+  "game",
+  "end"
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "id": "chapter6",
+ "alibi_card": [
+  "THREE NIGHTS LATER",
+  "ARNIE WAS THREE HUNDRED MILES AWAY,",
+  "HAULING A LOAD OF PARTS FOR DARNELL."
+ ],
+ "station": {
+  "roll_in": 3.0,
+  "stop_x": 78,
+  "lamps": 5.2,
+  "rev": 6.4,
+  "ram": 7.4,
+  "boom": 8.1,
+  "burn_hold": 3.6
+ },
+ "chase": {
+  "banner": "NO ONE AT THE WHEEL",
+  "objective": "FIND HIM",
+  "goal": "bend"
+ },
+ "after_card": [
+  "THE ROAD WAS SCORCHED",
+  "FOR A QUARTER MILE."
+ ],
+ "end_card": [
+  "END OF CHAPTER 6",
+  "SHE WENT DOWN THE LIST.",
+  "",
+  "NEXT: THE LAST RIDE"
+ ],
+ "card": [
+  "CHAPTER 6",
+  "NIGHT VENGEANCE"
+ ],
+ "alley": {
+  "moochie_x": 40,
+  "moochie_walk": 20,
+  "moochie_run": 62,
+  "notice": 96,
+  "car_start": -90,
+  "max_speed": 110,
+  "accel": 120,
+  "squeeze_speed": 13,
+  "squeeze_damage": 0.1,
+  "squeeze_max": 0.82,
+  "reverse_speed": 26
+ },
+ "rev_secs": 1.2,
+ "rev_auto": 7
+}
