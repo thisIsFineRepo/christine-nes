@@ -1,20 +1,20 @@
 // Prologue: Detroit, 1957. A timeline cinematic (no extended tutorial, per the brief):
 //   card -> the line by day: buckskin-beige Furies roll past, then one red one; the line halts; her radio
 //   switches itself on, her lamps light, an inspector reaches under her hood -> hard cut (implied, never shown)
-//   -> the empty plant at night: a worker climbs in, the dome light, the radio -> cut -> CHRISTINE title.
+//   -> a beat of black -> CHRISTINE title.
 // Then the first meta beat: if the player doesn't press START, she presses it for them.
 // Hold ENTER to skip to the title.
-import { fadeLayer, bayer } from '../engine/gfx.js';
+import { fadeLayer } from '../engine/gfx.js';
 import { drawPad, drawPossessionFX } from '../ui/possession.js';
 
-const T = { card: 0, day: 3.2, halt: 12, radio: 13.4, lamps: 14.6, reach: 15.6, cut1: 16.4, night: 18.4, door: 21.4, radio2: 22, flare: 24, cut2: 25.4, title: 26.6, prompt: 28.6, her: 32, go: 33.4 };
+const T = { card: 0, day: 3.2, halt: 12, radio: 13.4, lamps: 14.6, reach: 15.6, cut1: 16.4, title: 18.2, prompt: 20.2, her: 23.6, go: 25 };
 const LINE_Y = 190, FLOOR_Y = 206;
 
 export class PrologueScene {
   constructor(game) { this.g = game; }
   enter() {
     this.t = 0; this.skip = 0; this.fired = new Set(); this.leaving = 0;
-    this.w1 = { x: 40, face: 1 }; this.w2 = { x: 236, face: -1 }; this.w3 = { x: -20, face: 1, hidden: false };
+    this.w1 = { x: 40, face: 1 }; this.w2 = { x: 236, face: -1 };
     this.g.audio.stopMusic();
   }
   exit() { this.g.input.unlock(); }
@@ -33,11 +33,6 @@ export class PrologueScene {
     if (t > T.radio) this.once('radio', () => { A.static(0.5); A.play('radio'); this.w1.face = 1; });
     if (t > T.lamps) this.once('lamps', () => A.sfx('lamps'));
     if (t > T.cut1) this.once('cut1', () => { A.stopMusic(); A.sfx('impact', 1); A.sfx('denied'); });
-    if (t > T.night && t < T.door) this.w3.x = Math.min(96, -20 + (t - T.night - 0.4) * 42);
-    if (t > T.door) this.once('door', () => { A.sfx('lamps'); this.w3.hidden = true; });
-    if (t > T.radio2) this.once('radio2', () => { A.static(0.3); A.play('radio'); });
-    if (t > T.flare) this.once('flare', () => A.sfx('mend_start'));
-    if (t > T.cut2) this.once('cut2', () => { A.stopMusic(); A.sfx('crackle'); A.sfx('impact', 0.5); });
     if (t > T.title) this.once('title', () => A.sfx('lamps'));
     if (t > T.prompt && (input.pressed('start') || input.pressed('a')) && !g.input.locked) { this.leaving = 0.001; A.sfx('confirm'); }
     // nobody pressed START, so she does
@@ -67,23 +62,10 @@ export class PrologueScene {
       A.draw(c, 'worker_1957', A.animFrame('worker_1957', w2anim, (t > T.reach ? t - T.reach : t) * 1000), Math.round(this.w2.x), FLOOR_Y, { flip: true });
       if (t > T.radio && t < T.radio + 2.5 && Math.floor(t * 4) % 2) gfx.text('* RADIO *', b, 120, '#f3c66e', { align: 'center' });
       if (t < T.day + 2.6) gfx.text('THE PLYMOUTH LINE', 128, 12, '#eee7d4', { align: 'center' });
-    } else if (t < T.night) {
-      // nothing: the cut is the point. A ringing line across the dark.
+    } else if (t < T.title) {
+      // nothing: the cut is the point. A ringing line across the dark, then the title.
       if (t < T.cut1 + 0.12) { c.fillStyle = '#fff3e2'; c.fillRect(0, 0, 256, 240); }
-    } else if (t < T.cut2) {
-      A.draw(c, 'factory_night', 0, 0, 0);
-      // the one lamp still on, pooling on the line around her
-      c.fillStyle = '#6e4618';
-      for (let y = 150; y < 214; y++) for (let x = 40; x < 216; x++) { const e = Math.hypot((x - 128) / 90, (y - 192) / 22); if (e < 1 && bayer(x, y) < (1 - e) * 0.6) c.fillRect(x, y, 1, 1); }
-      A.draw(c, 'christine_garage', 2, 128, LINE_Y);
-      if (t > T.door + 0.2) { // dome light through the glass
-        c.fillStyle = Math.floor(t * 9) % 5 ? '#f3c66e' : '#d0913a';
-        for (let y = 162; y < 170; y++) for (let x = 106; x < 142; x++) if (bayer(x, y) < 0.35 && (x + y) % 2) c.fillRect(x, y, 1, 1);
-      }
-      if (t > T.flare && (t > T.flare + 0.4 || Math.floor(t * 16) % 2)) A.draw(c, 'christine_garage_lights', 0, 128, LINE_Y);
-      if (!this.w3.hidden) A.draw(c, 'worker_1957', A.animFrame('worker_1957', this.w3.x < 96 ? 'walk' : 'idle', t * 1000), Math.round(this.w3.x), FLOOR_Y);
-      if (t < T.night + 2.4) gfx.text('AFTER THE LAST SHIFT', 128, 12, '#8592a8', { align: 'center' });
-    } else if (t > T.title) {
+    } else {
       const k = Math.min(1, (t - T.title) / 1.4), tw = A.get('title_word');
       A.draw(c, 'title_word', 0, Math.round(128 - (tw.frame_width || A.img('title_word').width) / 2), 86);
       if (k < 1) c.drawImage(fadeLayer(Math.round((1 - k) * 16)), 0, 0);
