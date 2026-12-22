@@ -221,7 +221,7 @@ t('chapter 1 + prologue: every scripted line exists and every new asset is in th
   const D = J('data/dialogue.json'), C1 = J('data/chapter1.json'), ids = new Set(M.assets.map(a => a.id));
   const keys = ['ch1_school_open', 'ch1_dennis', 'ch1_spot', 'ch1_lebay_out', 'ch1_lebay', 'ch1_bought', 'ch1_bought_her', 'ch1_running', 'ch1_crank_fail', 'ch1_alive', ...C1.inspect.map(i => i.say), ...C1.parts.flatMap(p => [p.found, p.fitted])];
   for (const k of keys) assert(D.lines[k], `missing line ${k}`);
-  for (const id of ['factory_day', 'factory_night', 'fury_beige', 'worker_1957', 'rockbridge_high', 'lebay_yard', 'dennis', 'lebay', 'lebay_portrait', 'dennis_car', 'ch1_props', 'christine_for_sale']) assert(ids.has(id), `manifest lacks ${id}`);
+  for (const id of ['factory_day', 'factory_night', 'fury_beige', 'fury_beige_open', 'christine_hood', 'worker_1957', 'rockbridge_high', 'lebay_yard', 'dennis', 'lebay', 'lebay_portrait', 'dennis_car', 'ch1_props', 'christine_for_sale']) assert(ids.has(id), `manifest lacks ${id}`);
   assert(D.speakers.lebay?.portrait === 'lebay_portrait', 'LeBay speaks with his portrait');
 });
 

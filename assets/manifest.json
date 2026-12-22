@@ -141,6 +141,45 @@
    "notes": "Stock 1958 Fury: Buckskin Beige, gold anodized side trim"
   },
   {
+   "id": "fury_beige_open",
+   "type": "image",
+   "path": "vehicles/fury-1958-beige-open.png",
+   "status": "proof",
+   "frame_width": 128,
+   "frame_height": 64,
+   "origin": {
+    "x": 64,
+    "y": 55
+   },
+   "notes": "Prologue line inspection: stock beige Fury with the hood up on its prop rod"
+  },
+  {
+   "id": "christine_hood",
+   "type": "sprite-sheet",
+   "path": "vehicles/christine-hood.png",
+   "status": "proof",
+   "frame_width": 128,
+   "frame_height": 64,
+   "columns": 4,
+   "rows": 1,
+   "origin": {
+    "x": 64,
+    "y": 55
+   },
+   "notes": "Prologue: Christine (pristine) with her hood up (0), then slamming shut (1-3). Frame after 3 is christine_garage:pristine.",
+   "animations": {
+    "slam": {
+     "frames": [
+      1,
+      2,
+      3
+     ],
+     "fps": 20,
+     "loop": false
+    }
+   }
+  },
+  {
    "id": "christine_for_sale",
    "type": "image",
    "path": "vehicles/christine-for-sale.png",

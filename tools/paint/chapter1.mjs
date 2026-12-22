@@ -23,7 +23,7 @@ export const BEIGE = {
   [P.ivory]: '#e2d4b2', [P.ivoryS]: '#b8a47e', [P.ivoryD]: '#8a7656',
   [P.insertD]: '#8a6a24', [P.insert]: '#c8a040', [P.insertL]: '#f0d070',
 };
-export const paintBeigeFury = () => remap(paintSide(STATES.pristine), BEIGE);
+export const paintBeigeFury = (mod = img => img) => remap(mod(paintSide(STATES.pristine)), BEIGE);
 
 // ---------- Detroit, 1957: the line. Cars roll left to right on a wood-block conveyor; ground y = 190 ----------
 export function paintFactory({ night = false } = {}) {

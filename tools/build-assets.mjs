@@ -20,6 +20,7 @@ import { paintStationSet, paintOfficePov, paintBayPov } from './paint/station.mj
 import { paintDen } from './paint/chapter7.mjs';
 import { paintArena, paintLoader } from './paint/chapter8.mjs';
 import { paintYard, paintCube, paintCubeClose } from './paint/epilogue.mjs';
+import { openHood } from './paint/hood.mjs';
 import { paintBeigeFury, paintFactory, paintSchool, paintLeBayYard, paintSedan, paintCh1Props, paintForSale } from './paint/chapter1.mjs';
 import { paintProps, paintExterior, paintStation, paintRoadAhead } from './paint/chapter2.mjs';
 import { paintBurningSide, paintBurningFront, renderBurningDrive, renderScorchedDrive, BURN_FRAMES } from './paint/burning.mjs';
@@ -70,6 +71,9 @@ out('leigh_portrait', 'portraits/leigh.png', paintPortrait('leigh'));
 out('factory_day', 'backgrounds/factory-1957.png', paintFactory());
 out('factory_night', 'backgrounds/factory-1957-night.png', paintFactory({ night: true }));
 out('fury_beige', 'vehicles/fury-1958-beige.png', paintBeigeFury());
+// the line inspection: hoods up on every car; Christine's comes down (open, then three slam frames)
+out('fury_beige_open', 'vehicles/fury-1958-beige-open.png', paintBeigeFury(img => openHood(img, 50)));
+out('christine_hood', 'vehicles/christine-hood.png', sheet([openHood(paintSide(STATES.pristine), 50), ...[30, 14, 4].map(d => openHood(paintSide(STATES.pristine), d, { rod: false }))], 4));
 out('rockbridge_high', 'backgrounds/rockbridge-high.png', paintSchool());
 out('lebay_yard', 'backgrounds/lebay-yard.png', paintLeBayYard());
 out('dennis_car', 'vehicles/dennis-car.png', paintSedan());
