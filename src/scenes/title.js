@@ -50,7 +50,7 @@ export class TitleScene {
       }
       else if (id === 'bench') { G.leaveChapter(); G.go('garage'); }
       else if (id === 'drive') { G.leaveChapter(); G.go('drive'); }
-      else window.open('inspector.html', '_blank');
+      else if (id === 'art') window.open('inspector.html', '_blank');
     }
   }
   items() {
@@ -58,7 +58,7 @@ export class TitleScene {
     const p = this.g.progress?.(), it = [['new', 'NEW GAME']];
     let finished = false; try { finished = p === 'ep' && JSON.parse(localStorage.getItem('christine.epilogue') || '{}').done; } catch {}
     if (p && !finished && (p !== 'ch2' || Chapter2.hasSave())) it.push(['cont', 'CONTINUE']);
-    return [...it, ['chapters', 'CHAPTER SELECT'], ['controls', 'CONTROLS'], ['bench', 'REGENERATION BENCH'], ['drive', 'FREE DRIVE - ROCKBRIDGE'], ['art', 'ART INSPECTOR']];
+    return [...it, ['chapters', 'CHAPTER SELECT'], ['controls', 'CONTROLS'], ['bench', 'REGENERATION BENCH'], ['drive', 'FREE DRIVE - ROCKBRIDGE']];   // the art inspector is still at inspector.html, just not on the menu
   }
   draw(gfx) {
     const c = gfx.ctx, A = this.g.assets, t = this.t;
