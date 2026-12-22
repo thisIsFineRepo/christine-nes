@@ -1,14 +1,14 @@
 // Prologue: Detroit, 1957. A timeline cinematic (no extended tutorial, per the brief):
 //   card -> the line by day: buckskin-beige Furies roll past, then one red one; the line halts; her radio
-//   switches itself on, her lamps light, an inspector leans in under her raised hood, the prop rod creaks,
-//   the hood slams down on him -> hard white cut on contact (implied, never shown)
+//   switches itself on, her lamps light, an inspector leans in under her raised hood, the prop rod slips, the
+//   radio cuts out and the hood hangs there a beat, then slams down on him -> hard white cut on contact (implied, never shown)
 //   -> a beat of black -> CHRISTINE title.
 // Then the first meta beat: if the player doesn't press START, she presses it for them.
 // Hold ENTER to skip to the title.
 import { fadeLayer } from '../engine/gfx.js';
 import { drawPad, drawPossessionFX } from '../ui/possession.js';
 
-const T = { card: 0, day: 3.2, halt: 12, radio: 13.4, lamps: 14.6, reach: 15.6, creak: 15.95, slam: 16.12, cut1: 16.27, title: 18.2, prompt: 20.2, her: 23.6, go: 25 };
+const T = { card: 0, day: 3.2, halt: 12, radio: 13.4, lamps: 14.6, reach: 15.6, creak: 15.95, slam: 16.95, cut1: 17.1, title: 19, prompt: 21, her: 24.4, go: 25.8 };
 const LINE_Y = 190, FLOOR_Y = 206, INSPECT_X = 180;   // the inspector stands at her front fender
 
 export class PrologueScene {
@@ -20,7 +20,12 @@ export class PrologueScene {
   }
   exit() { this.g.input.unlock(); }
   once(k, fn) { if (!this.fired.has(k)) { this.fired.add(k); fn(); } }
-  hoodFrame() { const t = this.t; return t < T.slam ? 0 : Math.min(3, 1 + Math.floor((t - T.slam) / 0.05)); }
+  hoodFrame() {
+    const t = this.t;
+    if (t < T.creak) return 0;
+    if (t < T.slam) return t < T.creak + 0.12 && Math.floor(t * 30) % 2 ? 0 : 4;   // a jolt as the rod slips, then she just hangs there
+    return Math.min(3, 1 + Math.floor((t - T.slam) / 0.05));
+  }
   base() { return -70 + Math.min(Math.max(0, this.t - T.day), T.halt - T.day) * ((128 + 70) / (T.halt - T.day)); }
   update(dt, input) {
     const g = this.g, A = g.audio; this.t += dt;
@@ -34,7 +39,7 @@ export class PrologueScene {
     if (t > T.halt + 0.6) this.w2.x = Math.max(INSPECT_X, 236 - (t - T.halt - 0.6) * 30);
     if (t > T.radio) this.once('radio', () => { A.static(0.5); A.play('radio'); this.w1.face = 1; });
     if (t > T.lamps) this.once('lamps', () => A.sfx('lamps'));
-    if (t > T.creak) this.once('creak', () => A.sfx('creak'));
+    if (t > T.creak) this.once('creak', () => { A.sfx('creak'); A.stopMusic(); });   // the rod slips; her radio goes quiet
     if (t > T.slam) this.once('slam', () => A.sfx('scrape'));
     if (t > T.cut1) this.once('cut1', () => { A.stopMusic(); A.sfx('impact', 1); A.sfx('denied'); });
     if (t > T.title) this.once('title', () => A.sfx('lamps'));

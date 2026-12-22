@@ -160,13 +160,13 @@
    "status": "proof",
    "frame_width": 128,
    "frame_height": 64,
-   "columns": 4,
+   "columns": 5,
    "rows": 1,
    "origin": {
     "x": 64,
     "y": 55
    },
-   "notes": "Prologue: Christine (pristine) with her hood up (0), then slamming shut (1-3). Frame after 3 is christine_garage:pristine.",
+   "notes": "Prologue: Christine (pristine) with her hood up on the prop rod (0), slamming shut (1-3), and hanging a few degrees down after the rod slips (4). Frame after 3 is christine_garage:pristine.",
    "animations": {
     "slam": {
      "frames": [
