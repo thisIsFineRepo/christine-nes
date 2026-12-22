@@ -58,7 +58,7 @@ export class TitleScene {
     const p = this.g.progress?.(), it = [['new', 'NEW GAME']];
     let finished = false; try { finished = p === 'ep' && JSON.parse(localStorage.getItem('christine.epilogue') || '{}').done; } catch {}
     if (p && !finished && (p !== 'ch2' || Chapter2.hasSave())) it.push(['cont', 'CONTINUE']);
-    return [...it, ['chapters', 'CHAPTER SELECT'], ['controls', 'CONTROLS'], ['bench', 'REGENERATION BENCH'], ['drive', 'FREE DRIVE - ROCKBRIDGE']];   // the art inspector is still at inspector.html, just not on the menu
+    return [...it, ['chapters', 'CHAPTER SELECT'], ['controls', 'CONTROLS']];   // the bench, free drive and art inspector are dev tools, kept off the shared menu
   }
   draw(gfx) {
     const c = gfx.ctx, A = this.g.assets, t = this.t;
