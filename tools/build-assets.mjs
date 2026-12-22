@@ -16,6 +16,7 @@ import { paintRoute } from './paint/road.mjs';
 import { paintField, paintChristineFar } from './paint/chapter3.mjs';
 import { paintLot, paintCabin, paintSeat, paintGlow, paintPeople } from './paint/chapter4.mjs';
 import { paintAlley, paintAlleyFg } from './paint/chapter6.mjs';
+import { paintStationSet, paintOfficePov, paintBayPov } from './paint/station.mjs';
 import { paintDen } from './paint/chapter7.mjs';
 import { paintArena, paintLoader } from './paint/chapter8.mjs';
 import { paintYard, paintCube, paintCubeClose } from './paint/epilogue.mjs';
@@ -90,6 +91,9 @@ out('den', 'backgrounds/darnell-den.png', paintDen());
 // --- Chapter 6 ---
 out('alley', 'backgrounds/decatur-alley.png', paintAlley());
 out('alley_fg', 'backgrounds/decatur-alley-fg.png', paintAlleyFg());
+out('station', 'backgrounds/station-forecourt.png', paintStationSet());
+out('station_pov_office', 'backgrounds/station-pov-office.png', paintOfficePov());
+out('station_pov_bay', 'backgrounds/station-pov-bay.png', paintBayPov());
 out('junkins', 'characters/junkins.png', paintCastSheet(CAST.junkins));
 out('junkins_portrait', 'portraits/junkins.png', paintPortrait('junkins'));
 // --- Chapter 4 ---

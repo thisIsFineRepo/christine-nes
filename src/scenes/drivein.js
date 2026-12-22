@@ -177,15 +177,85 @@ export class DriveInScene {
     const n = Math.round((w - 36) * this.breath), low = this.breath < 0.35 && Math.floor(this.t * 6) % 2;
     c.fillStyle = low ? '#fff7d6' : this.breath < 0.35 ? '#e35042' : '#7ac0e0'; c.fillRect(x + 35, y + 1, n, 5);
   }
-  // the film on the screen: grey shapes, a slow cut every few seconds, projector flicker
+  // The picture on the screen: an original black-and-white monster feature, a cut every few seconds.
+  //   0 a car on a night road, lamps raking the dark   1 a couple under the moon, leaning in
+  //   2 something rising behind the town, searchlights   3 her scream, in close-up
+  // Projector flicker, grain, gate weave, scratches, a black frame at each cut.
   drawFilm(c, x, y, w, h) {
-    const shot = Math.floor(this.t / 3.2) % 4, fl = Math.floor(this.t * 18) % 7 === 0;
-    c.fillStyle = fl ? '#d8d6cc' : '#b4b2a8'; c.fillRect(x, y, w, h);
-    c.fillStyle = '#6a6c70';
-    if (shot === 0) { c.fillRect(x, y + h * 0.62, w, h * 0.38); c.fillRect(x + w * 0.3, y + h * 0.3, w * 0.08, h * 0.32); c.fillRect(x + w * 0.6, y + h * 0.34, w * 0.07, h * 0.28); }
-    else if (shot === 1) { c.beginPath(); c.ellipse(x + w * 0.5, y + h * 0.6, w * 0.18, h * 0.42, 0, 0, Math.PI * 2); c.fill(); }
-    else if (shot === 2) { c.fillRect(x, y + h * 0.7, w, h * 0.3); for (let i = 0; i < 5; i++) c.fillRect(x + w * (0.1 + i * 0.18), y + h * 0.45, w * 0.1, h * 0.25); }
-    else { c.fillStyle = '#4a4c50'; c.fillRect(x + w * 0.2, y + h * 0.2, w * 0.25, h * 0.8); c.fillRect(x + w * 0.55, y + h * 0.25, w * 0.25, h * 0.75); }
+    const T = this.t, D = 3.4, shot = Math.floor(T / D) % 4, st = (T % D) / D;
+    const W0 = '#e4e2d8', L = '#b4b2a8', M = '#7a7c80', Dk = '#3a3c40', K0 = '#141518';
+    const weave = Math.floor(T * 9) % 5 === 0 ? 1 : 0, X = x, Y = y + weave;
+    const R = (nx, ny, nw, nh, col) => { c.fillStyle = col; c.fillRect(Math.round(X + nx * w), Math.round(Y + ny * h), Math.max(1, Math.round(nw * w)), Math.max(1, Math.round(nh * h))); };
+    const E = (nx, ny, rx, ry, col) => { c.fillStyle = col; c.beginPath(); c.ellipse(X + nx * w, Y + ny * h, Math.max(1, rx * w), Math.max(1, ry * h), 0, 0, Math.PI * 2); c.fill(); };
+    c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip();
+    if (st < 0.03) { c.fillStyle = K0; c.fillRect(x, y, w, h); c.restore(); return; }          // the splice
+    if (shot === 0) {
+      R(0, 0, 1, 1, M); R(0, 0, 1, 0.3, Dk); E(0.8, 0.22, 0.06, 0.12, W0);
+      for (let i = 0; i < 12; i++) R(i / 12, 0.55 - Math.abs(Math.sin(i * 1.7)) * 0.1, 1 / 12 + 0.01, 0.5, Dk);      // hills
+      R(0, 0.78, 1, 0.22, K0); R(0, 0.84, 1, 0.02, L);
+      const cx = -0.3 + st * 1.5;
+      c.fillStyle = W0; c.beginPath(); c.moveTo(X + (cx + 0.2) * w, Y + 0.74 * h); c.lineTo(X + (cx + 0.75) * w, Y + 0.58 * h); c.lineTo(X + (cx + 0.75) * w, Y + 0.9 * h); c.fill();
+      R(cx, 0.68, 0.22, 0.1, K0); R(cx + 0.05, 0.6, 0.1, 0.09, K0); E(cx + 0.04, 0.79, 0.025, 0.05, K0); E(cx + 0.17, 0.79, 0.025, 0.05, K0);
+    } else if (shot === 1) {
+      R(0, 0, 1, 1, M); E(0.5, 0.46, 0.22, 0.44, W0); R(0, 0.86, 1, 0.14, Dk);
+      const gap = 0.16 * (1 - Math.min(1, st * 1.4));
+      for (const side of [-1, 1]) {                                                         // two heads in profile
+        const hx = 0.5 + side * (0.12 + gap);
+        E(hx, 0.5, 0.09, 0.2, K0); R(hx - 0.07, 0.6, 0.14, 0.4, K0);
+        E(hx - side * 0.085, 0.55, 0.03, 0.04, K0);                                          // the nose
+        if (side < 0) R(hx - 0.1, 0.3, 0.12, 0.28, K0);                                       // her hair, longer
+      }
+    } else if (shot === 2) {
+      R(0, 0, 1, 1, Dk);
+      for (const [bx, ph] of [[0.15, 0], [0.55, 2], [0.9, 4]]) {                              // searchlights sweeping
+        const a = Math.sin(T * 1.3 + ph) * 0.5; c.fillStyle = M; c.beginPath();
+        c.moveTo(X + bx * w, Y + h); c.lineTo(X + (bx + a - 0.05) * w, Y); c.lineTo(X + (bx + a + 0.05) * w, Y); c.fill();
+      }
+      const up = Math.min(1, st * 1.3), my = 0.95 - up * 0.7;                                // it comes up behind the town
+      E(0.45, my + 0.25, 0.26, 0.32, K0); R(0.24, my + 0.12, 0.08, 0.2, K0); R(0.6, my + 0.12, 0.08, 0.2, K0);  // head, shoulders
+      for (const ex of [0.38, 0.52]) E(ex, my + 0.12, 0.025, 0.04, up > 0.6 && Math.floor(T * 6) % 5 ? W0 : L);   // the eyes
+      for (let i = 0; i < 9; i++) { const bh = 0.16 + Math.abs(Math.sin(i * 2.3)) * 0.18; R(i / 9, 1 - bh, 1 / 9 - 0.01, bh, K0); if (i % 2) R(i / 9 + 0.03, 1 - bh + 0.05, 0.02, 0.03, L); }
+    } else {
+      R(0, 0, 1, 1, K0); E(0.5, 0.55, 0.2, 0.42, L); E(0.5, 0.3, 0.24, 0.26, Dk);            // her face, her hair
+      for (const ex of [0.43, 0.57]) E(ex, 0.5, 0.03, 0.04, K0);
+      E(0.5, 0.75, 0.04 + st * 0.04, 0.05 + st * 0.1, K0);                                    // the scream opening
+      for (const hx of [0.22, 0.78]) { E(hx, 0.8 - st * 0.15, 0.06, 0.12, L); }              // hands up
+    }
+    // film: grain, a scratch, the projector's flicker
+    for (let yy = y; yy < y + h; yy += 2) for (let xx = x + ((yy >> 1) & 1); xx < x + w; xx += 3) if (((xx * 13 + yy * 7 + Math.floor(T * 24) * 31) % 47) < 2) { c.fillStyle = (xx + yy) & 1 ? W0 : K0; c.fillRect(xx, yy, 1, 1); }
+    if (Math.floor(T * 7) % 3 === 0) { c.fillStyle = W0; c.fillRect(x + ((Math.floor(T * 7) * 37) % w), y, 1, h); }
+    const fl = Math.floor(T * 18) % 7;
+    if (fl === 0) { c.globalAlpha = 0.18; c.fillStyle = '#fff7d6'; c.fillRect(x, y, w, h); c.globalAlpha = 1; }
+    else if (fl === 3) { c.globalAlpha = 0.14; c.fillStyle = '#000'; c.fillRect(x, y, w, h); c.globalAlpha = 1; }
+    c.restore();
+  }
+  // how bright the picture is right now (for the beam and the light it throws)
+  filmLight() { const shot = Math.floor(this.t / 3.4) % 4, fl = Math.floor(this.t * 18) % 7; return [0.7, 0.85, 0.45, 0.35][shot] * (fl === 0 ? 1.2 : fl === 3 ? 0.8 : 1); }
+  // the projector beam from the booth to the screen, rain sparkling where it crosses
+  inBeam(px, py) {
+    const [sx, sy, sw, sh] = this.L.screen, bx = 204, by = 108;
+    if (px < sx + sw || px > bx) return false;
+    const k = (bx - px) / (bx - sx - sw); return py >= by + (sy - by) * k && py <= by + (sy + sh - by) * k;
+  }
+  drawBeam(c) {
+    const [sx, sy, sw, sh] = this.L.screen, bx = 204, by = 108, v = this.filmLight();
+    for (let x = sx + sw; x < bx; x++) {
+      const k = (bx - x) / (bx - sx - sw), top = Math.round(by + (sy - by) * k), bot = Math.round(by + (sy + sh - by) * k);
+      for (let y = top; y <= bot; y++) if (bayer(x, y) < (0.05 + (1 - k) * 0.16) * v) { c.fillStyle = k < 0.3 ? '#c8ccd8' : '#6a7090'; c.fillRect(x, y, 1, 1); }
+    }
+  }
+  // her breath running out, inside: the glass fogs from the edges and the view closes in
+  drawSmother(c, k) {
+    const G = this.CB.glass;
+    for (let y = 16; y < 128; y++) for (let x = 8; x < 248; x++) {
+      const e = Math.min(x - 30 - (y - 16) * 0.2, 226 - x - (y - 16) * 0.2, y - 16, 124 - y) / 40;  // distance from the glass edge
+      if (e < 0) continue;
+      if (bayer(x, y) < k * 0.75 - e * 0.6) { c.fillStyle = (x + y) & 3 ? '#6a7288' : '#8a92a8'; c.fillRect(x, y, 1, 1); }
+    }
+    for (let y = 0; y < 240; y++) for (let x = 0; x < 256; x++) {
+      const d = Math.hypot((x - 128) / 150, (y - 120) / 140);
+      if (bayer(x, y) < (d - 0.6) * 2.2 * k) { c.fillStyle = '#000'; c.fillRect(x, y, 1, 1); }
+    }
   }
   drawCabin(gfx) {
     const g = this.g, c = gfx.ctx, A = g.assets, CB = this.CB;
@@ -200,6 +270,7 @@ export class DriveInScene {
     const pose = this.pound > 0 ? 3 : this.choking ? (Math.floor(this.t * 5) % 3 === 0 ? 3 : 2) : 1;
     A.draw(c, 'cabin_people', this.sub === 'locks' && this.pound <= 0 ? 2 : pose, CB.leighX + (this.choking ? Math.round(Math.sin(this.t * 13)) : 0), CB.peopleY);
     c.drawImage(A.img('cabin_seat'), 0, 0);
+    if (this.choking && this.phase === 'alone') this.drawSmother(c, Math.max(0, (0.95 - this.breath) / 0.83));
     // lock knobs on the door sills: chrome posts, up or down
     CB.knobs.forEach(([kx, ky], i) => {
       const k = this.knobs[i], h = k.up > 0 ? 6 : 1, hi = this.sub === 'locks' && this.sel === i;
@@ -226,7 +297,7 @@ export class DriveInScene {
   drawLot(gfx) {
     const g = this.g, c = gfx.ctx, A = g.assets, L = this.L;
     c.drawImage(A.img('drivein_lot'), 0, 0);
-    const [fx, fy, fw, fh] = L.screen; this.drawFilm(c, fx, fy, fw, fh);
+    const [fx, fy, fw, fh] = L.screen; this.drawFilm(c, fx, fy, fw, fh); this.drawBeam(c);
     // Christine in her space; her cabin lit green from inside
     const cx = L.carX, cy = 200;
     const lamps = this.phase === 'after' && this.lampFlick > 0;
@@ -250,6 +321,6 @@ export class DriveInScene {
       A.draw(c, 'arnie_transformed', A.animFrame('arnie_transformed', anim, a.anim), Math.round(a.x), L.walkY, { flip: a.face < 0 });
     }
     // rain over everything, streaks catching the projector light near the beam
-    for (const d of this.drops) { c.fillStyle = d.z > 0.9 ? '#8a9ab0' : '#4a5468'; const rx = Math.round(d.x), ry = Math.round(d.y); c.fillRect(rx, ry, 1, 1); c.fillRect(rx + 1, ry - 3, 1, 3); }
+    for (const d of this.drops) { c.fillStyle = this.inBeam(d.x, d.y) ? '#e6eaf4' : d.z > 0.9 ? '#8a9ab0' : '#4a5468'; const rx = Math.round(d.x), ry = Math.round(d.y); c.fillRect(rx, ry, 1, 1); c.fillRect(rx + 1, ry - 3, 1, 3); }
   }
 }

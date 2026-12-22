@@ -315,6 +315,27 @@ t('chapter 8: Leigh can make the switch between charges; the fight is learnable 
   assert(Object.values(C8.shouts).every(([, txt]) => txt.length * 6 + 12 <= 250), 'every shout fits on screen');
 });
 
+t('chapter 8: crowding her does not work; the bucket needs a moment between drops', () => {
+  const C8 = J('data/chapter8.json'), H = C8.her, Ld = C8.loader;
+  assert(H.crowd > 18, 'the crowd zone is wider than the mend-interrupt reach, so parking on her bumper triggers a shove first');
+  assert(H.shove_push > H.crowd + 60, 'a shove throws the loader well clear of her');
+  assert(H.shove_tell >= 0.3, 'the shove is telegraphed');
+  assert(Ld.slam_recover > 0.3, 'the arms need time to lift after every drop: mashing misses');
+  assert(C8.shouts.crowd && C8.shouts.crowd[1].length * 6 + 12 <= 250, 'the crowd warning fits');
+});
+
+t('chapter 6, the station: two ways in, rebuilds between, Buddy saved for the road', () => {
+  const C6 = J('data/chapter6.json'), D = J('data/dialogue.json'), F = C6.forecourt, ids = new Set(M.assets.map(a => a.id));
+  for (const id of ['station', 'station_pov_office', 'station_pov_bay', 'christine_front', 'buddy', 'richie', 'vandenberg']) assert(ids.has(id), `manifest lacks ${id}`);
+  const sc = M.assets.find(a => a.id === 'station').scene;
+  for (const x of [sc.bayX, sc.officeX]) assert(x >= F.min_x - F.line_up && x <= F.max_x + F.line_up, `target at ${x} can be lined up`);
+  assert(Math.abs(sc.officeX - sc.bayX) > F.line_up * 2, 'the two targets never both count as lined up');
+  assert(F.ram_damage > F.heal_needed, 'after a ram she must rebuild before the next');
+  assert(F.bash_damage < F.heal_needed / 3, 'Buddy alone cannot stop her for long');
+  for (const k of ['ch6_buddy_sees', 'ch6_station_scatter', 'ch6_station_hurt']) assert(D.lines[k], `missing line ${k}`);
+  for (const [who, txt] of Object.values(F.pov_lines)) { assert(D.speakers[who], `speaker ${who}`); assert(txt.length * 6 + 12 <= 244, 'pov line fits'); }
+});
+
 t('epilogue: the press, the last image, credits that fit and name the film cast', () => {
   const st = memStore(), E = J('data/epilogue.json'), D = J('data/dialogue.json'), ids = new Set(M.assets.map(a => a.id));
   const s = new Epilogue(E, st); s.go('credits'); assert(new Epilogue(E, st).load().at('credits') && Epilogue.hasSave(st), 'resumes in the credits');

@@ -22,6 +22,7 @@ import { ResurrectionScene } from './scenes/resurrection.js';
 import { Chapter5 } from './story/chapter5.js';
 import { VengeanceScene } from './scenes/vengeance.js';
 import { HuntScene } from './scenes/hunt.js';
+import { StationScene } from './scenes/station.js';
 import { Chapter6, junkinsStage } from './story/chapter6.js';
 import { DenScene } from './scenes/den.js';
 import { Chapter7, rideDrive, morningStage, lebayStage7 } from './story/chapter7.js';
@@ -46,7 +47,7 @@ game.go = name => {
   game.dialogue.queue = []; game.dialogue.cur = null;
   // side-view scenes put the speech box at the top, clear of the floor where everyone stands and the car sits;
   // the overhead drive and the cabin keep it at the bottom (their scenes may still change it per beat)
-  game.dialogue.top = ['stage', 'garage', 'exterior', 'vengeance', 'resurrection', 'hunt', 'den', 'showdown', 'epilogue'].includes(name);
+  game.dialogue.top = ['stage', 'garage', 'exterior', 'vengeance', 'resurrection', 'hunt', 'den', 'showdown', 'epilogue', 'station'].includes(name);
   game.scene = game.scenes[name]; game.sceneName = name; game.scene.enter?.();
   history.replaceState(null, '', `#${name}`);
 };
@@ -101,7 +102,7 @@ window.__freeze = f => { frozen = f; };
   const d = game.assets.data.handling;
   game.cond = new Condition({ regen: d.regen, damage: d.damage });
   game.cond.set(0.85); // she arrives at Darnell's already wrecked: try regeneration first
-  game.scenes = { title: new TitleScene(game), garage: new GarageScene(game), drive: new DriveScene(game), card: new CardScene(game), exterior: new ExteriorScene(game), stage: new StageScene(game), prologue: new PrologueScene(game), football: new FootballScene(game), vengeance: new VengeanceScene(game), drivein: new DriveInScene(game), resurrection: new ResurrectionScene(game), hunt: new HuntScene(game), den: new DenScene(game), showdown: new ShowdownScene(game), epilogue: new EpilogueScene(game) };
+  game.scenes = { title: new TitleScene(game), garage: new GarageScene(game), drive: new DriveScene(game), card: new CardScene(game), exterior: new ExteriorScene(game), stage: new StageScene(game), prologue: new PrologueScene(game), football: new FootballScene(game), vengeance: new VengeanceScene(game), drivein: new DriveInScene(game), resurrection: new ResurrectionScene(game), hunt: new HuntScene(game), station: new StationScene(game), den: new DenScene(game), showdown: new ShowdownScene(game), epilogue: new EpilogueScene(game) };
   // Campaign progress: which chapter CONTINUE resumes. Each chapter keeps its own beat save.
   game.progress = (ch) => { if (ch) localStorage.setItem('christine.progress', ch); return localStorage.getItem('christine.progress'); };
   game.startPrologue = () => { game.chapter = false; game.driveDef = null; game.progress('prologue'); game.go('prologue'); };
@@ -216,7 +217,7 @@ window.__freeze = f => { frozen = f; };
     game.chapter = false; game.carStory = null; game.driveDef = null; game.vengeancePhase = 'station'; game.cond.set(0);
     game.ch6?.go('station');
     const C = game.assets.data.chapter6;
-    game.card = { lines: C.alibi_card, portrait: 'arnie_transformed_portrait', hold: 6, next: 'vengeance' };
+    game.card = { lines: C.alibi_card, portrait: 'arnie_transformed_portrait', hold: 6, next: 'station' };
     game.go('card');
   };
   game.startVengeance = () => { if (!game.ch6) { game.ch6 = new Chapter6(game.assets.data.chapter6); game.ch6.strike('moochie'); } game.progress('ch6'); game.startStation(); };

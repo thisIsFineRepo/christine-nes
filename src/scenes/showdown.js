@@ -8,6 +8,8 @@
 //   loader   you are Dennis. LEFT/RIGHT drive, A swings the bucket up and slams it down. Meet her charge with the drop
 //            and she crumples; miss it and she rams the loader. Hurt enough, she backs off and rebuilds herself, stage by
 //            stage: drive in and slam her before it finishes. Every rebuild is faster than the last. Stalled? Hold A.
+//            Crowd her (park the loader on her bumper) and she throws it back across the floor: the bucket only
+//            hurts her when it meets a charge, or a rebuild. After every drop the arms need a moment to lift.
 //   finish   she's down: hold A and drive the bucket over her.
 //   won      her lamps flicker once. The radio, a few notes. Nothing.
 import { fadeLayer, bayer } from '../engine/gfx.js';
@@ -150,7 +152,7 @@ export class ShowdownScene {
   }
   updateLoader(dt, input) {
     const g = this.g, car = this.car, dz = this.dz, H = this.C.her, Ld = this.C.loader, sc = this.sc, A = g.audio;
-    dz.slam = Math.max(0, dz.slam - dt);
+    dz.slam = Math.max(0, dz.slam - dt); dz.cool = Math.max(0, (dz.cool || 0) - dt);
     const dropping = dz.slam > 0 && dz.slam < Ld.slam_secs * (1 - Ld.drop_from);
     // the loader
     if (this.phase === 'finish') {
@@ -169,12 +171,24 @@ export class ShowdownScene {
     } else {
       const mv = (input.held('right') ? 1 : 0) - (input.held('left') ? 1 : 0);
       dz.moving = !!mv; if (mv) { dz.x = Math.max(70, Math.min(this.front() - 64, dz.x + mv * Ld.speed * dt)); dz.anim += dt * mv; }
-      if (input.pressed('a') && dz.slam === 0) { dz.slam = Ld.slam_secs; A.sfx('creak'); }
+      if (input.pressed('a') && dz.slam === 0 && !(dz.cool > 0)) { dz.slam = Ld.slam_secs; dz.cool = Ld.slam_secs + Ld.slam_recover; A.sfx('creak'); }
       if (dz.slam > 0 && dz.slam - dt <= Ld.slam_secs * (1 - Ld.drop_from) && dz.slam > Ld.slam_secs * (1 - Ld.drop_from) - dt) A.sfx('thump');
       A.engine(true, mv ? 40 : 22, mv ? 0.7 : 0.3, 0);
     }
     // her
     const home = Math.min(sc.bayX, Math.max(300, dz.x + H.home_gap));
+    // crowded: the loader parked on her bumper. She doesn't wait to be hit: a short flare, the horn, and she throws it back.
+    const gap = this.front() - this.dzFront();
+    if (['idle', 'home', 'aim'].includes(car.state) && gap < H.crowd && dz.stall <= 0) { car.state = 'shove'; car.st = 0; car.lamps = 0.6; A.sfx('horn'); this.yell('crowd'); }
+    if (car.state === 'shove') {
+      car.st += dt; car.lamps = 0.3 + (Math.floor(car.st * 20) % 2) * 0.3; A.engine(true, 60 + car.st * 200, 1, car.damage);
+      if (car.st >= H.shove_tell) {
+        dz.x = Math.max(70, dz.x - H.shove_push); dz.slam = 0; this.shake = 0.6; this.white = 0.08;
+        A.sfx('impact', 1); A.sfx('scrape'); this.spark(this.dzFront() + H.shove_push, sc.groundY - 30, false, 14);
+        dz.hp--; if (dz.hp <= 0) { dz.stall = Ld.restart_secs; A.sfx('mend_stop'); this.yell('stall'); }
+        car.x = Math.min(sc.bayX, car.x); car.state = 'home'; car.st = 0;
+      }
+    }
     if (car.state === 'idle') { car.st += dt; if (car.st > H.idle) { car.mustAttack = false; car.n = (car.n || 0) + 1; car.double = car.mends >= 1 && !car.wasDouble; car.wasDouble = car.double; car.honked = false; this.aim(car, dz.x + 62 + 61); this.yell(car.double ? 'double' : 'aim'); } }
     else if (car.state === 'home') {
       if (car.again) { car.again = false; car.double = false; this.aim(car, dz.x + 62 + 61, H.again_aim); A.sfx('horn'); }
@@ -191,7 +205,7 @@ export class ShowdownScene {
         car.damage = Math.min(1, car.damage + H.interrupt_damage); car.mends++; A.sfx('mend_stop'); A.sfx('impact', 1); A.sfx('wreck');
         this.white = 0.2; this.shake = 0.4; this.spark(this.front(), sc.groundY - 24, true, 14); dz.slam = 0; this.yell('interrupt');
         if (car.damage >= 1) return this.beaten();
-        car.state = 'recoil'; car.target = Math.min(sc.bayX, car.x + 40); car.mustAttack = true;
+        car.mustAttack = true; car.state = 'shove'; car.st = H.shove_tell * 0.5;   // and she throws the bucket off her
       } else if (car.mendT >= secs) {
         car.damage = Math.max(0, car.damage - H.mend_heal); car.mends++; car.lamps = 1.2; A.sfx('mend_done'); A.sfx('lamps'); this.yell('mended'); this.idle(car);
       }

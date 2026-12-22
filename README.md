@@ -241,6 +241,12 @@ Start with **NEW GAME** on the title. **CONTINUE** resumes the chapter you were 
 - Her breath bar drains but never empties: there's no game over, the scene carries on.
 - New sound: a rain bed (muffled to a roof drum inside the car), lock and unlock clunks, door handle, fist on glass, door shut, gasp, cough, heartbeat.
 - Dialogue can now sit at the top of the screen for scenes whose action is on the ground line (`dialogue.top`).
+- **Revision (after playtest):**
+  - The screen plays an original black-and-white monster picture: a car on a night road, a couple under the moon, something rising behind a town, a scream. It has cuts, grain, scratches and projector flicker.
+  - The projector beam runs from the booth to the screen, and rain catches in it.
+  - The lot has rows of parked cars facing the screen, with couples in the glass. The backs of two cars show through her windshield, taillights lit.
+  - While Leigh chokes, the glass fogs from the edges and the view closes in.
+  - The back-of-head sprites have hair in falling strands, rim-lit by the screen.
 
 ## Phase 3 — Chapter 5, "The Resurrection" (approved)
 
@@ -261,10 +267,11 @@ She goes down the list she made in Chapter 5 (HER LIST, top left, names struck t
   - Hold RIGHT to force her in under the slab. Her roof shears off against it and the damage climbs with how deep she goes. White cut.
   - Hold LEFT to scrape back out, crushed to the doors.
   - Hold SELECT under the streetlamp and she rebuilds herself in the road, then drives away.
-- **The station** (`src/scenes/vengeance.js`).
-  - Buddy, Rich Cholony and Don Vandenberg see her come in whole and empty.
-  - You hold GAS to rev her. If you leave it for 7 s, she revs herself ("SHE DOESN'T NEED YOU").
-  - She rams the pumps, then the burning chase and Buddy's road follow as before.
+- **The station** (`src/scenes/station.js`, art `tools/paint/station.mjs`, tuning `forecourt` in `chapter6.json`). Revised after playtest into a hunt.
+  - A 512-px forecourt: a service bay, the office with its plate window, pumps under the canopy. Buddy shouts "SPLIT UP": Vandenberg locks himself in the office, Richie pulls the bay door down, Buddy hides behind the pumps.
+  - You drive her (LEFT/RIGHT). A red caret marks each way in; line up and press UP. Inside, the view cuts to the victim's side of the glass or the door: hold GAS to rev, her lamps grow, then she comes through. If you leave it for 7 s, she revs herself ("SHE DOESN'T NEED YOU"). White cut.
+  - She backs out wrecked (glass in her grille) and can't go through again until she rebuilds (hold SELECT). Buddy comes out with a tire iron while she's hurt; flare the lamps (A) or drive at him and he runs back.
+  - When both are struck, the station burns, and she rolls out on fire after Buddy: the chase and Buddy's road follow as before.
 - **Junkins** (stage def in `src/story/chapter6.js`). Det. Rudolph Junkins (new sprite and portrait) waits by her in the Rockbridge High lot.
   - Talk to him, then show him the car. Not a dent.
   - When he's gone, her lamps come on.
@@ -311,6 +318,16 @@ Start: chapter select, `#chapter8`, or the end card of Chapter 7. Scene: `src/sc
 - **The loader (you are Dennis).** LEFT/RIGHT drive, {A} slams the bucket. Drop it as she arrives and she crumples; miss and she rams the loader (six rams stall it; hold {A} to restart). Hurt enough, she backs off and rebuilds herself stage by stage: drive in and slam her before the bar fills. Each rebuild is faster; she must attack between attempts. After her first rebuild, a double horn means a double charge.
 - **Finish.** Hold {A} to drive the bucket over her; she flattens. Her lamps flicker once, a few notes of radio, nothing.
 - Title screen now shows only the car (no cast roll); left alone, her lamps blink every 7 s.
+- **Revision (after playtest):** pinning her against the wall and mashing the bucket no longer works.
+  - If the loader crowds her, she flares, honks, and throws it back across the floor ("TOO CLOSE! SHE'LL THROW YOU!").
+  - The bucket needs a beat to lift again after every drop (`slam_recover`).
+  - Interrupting a rebuild makes her shove you off before she attacks again.
+  - The right way still works: wait for the charge and drop the bucket as she arrives.
+
+## Main theme "Bay Twenty" (revision)
+The title music (`THEME` in `src/engine/audio.js`) replaces the old "Night Shift" drone. It's an original piece in E minor at 100 bpm.
+- Four bars of pulse alone, then an A section (i–VI–iv–V) and a B section, looping.
+- A lonely lead with delayed vibrato and a tape echo; soft triangle pads; an echoed arpeggio in the B section; an accented eighth-note bass; a light kit (kick, brushed snare, hats).
 
 ## Phase 3 — Epilogue (approved)
 Start: chapter select, `#epilogue`, or Chapter 8's end card. Scene: `src/scenes/epilogue.js`; data: `assets/data/epilogue.json`; art: `tools/paint/epilogue.mjs` (`yard`, `cube` 2 frames, `cube_close` 3 frames); credits theme "Salvage" (`ROLL` in `src/engine/audio.js`).

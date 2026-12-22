@@ -18,11 +18,24 @@ const SERENADE = {
   ],
   chords: [['A2', 'C#3', 'E3'], ['F#2', 'A2', 'C#3'], ['D2', 'F#2', 'A2'], ['E2', 'G#2', 'B2']],
 };
-// "Night Shift" — original title drone in D minor.
-const COLD = {
-  bpm: 150,
-  lead: ['A4 . . F4 . . E4 . . D4 . .', 'C#4 . . . . . - . . - . .', 'A4 . . Bb4 . . A4 . . G4 . .', 'F4 . . E4 . . D4 . . . . .'],
-  bass: ['D2', 'D2', 'Bb1', 'A1'],
+// "Bay Twenty" — the main theme, original, E minor, 100 bpm, eighth-note grid (8 to a bar). Plays on the title.
+// A slow pulse under a lonely, echoing lead: four bars of pulse alone, then A (i-VI-iv-V) and B (III-VII-i-VI-iv-i-V),
+// looping A-B. Voices: lead (rounded pulse, vibrato, echo), pad (soft triangle triads), arpeggio (B section),
+// bass (accented eighths with the octave on the off-beats), and a light kit (kick, brushed snare, hats).
+const THEME = {
+  bpm: 200,
+  intro: 4,
+  bars: [ // [chord, lead]
+    ['Em', '- . . . . . . .'], ['Em', '- . . . . . . .'], ['Em', '- . . . . . . .'], ['Em', '- . . . . . . .'],
+    ['Em', 'B4 . . . G4 . A4 B4'], ['Em', 'E5 . . . D5 . B4 .'], ['C', 'C5 . . B4 . . G4 .'], ['C', 'E4 . . . . . - .'],
+    ['Am', 'A4 . . C5 . . E5 .'], ['Am', 'D5 . C5 . A4 . . .'], ['B', 'B4 . . D#5 . . F#5 .'], ['B', 'F#5 . . . E5 . D#5 .'],
+    ['G', 'G5 . . . F#5 . E5 .'], ['D', 'F#5 . . D5 . . A4 .'], ['Em', 'B4 . E5 . G5 . . .'], ['C', 'G5 . . E5 . . C5 .'],
+    ['Am', 'C5 . E5 . A5 . . .'], ['Em', 'G5 . F#5 . E5 . . .'], ['B7', 'D#5 . . F#5 . . A5 .'], ['B', 'B5 . . . . . - .'],
+  ],
+  chords: { // pad voicing (close, voice-led), bass root
+    Em: [['E3', 'G3', 'B3'], 'E2'], C: [['E3', 'G3', 'C4'], 'C2'], Am: [['E3', 'A3', 'C4'], 'A1'], B: [['D#3', 'F#3', 'B3'], 'B1'],
+    B7: [['D#3', 'A3', 'B3'], 'B1'], G: [['D3', 'G3', 'B3'], 'G1'], D: [['D3', 'F#3', 'A3'], 'D2'],
+  },
 };
 
 // "Salvage" — original end-credits theme in A minor, 6/8.
@@ -50,6 +63,11 @@ export class Audio {
     // AM radio colour on the music bus: band-limited
     this.radioFilter = this.ctx.createBiquadFilter(); this.radioFilter.type = 'bandpass'; this.radioFilter.frequency.value = 1400; this.radioFilter.Q.value = 0.5;
     this.radioFilter.connect(this.musicBus);
+    // a tape-style echo for the theme's lead and arpeggio: dotted-quarter delay, darkening repeats
+    this.echoIn = this.ctx.createGain(); this.echoIn.gain.value = 0.32;
+    const dl = this.ctx.createDelay(1.5); dl.delayTime.value = 0.45; const fb = this.ctx.createGain(); fb.gain.value = 0.34;
+    const lp = this.ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2200;
+    this.echoIn.connect(dl); dl.connect(lp); lp.connect(fb); fb.connect(dl); lp.connect(this.musicBus);
     this.noiseBuf = this.ctx.createBuffer(1, this.ctx.sampleRate, this.ctx.sampleRate);
     const d = this.noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     this.applyVolume();
@@ -80,14 +98,23 @@ export class Audio {
   setVolume(kind, v) { this.vol[kind] = v; localStorage.setItem('christine.vol', JSON.stringify(this.vol)); this.applyVolume(); }
   applyVolume() { if (!this.ctx) return; this.musicBus.gain.value = this.vol.music; this.sfxBus.gain.value = this.vol.sfx; }
 
-  tone(type, freq, t0, dur, gain, dest, { glide = null, duty = null } = {}) {
+  tone(type, freq, t0, dur, gain, dest, { glide = null, duty = null, decay = 0, attack = 0.005, vib = 0, send = null } = {}) {
     const c = this.ctx; const o = c.createOscillator(); const g = c.createGain();
-    if (type === 'pulse25') { o.setPeriodicWave(this.pulseWave(0.25)); } else if (type === 'pulse12') { o.setPeriodicWave(this.pulseWave(0.125)); } else o.type = type;
+    if (type === 'pulse25') { o.setPeriodicWave(this.pulseWave(0.25)); } else if (type === 'pulse12') { o.setPeriodicWave(this.pulseWave(0.125)); } else if (type === 'pulse50') { o.setPeriodicWave(this.pulseWave(0.5)); } else o.type = type;
     o.frequency.setValueAtTime(freq, t0);
     if (glide) o.frequency.exponentialRampToValueAtTime(glide, t0 + dur);
-    g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(gain, t0 + 0.005);
-    g.gain.setValueAtTime(gain, t0 + Math.max(0.006, dur * 0.7)); g.gain.linearRampToValueAtTime(0, t0 + dur);
-    o.connect(g); g.connect(dest); o.start(t0); o.stop(t0 + dur + 0.02);
+    let lfo = null;
+    if (vib) {   // vibrato that comes in after the note has spoken
+      lfo = c.createOscillator(); const lg = c.createGain(); lfo.frequency.value = 5.2;
+      lg.gain.setValueAtTime(0, t0); lg.gain.linearRampToValueAtTime(freq * vib, t0 + Math.min(0.35, dur * 0.6));
+      lfo.connect(lg); lg.connect(o.frequency); lfo.start(t0); lfo.stop(t0 + dur + 0.05);
+    }
+    g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(gain, t0 + attack);
+    if (decay) g.gain.setTargetAtTime(0, t0 + attack, decay / 3);                 // plucked: falls away
+    else { g.gain.setValueAtTime(gain, t0 + Math.max(attack + 0.001, dur * 0.7)); }
+    g.gain.linearRampToValueAtTime(0, t0 + dur);
+    o.connect(g); g.connect(dest); if (send) g.connect(send);
+    o.start(t0); o.stop(t0 + dur + 0.05);
     void duty;
   }
   pulseWave(d) {
@@ -109,7 +136,8 @@ export class Audio {
     if (!this.ctx) { this.pendingTrack = name; return; }
     if (this.track === name) return;
     this.stopMusic(); this.track = name;
-    const song = name === 'radio' ? SERENADE : name === 'night' ? COLD : name === 'credits' ? ROLL : null; if (!song) return;
+    if (name === 'night') return this.playTheme(THEME);
+    const song = name === 'radio' ? SERENADE : name === 'credits' ? ROLL : null; if (!song) return;
     const step = 60 / song.bpm; let bar = 0; let next = this.ctx.currentTime + 0.1;
     const dest = name === 'radio' ? this.radioFilter : this.musicBus;
     const schedule = () => {
@@ -135,6 +163,37 @@ export class Audio {
     };
     schedule(); this.music = setInterval(schedule, 120);
     if (name === 'radio') this.static(0.4);
+  }
+  playTheme(song) {
+    const step = 60 / song.bpm, dest = this.musicBus, ec = this.echoIn; let bar = 0, next = this.ctx.currentTime + 0.1;
+    const kick = t => { this.tone('triangle', 150, t, 0.14, 0.3, dest, { glide: 42, decay: 0.12 }); this.noise(t, 0.06, 0.05, dest, { freq: 200, q: 1, type: 'lowpass' }); };
+    const snare = t => this.noise(t, 0.16, 0.05, dest, { freq: 1700, q: 0.6, sweep: 900 });
+    const hat = (t, g) => this.noise(t, 0.035, g, dest, { freq: 8000, q: 0.8, type: 'highpass' });
+    const schedule = () => {
+      while (next < this.ctx.currentTime + 0.8) {
+        const n = bar < song.bars.length ? bar : song.intro + ((bar - song.intro) % (song.bars.length - song.intro));
+        const [ch, leadRow] = song.bars[n], [pad, root] = song.chords[ch], intro = n < song.intro, bSec = n >= song.intro + 8;
+        // bass: eighths, accented on 1 and the 'and' of 2, octave up on the off-beats
+        const acc = [0.2, 0.08, 0.12, 0.14, 0.17, 0.08, 0.12, 0.09];
+        for (let i = 0; i < 8; i++) this.tone('triangle', NOTE(N(root) + (i === 2 || i === 6 ? 12 : 0)), next + i * step, step * 0.9, acc[i], dest, { decay: 0.22 });
+        // pad: soft triads that swell in (not in the first two bars)
+        if (n >= 2) for (const p of pad) this.tone('triangle', NOTE(N(p) + 12), next, step * 8, intro ? 0.025 : 0.04, dest, { attack: 0.35 });
+        // arpeggio in the B section: chord tones climbing, echoed
+        if (bSec) { const ar = [0, 1, 2, 1, 0, 1, 2, 1]; for (let i = 0; i < 8; i++) this.tone('pulse25', NOTE(N(pad[ar[i]]) + 24), next + i * step, step * 0.8, 0.022, dest, { decay: 0.16, send: ec }); }
+        // lead
+        const row = leadRow.split(' ');
+        row.forEach((tok, i) => {
+          if (tok === '.' || tok === '-') return; let len = 1; while (row[i + len] === '.') len++;
+          this.tone('pulse25', NOTE(N(tok)), next + i * step, len * step * 0.96, 0.06, dest, { vib: 0.006, attack: 0.012, send: ec });
+        });
+        // kit: kick on 1 and 3, brushed snare on 2 and 4 once the tune is in, hats throughout
+        kick(next); if (!intro || n >= 2) kick(next + 4 * step);
+        if (!intro) { snare(next + 2 * step); snare(next + 6 * step); }
+        for (let i = 0; i < 8; i++) hat(next + i * step, i % 2 ? 0.012 : 0.022);
+        next += 8 * step; bar++;
+      }
+    };
+    schedule(); this.music = setInterval(schedule, 150);
   }
   stopMusic() { if (this.music) clearInterval(this.music); this.music = null; this.track = null; }
   static(dur = 0.3) { if (!this.ctx) return; this.noise(this.ctx.currentTime, dur, 0.12, this.sfxBus, { freq: 3000, q: 0.3 }); }

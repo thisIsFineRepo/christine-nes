@@ -1990,6 +1990,58 @@
    "frame_height": 240
   },
   {
+   "id": "station",
+   "type": "image",
+   "path": "backgrounds/station-forecourt.png",
+   "status": "proof",
+   "frame_width": 512,
+   "frame_height": 240,
+   "scene": {
+    "w": 512,
+    "groundY": 206,
+    "walkY": 202,
+    "curbY": 178,
+    "bayX": 83,
+    "officeX": 193,
+    "pumpsX": 390,
+    "bayTop": 116,
+    "bay": [
+     30,
+     136
+    ],
+    "office": [
+     160,
+     226,
+     126,
+     166
+    ]
+   }
+  },
+  {
+   "id": "station_pov_office",
+   "type": "image",
+   "path": "backgrounds/station-pov-office.png",
+   "status": "proof",
+   "frame_width": 256,
+   "frame_height": 240,
+   "scene": {
+    "groundY": 150,
+    "cx": 128
+   }
+  },
+  {
+   "id": "station_pov_bay",
+   "type": "image",
+   "path": "backgrounds/station-pov-bay.png",
+   "status": "proof",
+   "frame_width": 256,
+   "frame_height": 240,
+   "scene": {
+    "groundY": 196,
+    "cx": 128
+   }
+  },
+  {
    "id": "junkins",
    "type": "sprite-sheet",
    "spare_frames": [

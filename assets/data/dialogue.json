@@ -1188,7 +1188,7 @@
   "ch7_phone": [
    [
     "darnell",
-    "OPERATOR? THE STATE POLICE. GET ME JUNKINS. GET ME—"
+    "OPERATOR? THE STATE POLICE. GET ME JUNKINS. GET ME\u2014"
    ],
    [
     "none",
@@ -1465,6 +1465,30 @@
    [
     "dennis",
     "SOMEBODY'S RADIO. DON'T LOOK BACK, LEIGH."
+   ]
+  ],
+  "ch6_station_scatter": [
+   [
+    "buddy",
+    "SPLIT UP! IT CAN'T GO AFTER ALL THREE OF US!"
+   ],
+   [
+    "vandenberg",
+    "THE OFFICE LOCKS. I'M GOING IN."
+   ],
+   [
+    "richie",
+    "THE BAY. I'LL PULL THE DOOR DOWN."
+   ]
+  ],
+  "ch6_station_hurt": [
+   [
+    "none",
+    "SHE BACKS OUT OF THE HOLE SHE MADE. GLASS IN HER GRILLE."
+   ],
+   [
+    "buddy",
+    "LOOK AT IT! IT'S BUSTED UP! COME ON!"
    ]
   ]
  }

@@ -14,6 +14,47 @@ import { text } from './garage.mjs';
 export const LOT = { groundY: 204, walkY: 208, carX: 104, doorX: 214, screen: [16, 16, 132, 66], postX: 34 };
 export const CABIN = { screen: [96, 36, 64, 30], knobs: [[16, 127], [239, 127]], glass: [[34, 16], [222, 16], [246, 124], [10, 124]], arnieX: 78, leighX: 180, peopleY: 206 };
 
+// a parked car side-on, facing the screen (front to the left): dark body, roof and fins catching the screen light,
+// a couple's heads in the glass, a red taillight. x = front bumper, y = ground, len = length in px.
+function parked(img, x, y, len, seed) {
+  const hb = Math.round(len * 0.2), rh = Math.round(len * 0.15), r0 = x + Math.round(len * (0.3 + hash2(seed, 1, 87) * 0.06)), r1 = r0 + Math.round(len * 0.36);
+  const fin = hash2(seed, 2, 87) < 0.6;
+  for (let yy = y - hb - rh; yy < y; yy++) for (let xx = x; xx < x + len; xx++) {
+    const body = yy >= y - hb, k = (xx - x) / len;
+    let inside = body && !(yy < y - hb + 2 && (k < 0.03 || k > 0.98));                         // rounded ends
+    if (fin && !body && k > 0.86 && yy >= y - hb - Math.round((k - 0.86) * len * 0.35)) inside = true;  // a tailfin
+    const lean0 = r0 + (y - hb - yy) * 0.9, lean1 = r1 - (y - hb - yy) * 0.6;                  // raked pillars
+    const cab = !body && xx >= lean0 && xx <= lean1;
+    if (!inside && !cab) continue;
+    let c = '#1a1d2a';
+    if (cab) c = yy === y - hb - rh ? '#7a8098' : (xx > lean0 + 1 && xx < lean1 - 1 && yy > y - hb - rh + 1) ? (bayer(xx, yy) < 0.4 ? '#34405a' : '#26304a') : '#1a1d2a';
+    if (body && yy === y - hb) c = '#6a7090';
+    if (body && yy === y - hb + 1 && bayer(xx, yy) < 0.5) c = '#3a4058';                                                   // the screen light along the beltline
+    if (body && yy === y - 3 && (k < 0.06 || k > 0.94)) c = '#6a6e78';                          // bumpers
+    if (body && k > 0.95 && yy > y - hb + 1 && yy < y - hb + 4) c = '#8e1d18';                  // taillight
+    img.set(xx, yy, c);
+  }
+  // the two of them in there
+  for (const hx of [r0 + Math.round((r1 - r0) * 0.3), r0 + Math.round((r1 - r0) * 0.62)]) if (hash2(seed, hx, 88) < 0.8) { img.rect(hx, y - hb - rh + 3, 2, rh - 2, '#07080c'); img.set(hx, y - hb - rh + 2, '#07080c'); }
+  // wheels
+  for (const wx of [x + Math.round(len * 0.2), x + Math.round(len * 0.78)]) { const r = Math.max(2, Math.round(len * 0.07)); img.ellipse(wx, y - r + 1, r, r, '#07080a'); img.set(wx, y - r + 1, '#3a3e48'); }
+}
+// the back of a parked car, seen through her windshield: the screen glows through their rear glass
+function carBehind(img, cx, y, w, seed, inside) {
+  for (let yy = y - Math.round(w * 0.34); yy < y; yy++) for (let xx = cx - w / 2; xx < cx + w / 2; xx++) {
+    if (!inside(xx, yy)) continue;
+    const k = (xx - (cx - w / 2)) / w, h = y - yy, roof = h > w * 0.17, rw = w * 0.32 - (h - w * 0.17) * 0.8;
+    if (roof && Math.abs(xx - cx) > rw) continue;
+    let c = '#101218';
+    if (roof) c = Math.abs(xx - cx) < rw - 2 && h < w * 0.31 ? (bayer(xx, yy) < 0.5 ? '#4a5068' : '#3a4058') : (h >= w * 0.32 ? '#5a6078' : '#101218');
+    if (!roof && h > w * 0.15 && (k < 0.06 || k > 0.94)) c = '#101218';
+    if (!roof && h > w * 0.08 && h < w * 0.13 && (k < 0.12 || k > 0.88)) c = '#b52832';           // taillights
+    if (!roof && h < 3) c = '#4a4e58';                                                            // bumper
+    img.set(Math.round(xx), yy, c);
+  }
+  for (const hx of [cx - w * 0.1, cx + w * 0.1]) if (hash2(seed, hx | 0, 89) < 0.85) img.rect(Math.round(hx) - 2, y - Math.round(w * 0.29), 4, Math.round(w * 0.1), '#0a0b10');
+}
+
 const inPoly = (pts, x, y) => { let c = false; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) { const [xi, yi] = pts[i], [xj, yj] = pts[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c; } return c; };
 
 export function paintLot() {
@@ -54,19 +95,8 @@ export function paintLot() {
   for (let x = 184; x < 244; x += 20) img.vline(x + 8, 126, 149, '#5a4a3a');
   img.rect(178, 82, 74, 14, '#14161c'); text(img, 'SNACK BAR', 188, 86, '#e35042');
   for (let x = 180; x < 250; x++) if (bayer(x, 80) < 0.5) img.set(x, 80 + (x & 1), '#6d1425');
-  // rows of parked cars, roofs catching the screen's light, speaker posts between
-  for (const [row, y0, sc] of [[0, 124, 0.7], [1, 140, 1]]) {
-    for (let i = 0; i < 6; i++) {
-      const cx = 10 + i * 30 + row * 14 + Math.round(hash2(i, row, 84) * 6); if (cx > 168) continue;
-      const w = Math.round(24 * sc), h = Math.round(9 * sc);
-      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-        const roof = y < h * 0.45 && x > w * 0.25 && x < w * 0.75;
-        if (y < h * 0.45 && !roof) continue;
-        img.set(cx + x, y0 + y, y === 0 || (roof && y === Math.ceil(h * 0.45) - 1 && false) ? '#4a5068' : roof ? (y < 2 ? '#5a6078' : '#1c1e26') : '#14161e');
-      }
-      img.vline(cx - 3, y0 - 2, y0 + h, '#4a4e58'); img.rect(cx - 5, y0 - 3, 4, 3, '#6a6e78');
-    }
-  }
+  // rows of parked cars facing the screen, couples in the glass, a speaker post at each space
+  for (const [i, x] of [-8, 44, 96].entries()) { parked(img, x, 146, 42, i); img.vline(x + 46, 130, 146, '#3a3e48'); img.rect(x + 44, 128, 5, 3, '#5a5e68'); }
   // wet gravel lot; puddles mirror the snack-bar light and the screen
   for (let y = 154; y < 240; y++) for (let x = 0; x < 256; x++) {
     const n = hash2(x >> 1, y >> 1, 85), pv = Math.sin(x * 0.045 + Math.sin(y * 0.2) * 2) * Math.sin(y * 0.13 + x * 0.01);
@@ -74,6 +104,8 @@ export function paintLot() {
     if (pv > 0.55 && y > 176) c = x > 160 ? (bayer(x, y) < 0.35 ? '#d0913a' : '#3a2e22') : (bayer(x, y) < 0.3 ? '#8a8d94' : '#22283a');
     img.set(x, y, c);
   }
+  // the middle row, closer: one car each side of the aisle she's parked in
+  parked(img, -18, 164, 52, 7); parked(img, 120, 164, 50, 8);
   // the speaker post beside her space, cable hanging
   const px = LOT.postX; img.rect(px, 168, 3, 40, '#4a4e58'); img.rect(px + 1, 168, 1, 40, '#6a6e78'); img.rect(px - 4, 160, 11, 9, '#5a5e68'); img.rect(px - 3, 161, 9, 7, '#3a3e48');
   for (let i = 0; i < 9; i++) img.set(px - 2 + (i % 3) * 3, 162 + Math.floor(i / 3) * 2, '#1c1e26');
@@ -89,7 +121,6 @@ export function paintCabin() {
     if (inPoly(G, x + 0.5, y + 0.5)) {
       // through the glass: the lot at night, the screen ahead, car roofs, the snack bar off to the right
       let c = y < 70 ? (bayer(x, y) < 0.3 ? '#121830' : '#0c1024') : '#0a0c14';
-      if (y > 84 && y < 104) { const k = (x * 7 + 3) % 37; if (k < 20 && y > 92 - (k < 4 || k > 16 ? 0 : 3)) c = y < 95 ? '#3a4058' : '#14161e'; }
       if (y > 104) c = bayer(x, y) < 0.3 ? '#1c1e26' : '#14161c';
       if (x > 200 && y > 82 && y < 100) c = bayer(x, y) < 0.4 ? '#d0913a' : '#3a2e22';
       img.set(x, y, c);
@@ -97,6 +128,8 @@ export function paintCabin() {
     }
     img.set(x, y, '#0c0b10');
   }
+  const inGlass = (x, y) => inPoly(G, x + 0.5, y + 0.5) && y >= 16;
+  carBehind(img, 58, 106, 70, 1, inGlass); carBehind(img, 196, 106, 66, 2, inGlass);
   // the screen through the windshield (the film is drawn at runtime over it)
   const [sx, sy, sw, sh] = CABIN.screen;
   img.rect(sx - 2, sy - 2, sw + 4, sh + 4, '#14161c'); img.rect(sx, sy, sw, sh, '#b4b2a8');
@@ -193,11 +226,14 @@ export function paintPeople() {
   const hair = (f, cx, cy, rx, ry, cols, seed, keep = () => true) => {
     for (let y = Math.floor(cy - ry); y <= cy + ry; y++) for (let x = Math.floor(cx - rx); x <= cx + rx; x++) {
       const e = Math.hypot((x + 0.5 - cx) / rx, (y + 0.5 - cy) / ry); if (e > 1 || !keep(x, y)) continue;
-      const w = Math.sin(x * 0.55 + y * 0.32 + hash2(x >> 2, y >> 3, seed) * 4), top = (cy - y) / ry;
-      let c = w > 0.45 ? cols[1] : w < -0.55 ? cols[0] : cols[1];
-      if (w > 0.75 && top > -0.2) c = cols[2];
-      if (top < -0.55 && bayer(x, y) < 0.5) c = cols[0];
-      put(f, x, y, e > 0.95 ? P.ink : c);
+      // strands fall from the crown: a wave that runs down the head, not across it
+      const dx = x + 0.5 - cx, top = (cy - y) / ry, curl = Math.sin(y * 0.2 + seed) * 0.6 + hash2((x + 40) >> 1, y >> 3, seed) * 0.5;
+      const w = Math.sin(dx * 1.1 + curl);
+      let c = w > 0.55 ? cols[2] : w < -0.5 ? cols[0] : cols[1];
+      if (top < 0.1 && w > 0.55 && bayer(x, y) < 0.5) c = cols[1];                          // the light only reaches the upper half
+      if (top < -0.5 && bayer(x, y) < 0.6) c = cols[0];                                     // nape in shadow
+      if (e > 0.82 && top > 0.15 && bayer(x, y) < 0.7) c = '#b4b8c4';                       // screen light on the crown's edge
+      put(f, x, y, e > 0.96 ? P.ink : c);
     }
   };
   const shoulders = (f, x0, x1, y0, cols, lean = 0) => {

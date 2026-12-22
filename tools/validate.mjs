@@ -38,7 +38,7 @@ for (const a of man.assets) {
   else ok(`${a.id}: ${img.w}x${img.h}`);
   // transparency: sprites must have a clear background, full-screen plates must be opaque
   let clear = 0; for (const c of img.px) if (!(c & 0xff)) clear++;
-  const plate = ['garage_background', 'title_backdrop', 'road_night', 'ui_dash', 'arnie_early_portrait', 'arnie_transformed_portrait', 'darnell_portrait', 'dennis_portrait', 'leigh_portrait', 'arnie_mid_portrait', 'darnells_exterior', 'premonition_station', 'premonition_road', 'lebay_portrait', 'buddy_portrait', 'factory_day', 'factory_night', 'rockbridge_high', 'lebay_yard', 'rockbridge_field', 'drivein_lot', 'cabin', 'alley', 'junkins_portrait', 'den', 'arena', 'yard', 'cube_close', 'ui_frame'].includes(a.id);
+  const plate = ['garage_background', 'title_backdrop', 'road_night', 'ui_dash', 'arnie_early_portrait', 'arnie_transformed_portrait', 'darnell_portrait', 'dennis_portrait', 'leigh_portrait', 'arnie_mid_portrait', 'darnells_exterior', 'premonition_station', 'premonition_road', 'lebay_portrait', 'buddy_portrait', 'factory_day', 'factory_night', 'rockbridge_high', 'lebay_yard', 'rockbridge_field', 'drivein_lot', 'cabin', 'alley', 'station', 'station_pov_office', 'station_pov_bay', 'junkins_portrait', 'den', 'arena', 'yard', 'cube_close', 'ui_frame'].includes(a.id);
   if (plate && clear) warn(`${a.id}: ${clear} transparent px in an opaque plate`);
   if (!plate && !clear) err(`${a.id}: sprite has no transparent pixels`);
   // palette budget (per sheet) – keeps the art in tight clusters

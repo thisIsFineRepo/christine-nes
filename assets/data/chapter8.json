@@ -27,7 +27,8 @@
   "slam_secs": 0.5,
   "drop_from": 0.5,
   "restart_secs": 2.0,
-  "restart_hp": 3
+  "restart_hp": 3,
+  "slam_recover": 0.45
  },
  "her": {
   "idle": 0.9,
@@ -47,7 +48,10 @@
   "home_gap": 200,
   "crush_secs": 2.4,
   "again_aim": 0.45,
-  "again_back": 60
+  "again_back": 60,
+  "crowd": 40,
+  "shove_tell": 0.4,
+  "shove_push": 120
  },
  "shouts": {
   "aim": [
@@ -85,6 +89,10 @@
   "double": [
    "leigh",
    "TWO HORNS! SHE'LL HIT TWICE!"
+  ],
+  "crowd": [
+   "leigh",
+   "TOO CLOSE! SHE'LL THROW YOU!"
   ]
  },
  "end_card": [

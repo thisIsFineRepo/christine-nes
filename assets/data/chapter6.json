@@ -47,5 +47,34 @@
   "reverse_speed": 26
  },
  "rev_secs": 1.2,
- "rev_auto": 7
+ "rev_auto": 7,
+ "forecourt": {
+  "start_x": -70,
+  "stop_x": 120,
+  "accel": 150,
+  "brake": 320,
+  "friction": 150,
+  "max_speed": 130,
+  "min_x": 70,
+  "max_x": 450,
+  "line_up": 44,
+  "heal_needed": 0.2,
+  "ram_damage": 0.62,
+  "rev_secs": 1.6,
+  "lunge": 0.5,
+  "buddy_walk": 46,
+  "buddy_bash": 0.8,
+  "bash_damage": 0.035,
+  "buddy_scare": 5,
+  "pov_lines": {
+   "office": [
+    "vandenberg",
+    "GO AWAY. GO AWAY. GO AWAY."
+   ],
+   "bay": [
+    "richie",
+    "IT'S A CAR. IT'S JUST A CAR..."
+   ]
+  }
+ }
 }
