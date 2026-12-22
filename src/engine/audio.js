@@ -56,6 +56,8 @@ export class Audio {
   unlock() {
     if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
     const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+    // iPhone: play through the silent switch, like a game cartridge would, not like a ringtone
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
     this.ctx = new C();
     this.master = this.ctx.createGain(); this.master.gain.value = 0.5; this.master.connect(this.ctx.destination);
     this.musicBus = this.ctx.createGain(); this.musicBus.connect(this.master);

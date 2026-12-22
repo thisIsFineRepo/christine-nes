@@ -41,7 +41,13 @@ export class TitleScene {
       else if (id === 'ch7') G.startCh7(false);
       else if (id === 'ch8') G.startCh8(false);
       else if (id === 'ep') G.startEpilogue(false);
-      else if (id === 'controls') { G.card = { lines: ['CONTROLS', '', ...['MOVE / STEER    ARROWS OR WASD', 'ACTION / GAS    SPACE OR ENTER', 'BACK / BRAKE    X', 'REGENERATE      HOLD R', 'PAUSE / MENU    ESC'].map(l => l.padEnd(30)), '', 'DRIVING: UP GAS, DOWN BRAKE', 'GAMEPADS USE THE NES LAYOUT'], hold: 120, next: 'title' }; G.go('card'); }
+      else if (id === 'controls') {
+        const touch = document.body.classList.contains('touch');
+        G.card = touch
+          ? { lines: ['CONTROLS', '', ...['MOVE / STEER    D-PAD', 'ACTION / GAS    A', 'BACK / BRAKE    B', 'REGENERATE      HOLD SELECT', 'PAUSE / MENU    START'].map(l => l.padEnd(30)), '', 'TAP THE PICTURE TO GO ON', 'THUMB BETWEEN B AND A: BOTH'], hold: 120, next: 'title' }
+          : { lines: ['CONTROLS', '', ...['MOVE / STEER    ARROWS OR WASD', 'ACTION / GAS    SPACE OR ENTER', 'BACK / BRAKE    X', 'REGENERATE      HOLD R', 'PAUSE / MENU    ESC'].map(l => l.padEnd(30)), '', 'DRIVING: UP GAS, DOWN BRAKE', 'GAMEPADS USE THE NES LAYOUT'], hold: 120, next: 'title' };
+        G.go('card');
+      }
       else if (id === 'bench') { G.leaveChapter(); G.go('garage'); }
       else if (id === 'drive') { G.leaveChapter(); G.go('drive'); }
       else window.open('inspector.html', '_blank');

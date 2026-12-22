@@ -1,5 +1,5 @@
 // CHRISTINE — boot, fixed-step loop, scene router, integer scaling, captures.
-import { attachTouch } from './ui/touch.js';
+import { attachTouch, layoutTouch } from './ui/touch.js';
 import { Assets } from './engine/assets.js';
 import { Input } from './engine/input.js';
 import { Audio } from './engine/audio.js';
@@ -53,17 +53,25 @@ game.go = name => {
 };
 
 function fit() {
-  // keyboard: whole-number scaling. Touch: leave room for the on-screen controller (below in portrait, at the
-  // sides in landscape) and allow in-between sizes so a phone isn't stuck at 1x.
-  const touch = document.body.classList.contains('touch'), portrait = innerHeight > innerWidth;
-  const aw = touch && !portrait ? innerWidth - 340 : innerWidth, ah = touch && portrait ? innerHeight - 200 : innerHeight - 8;
-  let k = Math.min(aw / W, ah / H); k = touch && k < 2 ? Math.max(0.5, k) : Math.max(1, Math.floor(k));
+  // keyboard: whole-number scaling, centred. Touch: the on-screen controller lays out the page (picture on top and
+  // the controller below in portrait, controls at the sides in landscape) and the picture snaps to device pixels.
+  const wrap = canvas.parentElement;
+  if (document.body.classList.contains('touch')) {
+    const { k, x, y } = layoutTouch(W, H);
+    canvas.style.width = `${W * k}px`; canvas.style.height = `${H * k}px`;
+    wrap.style.left = `${x}px`; wrap.style.top = `${y}px`;
+    document.body.dataset.scale = Math.max(1, Math.round(k));
+    return;
+  }
+  wrap.style.left = wrap.style.top = '';
+  const k = Math.max(1, Math.floor(Math.min(innerWidth / W, (innerHeight - 8) / H)));
   canvas.style.width = `${W * k}px`; canvas.style.height = `${H * k}px`;
-  document.body.dataset.scale = Math.round(k);
+  document.body.dataset.scale = k;
 }
-addEventListener('resize', fit); fit();
+addEventListener('resize', fit); visualViewport?.addEventListener('resize', fit); addEventListener('orientationchange', () => setTimeout(fit, 250)); fit();
 addEventListener('keydown', e => { game.audio.unlock(); if (e.code === 'KeyF') document.body.classList.toggle('crt'); if (e.code === 'F9') { e.preventDefault(); game.assets.reload(); } }, true);
-addEventListener('pointerdown', () => game.audio.unlock());
+// sound may only start from a real gesture; on phones that is the end of a touch, not its start
+for (const ev of ['pointerdown', 'pointerup', 'touchend', 'click']) addEventListener(ev, () => game.audio.unlock(), { capture: true, passive: true });
 game.input.attach(window);
 attachTouch(game.input, canvas, () => { game.audio.unlock(); fit(); });
 

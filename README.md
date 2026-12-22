@@ -336,5 +336,16 @@ Start: chapter select, `#epilogue`, or Chapter 8's end card. Scene: `src/scenes/
 - **The last image.** The block, close: the grille flexes twice, then one of her lamps glows from inside the metal. Black.
 - **Credits.** Original theme; based on the novel and the 1983 film; the characters as played by the film's cast; fan-project notice. Hold {A} to speed up, START to skip. After THE END, two pairs of lamps blink once in the dark. Finishing hides CONTINUE on the title.
 
+## Phones and tablets
+On a touch screen the page becomes a handheld (`src/ui/touch.js`, which also lays out the page):
+- **Portrait:** the picture across the top; below it a controller deck with the D-pad, B and A, SELECT and START, sized to the space left.
+- **Landscape:** the picture as tall as the screen, with the D-pad on the left and B/A on the right.
+- The picture snaps to whole device pixels when that costs little size, and the layout keeps clear of the notch and the home bar.
+- The D-pad is 8-way and follows a sliding thumb. A thumb on the gap between B and A presses both. Tapping the picture is A.
+- Gas and steering work at the same time (multi-touch). Leaving the page releases every button.
+- Prompts name the on-screen buttons ({GAS} reads A), and CONTROLS on the title shows the touch layout.
+- Sound starts on the first tap's release, which is what phones count as a gesture. iPhones play it through the silent switch where Safari allows that.
+- A full-screen button appears where the browser supports it (Android). On iPhone, Share → Add to Home Screen opens it full screen with its own icon (`manifest.webmanifest`, `icon-*.png`).
+
 ## Hosting
 Live at https://thisisfinerepo.github.io/christine-nes/ (GitHub Pages from `main`). Before every push run `node tools/stamp.mjs`: it versions each module (import map in `index.html`) and the assets (`window.BUILD`), so a browser never mixes cached old code with new. Touch devices get an on-screen controller (`src/ui/touch.js`); a click or tap on the picture is A.
