@@ -11,47 +11,71 @@ import { LABELS } from '../engine/input.js';
 
 const CSS = `
   body.touch { position: fixed; inset: 0; overscroll-behavior: none; touch-action: none;
-    -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+    -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+    background: radial-gradient(ellipse at 50% 100%, #1a0d10 0%, #08080c 55%, #030408 100%); }
   body.touch #keys { display: none; }
-  body.touch #wrap { position: fixed; }
-  #pad { display: none; }
+  body.touch #wrap { position: fixed; box-shadow: 0 0 0 1px rgba(255,255,255,.05), 0 10px 40px rgba(0,0,0,.8); }
+  #pad { display: none; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   body.touch #pad { display: block; }
   #pad > * { position: fixed; touch-action: none; }
+  #pad svg { display: block; }
 
+  /* the thumbstick: a glass ring with direction chevrons, and a weighted knob */
   #stickzone { z-index: 1; }
-  #stick { width: calc(var(--s) * 120px); height: calc(var(--s) * 120px); margin: calc(var(--s) * -60px) 0 0 calc(var(--s) * -60px);
-    border-radius: 50%; background: rgba(255,255,255,.07); border: 2px solid rgba(255,255,255,.22); pointer-events: none; z-index: 2;
-    opacity: .45; transition: opacity .15s; }
+  #stick { width: calc(var(--s) * 150px); height: calc(var(--s) * 150px); margin: calc(var(--s) * -75px) 0 0 calc(var(--s) * -75px);
+    border-radius: 50%; pointer-events: none; z-index: 2; opacity: .5; transition: opacity .2s;
+    background: radial-gradient(circle, rgba(255,255,255,.02) 0 45%, rgba(255,255,255,.08) 70%, rgba(255,255,255,.03) 71%);
+    border: 1.5px solid rgba(255,255,255,.2); box-shadow: inset 0 0 24px rgba(0,0,0,.6), 0 4px 18px rgba(0,0,0,.4);
+    -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
   #stick.live { opacity: 1; transition: none; }
-  #knob { position: absolute; left: 50%; top: 50%; width: calc(var(--s) * 54px); height: calc(var(--s) * 54px);
-    margin: calc(var(--s) * -27px) 0 0 calc(var(--s) * -27px); border-radius: 50%;
-    background: rgba(255,255,255,.28); border: 2px solid rgba(255,255,255,.55); box-shadow: 0 2px 8px rgba(0,0,0,.5); }
+  #stick .chev { position: absolute; left: 50%; top: 50%; width: calc(var(--s) * 14px); height: calc(var(--s) * 14px); opacity: .35; transition: opacity .1s; }
+  #stick .chev svg { width: 100%; height: 100%; }
+  #stick .chev.lit { opacity: 1; filter: drop-shadow(0 0 4px #ff5a46); }
+  #knob { position: absolute; left: 50%; top: 50%; width: calc(var(--s) * 64px); height: calc(var(--s) * 64px);
+    margin: calc(var(--s) * -32px) 0 0 calc(var(--s) * -32px); border-radius: 50%;
+    background: radial-gradient(circle at 38% 30%, #5a5f6c, #2a2d35 55%, #17191e);
+    border: 1.5px solid rgba(255,255,255,.28); box-shadow: 0 6px 14px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.25); }
+  #knob::after { content: ''; position: absolute; inset: 28%; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #3a3e48, #1e2026); box-shadow: inset 0 1px 2px rgba(0,0,0,.6); }
+  #stick.live #knob { border-color: rgba(255,110,90,.75); box-shadow: 0 6px 14px rgba(0,0,0,.55), 0 0 16px rgba(255,70,50,.35), inset 0 1px 0 rgba(255,255,255,.25); }
 
-  #ab { width: calc(var(--s) * 190px); height: calc(var(--s) * 150px); z-index: 2; }
-  .pbtn { position: absolute; border-radius: 50%; display: grid; place-items: center; color: rgba(255,255,255,.9);
-    font: bold calc(var(--s) * 22px) system-ui, sans-serif; text-shadow: 0 1px 2px #000;
-    background: rgba(255,255,255,.10); border: 2px solid rgba(255,255,255,.35); }
-  #pa { width: calc(var(--s) * 92px); height: calc(var(--s) * 92px); right: 0; bottom: 0; background: rgba(200,48,36,.30); border-color: rgba(255,120,100,.6); font-size: calc(var(--s) * 28px); }
-  #pb { width: calc(var(--s) * 66px); height: calc(var(--s) * 66px); left: 0; bottom: calc(var(--s) * 8px); }
-  .pbtn.on { background: rgba(255,255,255,.35) !important; transform: scale(.94); }
+  /* action buttons: glass discs, red for A */
+  #ab { width: calc(var(--s) * 200px); height: calc(var(--s) * 160px); z-index: 2; }
+  .pbtn { position: absolute; border-radius: 50%; display: grid; place-items: center; color: #fff;
+    font-weight: 800; letter-spacing: -.5px; text-shadow: 0 1px 3px rgba(0,0,0,.7);
+    background: radial-gradient(circle at 35% 28%, rgba(255,255,255,.22), rgba(255,255,255,.06) 55%, rgba(0,0,0,.15));
+    border: 1.5px solid rgba(255,255,255,.35); box-shadow: 0 6px 16px rgba(0,0,0,.5), inset 0 -3px 8px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.3);
+    -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); transition: transform .08s, box-shadow .08s; }
+  .pbtn span { font-size: calc(var(--s) * 9px); font-weight: 700; letter-spacing: 1px; opacity: .7; position: absolute; bottom: 17%; }
+  #pa { width: calc(var(--s) * 96px); height: calc(var(--s) * 96px); right: 0; bottom: 0; font-size: calc(var(--s) * 34px);
+    background: radial-gradient(circle at 35% 28%, rgba(255,150,130,.55), rgba(196,38,28,.55) 55%, rgba(110,14,10,.6));
+    border-color: rgba(255,160,140,.7); }
+  #pb { width: calc(var(--s) * 70px); height: calc(var(--s) * 70px); left: 0; bottom: calc(var(--s) * 10px); font-size: calc(var(--s) * 24px); }
+  .pbtn.on { transform: scale(.9); box-shadow: 0 2px 6px rgba(0,0,0,.5), 0 0 22px rgba(255,255,255,.35), inset 0 2px 8px rgba(0,0,0,.4); }
+  #pa.on { box-shadow: 0 2px 6px rgba(0,0,0,.5), 0 0 26px rgba(255,80,60,.75), inset 0 2px 8px rgba(0,0,0,.4); }
 
-  .tbtn { height: calc(var(--s) * 36px); padding: 0 calc(var(--s) * 14px); border-radius: calc(var(--s) * 18px); z-index: 2;
-    display: grid; place-items: center; color: rgba(255,255,255,.85); font: 600 calc(var(--s) * 12px) system-ui, sans-serif; letter-spacing: .5px;
-    background: rgba(255,255,255,.10); border: 2px solid rgba(255,255,255,.3); text-shadow: 0 1px 2px #000; white-space: nowrap; }
-  .tbtn.on { background: rgba(255,255,255,.35); }
-  #pstart { width: calc(var(--s) * 40px); padding: 0; border-radius: 50%; height: calc(var(--s) * 40px); font-size: calc(var(--s) * 14px); }
-  #pfull { width: calc(var(--s) * 40px); height: calc(var(--s) * 40px); padding: 0; border-radius: 50%; display: none; }
-  body.can-full #pfull { display: grid; }
+  /* small controls: capsule and round icon buttons */
+  .tbtn { z-index: 2; display: flex; align-items: center; justify-content: center; gap: calc(var(--s) * 6px); color: rgba(255,255,255,.9);
+    font-size: calc(var(--s) * 11px); font-weight: 700; letter-spacing: 1.2px; text-shadow: 0 1px 2px rgba(0,0,0,.7);
+    background: linear-gradient(rgba(255,255,255,.14), rgba(255,255,255,.05)); border: 1.5px solid rgba(255,255,255,.28);
+    box-shadow: 0 4px 12px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.2); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+    transition: transform .08s; }
+  .tbtn svg { width: calc(var(--s) * 16px); height: calc(var(--s) * 16px); }
+  .tbtn.on { transform: scale(.92); background: rgba(255,255,255,.3); }
+  #psel { height: calc(var(--s) * 38px); padding: 0 calc(var(--s) * 16px) 0 calc(var(--s) * 12px); border-radius: calc(var(--s) * 19px); }
+  #psel.on { box-shadow: 0 0 18px rgba(120,200,255,.6); }
+  #pstart, #pfull { width: calc(var(--s) * 42px); height: calc(var(--s) * 42px); border-radius: 50%; }
+  #pfull { display: none; }
+  body.can-full #pfull { display: flex; }
 `;
 
 export function attachTouch(input, canvas, onShow) {
   const style = document.createElement('style'); style.textContent = CSS; document.head.appendChild(style);
   const pad = document.createElement('div'); pad.id = 'pad';
-  pad.innerHTML = `<div id="stickzone"></div><div id="stick"><div id="knob"></div></div>
+  pad.innerHTML = `<div id="stickzone"></div><div id="stick"><div class="chev" data-d="up" style="transform: translate(-50%,-50%) rotate(0deg) translateY(calc(var(--s) * -58px))"><svg viewBox="0 0 14 14"><path d="M2 10 L7 4 L12 10" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="chev" data-d="right" style="transform: translate(-50%,-50%) rotate(90deg) translateY(calc(var(--s) * -58px))"><svg viewBox="0 0 14 14"><path d="M2 10 L7 4 L12 10" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="chev" data-d="down" style="transform: translate(-50%,-50%) rotate(180deg) translateY(calc(var(--s) * -58px))"><svg viewBox="0 0 14 14"><path d="M2 10 L7 4 L12 10" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="chev" data-d="left" style="transform: translate(-50%,-50%) rotate(270deg) translateY(calc(var(--s) * -58px))"><svg viewBox="0 0 14 14"><path d="M2 10 L7 4 L12 10" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div id="knob"></div></div>
     <div id="ab"><div id="pb" class="pbtn">B</div><div id="pa" class="pbtn">A</div></div>
-    <div id="psel" class="tbtn">⟲ SELECT</div>
-    <div id="pstart" class="tbtn" aria-label="Pause (START)">❚❚</div>
-    <div id="pfull" class="tbtn" aria-label="Full screen">⛶</div>`;
+    <div id="psel" class="tbtn"><svg viewBox="0 0 16 16"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M12.6 1.2v3.6H9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>SELECT</div>
+    <div id="pstart" class="tbtn" aria-label="Pause (START)"><svg viewBox="0 0 16 16"><rect x="3.5" y="2.5" width="3" height="11" rx="1" fill="#fff"/><rect x="9.5" y="2.5" width="3" height="11" rx="1" fill="#fff"/></svg></div>
+    <div id="pfull" class="tbtn" aria-label="Full screen"><svg viewBox="0 0 16 16"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;
   document.body.appendChild(pad);
   const $ = id => pad.querySelector('#' + id);
 
@@ -61,7 +85,6 @@ export function attachTouch(input, canvas, onShow) {
     if (document.fullscreenEnabled) document.body.classList.add('can-full');
     onShow?.();
   };
-  if (matchMedia?.('(pointer: coarse)').matches) show();
   addEventListener('pointerdown', e => { if (e.pointerType === 'touch') show(); }, true);
 
   const capture = (el, e) => { try { el.setPointerCapture(e.pointerId); } catch {} };   // keeps a sliding thumb on its control
@@ -104,18 +127,19 @@ export function attachTouch(input, canvas, onShow) {
   const set = dirs => {
     for (const d of held) if (!dirs.has(d)) press(d, false);
     for (const d of dirs) if (!held.has(d)) press(d, true);
-    held = dirs;
+    held = dirs; for (const c of stick.querySelectorAll('.chev')) c.classList.toggle('lit', dirs.has(c.dataset.d));
   };
   const place = () => { stick.style.left = `${ox}px`; stick.style.top = `${oy}px`; };
   const aim = e => {
-    const R = radius(); let dx = e.clientX - ox, dy = e.clientY - oy, d = Math.hypot(dx, dy);
-    if (d > R) { ox += dx * (1 - R / d); oy += dy * (1 - R / d); place(); dx = e.clientX - ox; dy = e.clientY - oy; d = R; }
-    knob.style.transform = `translate(${dx}px, ${dy}px)`;
+    const R = radius(), F = R * 1.35; let dx = e.clientX - ox, dy = e.clientY - oy, d = Math.hypot(dx, dy);
+    if (d > F) { ox += dx * (1 - F / d); oy += dy * (1 - F / d); place(); dx = e.clientX - ox; dy = e.clientY - oy; d = F; }   // the base follows a thumb well past the rim
+    const kd = Math.min(d, R * 0.62); knob.style.transform = d ? `translate(${dx / d * kd}px, ${dy / d * kd}px)` : '';
+    // dead zone (a third of the ring, a little less once already pushing); straight directions get 60°, diagonals 30°,
+    // and a direction already held keeps an extra 10° so the stick doesn't flicker on a boundary
     const dirs = new Set();
-    if (d > R * 0.28) {
-      const a = Math.atan2(dy, dx) * 180 / Math.PI;      // -180..180, 0 = right, 90 = down
-      if (a > -67.5 && a < 67.5) dirs.add('right'); if (a > 112.5 || a < -112.5) dirs.add('left');
-      if (a > 22.5 && a < 157.5) dirs.add('down'); if (a < -22.5 && a > -157.5) dirs.add('up');
+    if (d > R * (held.size ? 0.26 : 0.34)) {
+      const a = Math.atan2(dy, dx) * 180 / Math.PI, near = (c, w) => Math.abs(((a - c + 540) % 360) - 180) < w;
+      for (const [dir, c] of [['right', 0], ['down', 90], ['left', 180], ['up', -90]]) if (near(c, held.has(dir) ? 70 : 60)) dirs.add(dir);
     }
     set(dirs);
   };
@@ -146,6 +170,9 @@ export function attachTouch(input, canvas, onShow) {
   // the picture itself: a tap is A
   canvas.style.touchAction = 'none';
   canvas.addEventListener('pointerdown', e => { e.preventDefault(); input.vtap('a'); });
+
+  // a phone or tablet: switch on now (last, once everything above is wired up)
+  if (matchMedia?.('(pointer: coarse)').matches) show();
 }
 
 // Where everything goes for the current window. Returns the picture's scale and position in CSS pixels.
@@ -173,7 +200,7 @@ export function layoutTouch(W, H) {
     k = snap(Math.min((vw - 4) / W, (vh - st - sb - 250 * s) / H)); x = (vw - W * k) / 2; y = st + 4;
     const top = y + H * k, bot = vh - sb, mid = (top + bot) / 2 + 20 * s;
     box('stickzone', 0, top, vw * 0.5, bot - top);
-    hx = sl + Math.max(80 * s, vw * 0.24); hy = Math.min(mid, bot - 80 * s);
+    hx = sl + Math.max(70 * s, vw * 0.22); hy = Math.min(mid, bot - 80 * s);
     put('ab', vw - sr - aw - 16 * s, Math.min(mid - ah / 2, bot - ah - 18 * s));
     put('psel', vw - sr - sw - 16 * s, Math.max(top + 14 * s, Math.min(mid - ah / 2, bot - ah - 18 * s) - sh - 18 * s));
     put('pstart', sl + 12 * s, top + 12 * s);

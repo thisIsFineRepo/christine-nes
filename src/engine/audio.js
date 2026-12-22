@@ -7,35 +7,39 @@ const N = s => { // "C#5" -> midi
   return base + (parseInt(m[3]) + 1) * 12;
 };
 
-// "Rockbridge Radio" — original 12/8 doo-wop-era radio ballad (I - vi - IV - V in A), written for this project. Eighth-note grid, '.' = hold, '-' = rest.
-const SERENADE = {
-  bpm: 216, // eighth notes per minute
-  lead: [
-    'E5 . C#5 E5 . F#5 E5 . . C#5 . .', 'C#5 . A4 C#5 . E5 F#5 . . E5 . .',
-    'D5 . F#5 A5 . F#5 E5 . D5 C#5 . .', 'B4 . C#5 D5 . E5 B4 . . - . .',
-    'E5 . C#5 E5 . A5 G#5 . . F#5 . .', 'F#5 . E5 C#5 . A4 B4 . . C#5 . .',
-    'D5 . C#5 B4 . A4 B4 . E5 D5 . B4', 'A4 . . . . . - . . - . .',
-  ],
-  chords: [['A2', 'C#3', 'E3'], ['F#2', 'A2', 'C#3'], ['D2', 'F#2', 'A2'], ['E2', 'G#2', 'B2']],
+// The score: original synth cues in the manner of an early-80s horror soundtrack (written for this project).
+// Pulsing octave bass, string-machine pads, a syncopated bell ostinato (3-3-2), synth-brass lead, drum machine,
+// big plate reverb. Sixteenth-note grid, 16 steps a bar. Each chord: [bass root, pad voicing, bell tones 0-3].
+// Bass pattern: R root, O octave, . rest. Bell pattern: digit = bell tone, . rest. Lead: 16 tokens a bar, '.' holds.
+const CHORDS = {
+  Am: ['A1', ['E3', 'A3', 'C4'], ['A5', 'E5', 'C6', 'B5']], F: ['F1', ['F3', 'A3', 'C4'], ['F5', 'C5', 'A5', 'G5']],
+  Dm: ['D2', ['D3', 'F3', 'A3'], ['D5', 'A4', 'F5', 'E5']], Bb: ['Bb1', ['D3', 'F3', 'Bb3'], ['Bb4', 'F5', 'D5', 'C5']],
+  E: ['E2', ['E3', 'G#3', 'B3'], ['E5', 'B4', 'G#5', 'B5']], Em: ['E1', ['E3', 'G3', 'B3'], ['E5', 'B4', 'G5', 'F#5']],
+  Fm: ['F1', ['F3', 'A3', 'C4'], ['F5', 'C5', 'A5', 'G5']], C: ['C2', ['E3', 'G3', 'C4'], ['E5', 'C5', 'G5', 'B4']],
+  D: ['D2', ['D3', 'F#3', 'A3'], ['D5', 'A4', 'F#5', 'E5']],
 };
-// "Bay Twenty" — the main theme, original, E minor, 100 bpm, eighth-note grid (8 to a bar). Plays on the title.
-// A slow pulse under a lonely, echoing lead: four bars of pulse alone, then A (i-VI-iv-V) and B (III-VII-i-VI-iv-i-V),
-// looping A-B. Voices: lead (rounded pulse, vibrato, echo), pad (soft triangle triads), arpeggio (B section),
-// bass (accented eighths with the octave on the off-beats), and a light kit (kick, brushed snare, hats).
-const THEME = {
-  bpm: 200,
-  intro: 4,
-  bars: [ // [chord, lead]
-    ['Em', '- . . . . . . .'], ['Em', '- . . . . . . .'], ['Em', '- . . . . . . .'], ['Em', '- . . . . . . .'],
-    ['Em', 'B4 . . . G4 . A4 B4'], ['Em', 'E5 . . . D5 . B4 .'], ['C', 'C5 . . B4 . . G4 .'], ['C', 'E4 . . . . . - .'],
-    ['Am', 'A4 . . C5 . . E5 .'], ['Am', 'D5 . C5 . A4 . . .'], ['B', 'B4 . . D#5 . . F#5 .'], ['B', 'F#5 . . . E5 . D#5 .'],
-    ['G', 'G5 . . . F#5 . E5 .'], ['D', 'F#5 . . D5 . . A4 .'], ['Em', 'B4 . E5 . G5 . . .'], ['C', 'G5 . . E5 . . C5 .'],
-    ['Am', 'C5 . E5 . A5 . . .'], ['Em', 'G5 . F#5 . E5 . . .'], ['B7', 'D#5 . . F#5 . . A5 .'], ['B', 'B5 . . . . . - .'],
+// "Night Drive": the main cue (garage, the road, her radio). A minor, 116 bpm.
+const DRIVE = {
+  bpm: 116, bass: 'R.R.O.R.R.R.O.R.', bell: '0..1..2.3..1..2.', vol: 0.55,
+  intro: { bars: ['Am', 'Am', 'F', 'F'], layers: ['bass', 'pad', 'hat'] },
+  loop: [
+    { bars: ['Am', 'Am', 'F', 'F', 'Dm', 'Dm', 'Bb', 'E'], layers: ['bass', 'pad', 'bell', 'kick', 'snare', 'hat'] },
+    { bars: ['Am', 'Am', 'F', 'F', 'Dm', 'Dm', 'Bb', 'E'], layers: ['bass', 'pad', 'bell', 'kick', 'snare', 'hat', 'lead'], lead: [
+      'E5 . . . . . . . . . . . C5 . D5 .', 'E5 . . . . . . . A4 . . . . . . .', 'F5 . . . . . . . . . . . E5 . C5 .', 'A4 . . . . . . . . . . . - . . .',
+      'D5 . . . . . F5 . . . . . A5 . . .', 'G5 . . . . . F5 . . . . . E5 . . .', 'F5 . . . . . . . D5 . . . . . . .', 'E5 . . . . . . . G#5 . . . B5 . . .'] },
+    { bars: ['Am', 'Am', 'F', 'F', 'Am', 'Am', 'Bb', 'E'], layers: ['bass', 'pad', 'kick', 'hat'] },
   ],
-  chords: { // pad voicing (close, voice-led), bass root
-    Em: [['E3', 'G3', 'B3'], 'E2'], C: [['E3', 'G3', 'C4'], 'C2'], Am: [['E3', 'A3', 'C4'], 'A1'], B: [['D#3', 'F#3', 'B3'], 'B1'],
-    B7: [['D#3', 'A3', 'B3'], 'B1'], G: [['D3', 'G3', 'B3'], 'G1'], D: [['D3', 'F#3', 'A3'], 'D2'],
-  },
+};
+// "Bay Twenty": the title. E phrygian, slow, the bell like a music box in an empty garage. 92 bpm.
+const TITLE = {
+  bpm: 92, bass: 'R.O.R.O.R.O.R.O.', bell: '0..1..0.2..1..3.', vol: 0.62,
+  intro: { bars: ['Em', 'Em', 'Fm', 'Em'], layers: ['bass', 'pad'] },
+  loop: [
+    { bars: ['Em', 'Em', 'Fm', 'Em', 'C', 'D', 'Em', 'Em'], layers: ['bass', 'pad', 'bell', 'kick', 'hat'] },
+    { bars: ['Em', 'Em', 'Fm', 'Em', 'C', 'D', 'Em', 'Em'], layers: ['bass', 'pad', 'bell', 'kick', 'hat', 'snare', 'lead'], lead: [
+      'B4 . . . . . . . . . . . . . . .', 'G5 . . . . . . . F#5 . . . E5 . . .', 'F5 . . . . . . . . . . . E5 . . .', 'B4 . . . . . . . . . . . - . . .',
+      'C5 . . . . . . . E5 . . . G5 . . .', 'F#5 . . . . . . . . . . . A5 . . .', 'G5 . . . . . . . F#5 . . . . . . .', 'E5 . . . . . . . . . . . - . . .'] },
+  ],
 };
 
 // "Salvage" — original end-credits theme in A minor, 6/8.
@@ -70,6 +74,11 @@ export class Audio {
     const dl = this.ctx.createDelay(1.5); dl.delayTime.value = 0.45; const fb = this.ctx.createGain(); fb.gain.value = 0.34;
     const lp = this.ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2200;
     this.echoIn.connect(dl); dl.connect(lp); lp.connect(fb); fb.connect(dl); lp.connect(this.musicBus);
+    // a big plate: a convolver fed a decaying noise burst (generated, no samples)
+    this.verb = this.ctx.createConvolver(); const len = Math.floor(this.ctx.sampleRate * 2.6), ir = this.ctx.createBuffer(2, len, this.ctx.sampleRate);
+    for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2); }
+    this.verb.buffer = ir; this.verbIn = this.ctx.createGain(); this.verbIn.gain.value = 0.55; this.verbIn.connect(this.verb);
+    const vout = this.ctx.createGain(); vout.gain.value = 0.5; this.verb.connect(vout); vout.connect(this.musicBus);
     this.noiseBuf = this.ctx.createBuffer(1, this.ctx.sampleRate, this.ctx.sampleRate);
     const d = this.noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     this.applyVolume();
@@ -138,8 +147,9 @@ export class Audio {
     if (!this.ctx) { this.pendingTrack = name; return; }
     if (this.track === name) return;
     this.stopMusic(); this.track = name;
-    if (name === 'night') return this.playTheme(THEME);
-    const song = name === 'radio' ? SERENADE : name === 'credits' ? ROLL : null; if (!song) return;
+    if (name === 'night') return this.playScore(TITLE);
+    if (name === 'radio') return this.playScore(DRIVE);
+    const song = name === 'credits' ? ROLL : null; if (!song) return;
     const step = 60 / song.bpm; let bar = 0; let next = this.ctx.currentTime + 0.1;
     const dest = name === 'radio' ? this.radioFilter : this.musicBus;
     const schedule = () => {
@@ -166,38 +176,85 @@ export class Audio {
     schedule(); this.music = setInterval(schedule, 120);
     if (name === 'radio') this.static(0.4);
   }
-  playTheme(song) {
-    const step = 60 / song.bpm, dest = this.musicBus, ec = this.echoIn; let bar = 0, next = this.ctx.currentTime + 0.1;
-    const kick = t => { this.tone('triangle', 150, t, 0.14, 0.3, dest, { glide: 42, decay: 0.12 }); this.noise(t, 0.06, 0.05, dest, { freq: 200, q: 1, type: 'lowpass' }); };
-    const snare = t => this.noise(t, 0.16, 0.05, dest, { freq: 1700, q: 0.6, sweep: 900 });
-    const hat = (t, g) => this.noise(t, 0.035, g, dest, { freq: 8000, q: 0.8, type: 'highpass' });
+  // the synth score: see DRIVE / TITLE above
+  playScore(cue) {
+    const c = this.ctx, step = 60 / cue.bpm / 4, out = this.ctx.createGain(); out.gain.value = cue.vol; out.connect(this.musicBus);
+    // the reverb and echo sends go through the cue's own gains too, so stopping the cue silences everything it started
+    const V = c.createGain(), E = c.createGain(); V.connect(this.verbIn); E.connect(this.echoIn);
+    this.scoreOut = [out, V, E];
+    const F = n => NOTE(N(n));
+    const env = (g, t, a, peak, d, rel, end) => { g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + a); if (d) g.gain.setTargetAtTime(peak * 0.6, t + a, d); g.gain.setValueAtTime(g.gain.value, end); g.gain.setTargetAtTime(0, end, rel); };
+    // bass: saw + sine sub through a resonant low-pass that snaps shut on each note
+    const bass = (f, t, dur, open) => {
+      const o = c.createOscillator(), sub = c.createOscillator(), lp = c.createBiquadFilter(), g = c.createGain(), sg = c.createGain();
+      o.type = 'sawtooth'; o.frequency.value = f; sub.type = 'sine'; sub.frequency.value = f; sg.gain.value = 0.5;
+      lp.type = 'lowpass'; lp.Q.value = 7; lp.frequency.setValueAtTime(220 + 1400 * open, t); lp.frequency.setTargetAtTime(160, t + 0.01, 0.07);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.22, t + 0.004); g.gain.setTargetAtTime(0.0, t + dur * 0.8, 0.03);
+      o.connect(lp); sub.connect(sg); sg.connect(g); lp.connect(g); g.connect(out);
+      o.start(t); sub.start(t); o.stop(t + dur + 0.2); sub.stop(t + dur + 0.2);
+    };
+    // pad: a string machine, two detuned saws a note, slow swell, into the plate
+    const pad = (notes, t, dur) => {
+      const lp = c.createBiquadFilter(), g = c.createGain(); lp.type = 'lowpass'; lp.frequency.value = 1500; lp.Q.value = 0.5;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.05, t + 0.7); g.gain.setValueAtTime(0.05, t + dur - 0.1); g.gain.setTargetAtTime(0, t + dur - 0.1, 0.35);
+      lp.connect(g); g.connect(out); g.connect(V);
+      for (const n of notes) for (const det of [-9, 8]) { const o = c.createOscillator(); o.type = 'sawtooth'; o.frequency.value = F(n); o.detune.value = det; o.connect(lp); o.start(t); o.stop(t + dur + 1.6); }
+    };
+    // bell: two sines a little out of tune with each other, struck and ringing out
+    const bell = (f, t) => {
+      const g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.055, t + 0.003); g.gain.setTargetAtTime(0, t + 0.003, 0.32);
+      for (const [m, a] of [[1, 1], [2.01, 0.35], [3.99, 0.12]]) { const o = c.createOscillator(), og = c.createGain(); o.type = 'sine'; o.frequency.value = f * m; og.gain.value = a; o.connect(og); og.connect(g); o.start(t); o.stop(t + 1.6); }
+      g.connect(out); g.connect(V); g.connect(E);
+    };
+    // lead: synth brass, slow attack and a late vibrato, into the plate and the echo
+    const lead = (f, t, dur) => {
+      const o = c.createOscillator(), o2 = c.createOscillator(), lp = c.createBiquadFilter(), g = c.createGain(), lfo = c.createOscillator(), lg = c.createGain();
+      o.type = 'sawtooth'; o2.type = 'square'; o.frequency.value = f; o2.frequency.value = f; o2.detune.value = 6;
+      lfo.frequency.value = 5; lg.gain.setValueAtTime(0, t); lg.gain.linearRampToValueAtTime(f * 0.007, t + Math.min(0.6, dur * 0.6)); lfo.connect(lg); lg.connect(o.frequency); lg.connect(o2.frequency);
+      lp.type = 'lowpass'; lp.Q.value = 2; lp.frequency.setValueAtTime(600, t); lp.frequency.linearRampToValueAtTime(2600, t + 0.18); lp.frequency.setTargetAtTime(1500, t + 0.2, 0.4);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.06, t + 0.09); g.gain.setValueAtTime(0.06, t + dur * 0.92); g.gain.setTargetAtTime(0, t + dur * 0.92, 0.12);
+      o.connect(lp); o2.connect(lp); lp.connect(g); g.connect(out); g.connect(V); g.connect(E);
+      for (const x of [o, o2, lfo]) { x.start(t); x.stop(t + dur + 0.8); }
+    };
+    // drum machine
+    const kick = t => { const o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(130, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.12); g.gain.setValueAtTime(0.42, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.3); o.connect(g); g.connect(out); o.start(t); o.stop(t + 0.32); };
+    const snare = t => { this.noise(t, 0.2, 0.09, out, { freq: 1900, q: 0.7, sweep: 1100 }); this.noise(t, 0.2, 0.08, V, { freq: 2200, q: 0.5 }); this.tone('triangle', 190, t, 0.08, 0.08, out, { glide: 140, decay: 0.06 }); };
+    const hat = (t, a) => this.noise(t, 0.03, a, out, { freq: 9000, q: 0.7, type: 'highpass' });
+
+    let n = 0, next = c.currentTime + 0.12;
+    const order = () => { const L = cue.loop, intro = cue.intro.bars.length; if (n < intro) return [cue.intro, n];
+      let k = n - intro; for (let i = 0; ; i = (i + 1) % L.length) { if (k < L[i].bars.length) return [L[i], k]; k -= L[i].bars.length; } };
     const schedule = () => {
-      while (next < this.ctx.currentTime + 0.8) {
-        const n = bar < song.bars.length ? bar : song.intro + ((bar - song.intro) % (song.bars.length - song.intro));
-        const [ch, leadRow] = song.bars[n], [pad, root] = song.chords[ch], intro = n < song.intro, bSec = n >= song.intro + 8;
-        // bass: eighths, accented on 1 and the 'and' of 2, octave up on the off-beats
-        const acc = [0.2, 0.08, 0.12, 0.14, 0.17, 0.08, 0.12, 0.09];
-        for (let i = 0; i < 8; i++) this.tone('triangle', NOTE(N(root) + (i === 2 || i === 6 ? 12 : 0)), next + i * step, step * 0.9, acc[i], dest, { decay: 0.22 });
-        // pad: soft triads that swell in (not in the first two bars)
-        if (n >= 2) for (const p of pad) this.tone('triangle', NOTE(N(p) + 12), next, step * 8, intro ? 0.025 : 0.04, dest, { attack: 0.35 });
-        // arpeggio in the B section: chord tones climbing, echoed
-        if (bSec) { const ar = [0, 1, 2, 1, 0, 1, 2, 1]; for (let i = 0; i < 8; i++) this.tone('pulse25', NOTE(N(pad[ar[i]]) + 24), next + i * step, step * 0.8, 0.022, dest, { decay: 0.16, send: ec }); }
-        // lead
-        const row = leadRow.split(' ');
-        row.forEach((tok, i) => {
-          if (tok === '.' || tok === '-') return; let len = 1; while (row[i + len] === '.') len++;
-          this.tone('pulse25', NOTE(N(tok)), next + i * step, len * step * 0.96, 0.06, dest, { vib: 0.006, attack: 0.012, send: ec });
-        });
-        // kit: kick on 1 and 3, brushed snare on 2 and 4 once the tune is in, hats throughout
-        kick(next); if (!intro || n >= 2) kick(next + 4 * step);
-        if (!intro) { snare(next + 2 * step); snare(next + 6 * step); }
-        for (let i = 0; i < 8; i++) hat(next + i * step, i % 2 ? 0.012 : 0.022);
-        next += 8 * step; bar++;
+      while (next < c.currentTime + 0.9) {
+        const [sec, b] = order(), [root, voicing, tones] = CHORDS[sec.bars[b]], on = l => sec.layers.includes(l);
+        const open = 0.35 + 0.35 * Math.sin(n * 0.7);   // the bass filter breathes over the bars
+        for (let i = 0; i < 16; i++) {
+          const t = next + i * step, bc = cue.bass[i], bl = cue.bell[i];
+          if (on('bass') && bc !== '.') bass(F(root) * (bc === 'O' ? 2 : 1), t, step * 1.8, open);
+          if (on('bell') && bl !== '.') bell(F(tones[+bl]), t);
+          if (on('hat')) hat(t, i % 4 === 2 ? 0.03 : 0.012);
+          if (on('kick') && (i === 0 || i === 8 || (i === 10 && b % 2))) kick(t);
+          if (on('snare') && (i === 4 || i === 12)) snare(t);
+        }
+        // a new pad only when the chord changes; it holds across repeated bars
+        if (on('pad') && (b === 0 || sec.bars[b - 1] !== sec.bars[b])) { let len = 1; while (sec.bars[b + len] === sec.bars[b]) len++; pad(voicing, next, len * 16 * step); }
+        if (on('lead') && sec.lead) {
+          const row = sec.lead[b].split(' ');
+          row.forEach((tok, i) => { if (tok === '.' || tok === '-') return; let len = 1; while (row[i + len] === '.') len++; lead(F(tok), next + i * step, len * step); });
+        }
+        next += 16 * step; n++;
       }
     };
     schedule(); this.music = setInterval(schedule, 150);
   }
-  stopMusic() { if (this.music) clearInterval(this.music); this.music = null; this.track = null; }
+  stopMusic() {
+    if (this.music) clearInterval(this.music); this.music = null; this.track = null;
+    if (this.scoreOut) {
+      const nodes = this.scoreOut, t = this.ctx.currentTime; this.scoreOut = null;
+      for (const n of nodes) { n.gain.cancelScheduledValues(t); n.gain.setValueAtTime(n.gain.value, t); n.gain.linearRampToValueAtTime(0, t + 0.25); }
+      setTimeout(() => nodes.forEach(n => n.disconnect()), 400);
+    }
+  }
   static(dur = 0.3) { if (!this.ctx) return; this.noise(this.ctx.currentTime, dur, 0.12, this.sfxBus, { freq: 3000, q: 0.3 }); }
 
   // ---------- rain: a looping filtered-noise bed; muffled to a drum on the roof from inside the car ----------

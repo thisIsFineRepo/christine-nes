@@ -324,7 +324,15 @@ Start: chapter select, `#chapter8`, or the end card of Chapter 7. Scene: `src/sc
   - Interrupting a rebuild makes her shove you off before she attacks again.
   - The right way still works: wait for the charge and drop the bucket as she arrives.
 
-## Main theme "Bay Twenty" (revision)
+## Score (revision 2): Carpenter-style synth
+The old doo-wop radio tune and the chip title theme are gone. `src/engine/audio.js` now plays an original synth score in the manner of early-80s horror soundtracks. Everything is generated: no samples.
+- **Voices:** a pulsing octave bass through a resonant filter that breathes over the bars, string-machine pads (detuned saws), a syncopated bell ostinato (3-3-2), and synth-brass lead with late vibrato.
+- **Drums and space:** a drum machine and a generated plate reverb.
+- **"Night Drive"** (`DRIVE`, A minor, 116 bpm) is the main cue: the garage, the road, her radio. It plays everywhere the old radio tune did.
+- **"Bay Twenty"** (`TITLE`, E phrygian, 92 bpm) is the title.
+- Stopping a cue fades its reverb and echo sends too, so scene cuts are clean.
+
+## Main theme "Bay Twenty" (revision 1, replaced)
 The title music (`THEME` in `src/engine/audio.js`) replaces the old "Night Shift" drone. It's an original piece in E minor at 100 bpm.
 - Four bars of pulse alone, then an A section (i–VI–iv–V) and a B section, looping.
 - A lonely lead with delayed vibrato and a tape echo; soft triangle pads; an echoed arpeggio in the B section; an accented eighth-note bass; a light kit (kick, brushed snare, hats).
@@ -338,8 +346,8 @@ Start: chapter select, `#epilogue`, or Chapter 8's end card. Scene: `src/scenes/
 
 ## Phones and tablets
 On a touch screen the game uses standard mobile-game controls (`src/ui/touch.js`, which also lays out the page):
-- **Thumbstick (left):** put your thumb down anywhere on the left side and the stick appears under it. It's 8-way, and it follows a thumb that slides past the rim.
-- **Buttons (right):** a big see-through A, with B beside it and SELECT (hold to regenerate) above. A thumb on the gap between B and A presses both, and sliding between them works.
+- **Thumbstick (left):** put your thumb down anywhere on the left side and the stick appears under it. It's large, with a dead zone of a third of its ring. Straight directions get 60° and diagonals 30°, a held direction keeps an extra 10° so it doesn't flicker, and the base follows a thumb that slides well past the rim. Chevrons light up for the direction held.
+- **Buttons (right):** glass-style buttons, a big red A, with B beside it and SELECT (hold to regenerate) above. A thumb on the gap between B and A presses both, and sliding between them works.
 - **Corners:** a pause button (START) and, where the browser supports it (Android), full screen.
 - Tapping the picture is A, so dialogue can be tapped through.
 - **Portrait:** the picture across the top, the controls below it. **Landscape:** the picture as tall as the screen, with the controls over the sides.
