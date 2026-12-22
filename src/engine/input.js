@@ -28,6 +28,7 @@ export class Input {
     this.keys = this.load(); LABELS.keys = this.keys;
     this.down = new Set();
     this.tapped = new Set();   // keys pressed since the last poll: a tap shorter than a frame still counts
+    this.virtual = new Set(); this.vtapped = new Set();   // buttons held / tapped on the touch controller or by a click
     this.state = {}; this.prev = {};
     for (const b of BUTTONS) { this.state[b] = false; this.prev[b] = false; }
     this.devPressed = new Set();
@@ -48,8 +49,8 @@ export class Input {
   poll(gamepads = globalThis.navigator?.getGamepads?.() || []) {
     for (const b of BUTTONS) this.prev[b] = this.state[b];
     const s = {};
-    for (const b of BUTTONS) s[b] = this.keys[b].some(k => this.down.has(k) || this.tapped.has(k));
-    this.tapped.clear();
+    for (const b of BUTTONS) s[b] = this.keys[b].some(k => this.down.has(k) || this.tapped.has(k)) || this.virtual.has(b) || this.vtapped.has(b);
+    this.tapped.clear(); this.vtapped.clear();
     this.axis = { x: (s.right ? 1 : 0) - (s.left ? 1 : 0), y: (s.down ? 1 : 0) - (s.up ? 1 : 0) };
     for (const gp of gamepads) {
       if (!gp) continue;
@@ -75,6 +76,10 @@ export class Input {
     this.axis = { x: (forced.right ? 1 : 0) - (forced.left ? 1 : 0), y: (forced.down ? 1 : 0) - (forced.up ? 1 : 0) };
     this.state = forced;
   }
+  // on-screen controls: press/release a button by name (up, down, left, right, a, b, select, start)
+  vpress(b) { if (!this.virtual.has(b)) this.vtapped.add(b); this.virtual.add(b); LABELS.mode = 'pad'; }
+  vrelease(b) { this.virtual.delete(b); }
+  vtap(b) { this.vtapped.add(b); }
   lock(script) { this.script = script; }
   unlock() { this.script = null; }
   get locked() { return !!this.script; }

@@ -318,3 +318,6 @@ Start: chapter select, `#epilogue`, or Chapter 8's end card. Scene: `src/scenes/
 - **Goodbye.** Leigh, Dennis and Junkins say their last lines and walk off. A radio starts somewhere in the yard, through static. "Don't look back."
 - **The last image.** The block, close: the grille flexes twice, then one of her lamps glows from inside the metal. Black.
 - **Credits.** Original theme; based on the novel and the 1983 film; the characters as played by the film's cast; fan-project notice. Hold {A} to speed up, START to skip. After THE END, two pairs of lamps blink once in the dark. Finishing hides CONTINUE on the title.
+
+## Hosting
+Live at https://thisisfinerepo.github.io/christine-nes/ (GitHub Pages from `main`). Before every push run `node tools/stamp.mjs`: it versions each module (import map in `index.html`) and the assets (`window.BUILD`), so a browser never mixes cached old code with new. Touch devices get an on-screen controller (`src/ui/touch.js`); a click or tap on the picture is A.

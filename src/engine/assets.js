@@ -12,7 +12,7 @@ export class Assets {
     this.overrides = new Map(); // id -> HTMLImageElement/Canvas supplied by the inspector
   }
   async load(bust = false) {
-    const q = bust ? `?v=${Date.now()}` : '';
+    const q = bust ? `?v=${Date.now()}` : globalThis.BUILD ? `?v=${globalThis.BUILD}` : '';
     this.manifest = await (await fetch(`${this.root}manifest.json${q}`)).json();
     this.byId = new Map(this.manifest.assets.map(a => [a.id, a]));
     this.diagnostics = [];

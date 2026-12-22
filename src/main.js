@@ -1,4 +1,5 @@
 // CHRISTINE — boot, fixed-step loop, scene router, integer scaling, captures.
+import { attachTouch } from './ui/touch.js';
 import { Assets } from './engine/assets.js';
 import { Input } from './engine/input.js';
 import { Audio } from './engine/audio.js';
@@ -51,14 +52,19 @@ game.go = name => {
 };
 
 function fit() {
-  const k = Math.max(1, Math.floor(Math.min(innerWidth / W, (innerHeight - 8) / H)));
+  // keyboard: whole-number scaling. Touch: leave room for the on-screen controller (below in portrait, at the
+  // sides in landscape) and allow in-between sizes so a phone isn't stuck at 1x.
+  const touch = document.body.classList.contains('touch'), portrait = innerHeight > innerWidth;
+  const aw = touch && !portrait ? innerWidth - 340 : innerWidth, ah = touch && portrait ? innerHeight - 200 : innerHeight - 8;
+  let k = Math.min(aw / W, ah / H); k = touch && k < 2 ? Math.max(0.5, k) : Math.max(1, Math.floor(k));
   canvas.style.width = `${W * k}px`; canvas.style.height = `${H * k}px`;
-  document.body.dataset.scale = k;
+  document.body.dataset.scale = Math.round(k);
 }
 addEventListener('resize', fit); fit();
 addEventListener('keydown', e => { game.audio.unlock(); if (e.code === 'KeyF') document.body.classList.toggle('crt'); if (e.code === 'F9') { e.preventDefault(); game.assets.reload(); } }, true);
 addEventListener('pointerdown', () => game.audio.unlock());
 game.input.attach(window);
+attachTouch(game.input, canvas, () => { game.audio.unlock(); fit(); });
 
 // Screenshot capture → POST /capture (dev server) at native and integer scale.
 window.__christine = game;
