@@ -347,6 +347,7 @@ Start: chapter select, `#epilogue`, or Chapter 8's end card. Scene: `src/scenes/
 ## Phones and tablets
 On a touch screen the game uses standard mobile-game controls (`src/ui/touch.js`, which also lays out the page):
 - **Thumbstick (left):** put your thumb down anywhere on the left side and the stick appears under it. It's large, with a dead zone of a third of its ring. Straight directions get 60° and diagonals 30°, a held direction keeps an extra 10° so it doesn't flicker, and the base follows a thumb that slides well past the rim. Chevrons light up for the direction held.
+- **No zooming:** a quick second tap or a pinch never zooms the page (iPhone Safari ignores `user-scalable=no`, so touch.js blocks double-tap and pinch itself). If a page is already zoomed, even one Safari restored after a refresh, it snaps back to normal size on load.
 - **Buttons (right):** glass-style buttons, a big red A, with B beside it and SELECT (hold to regenerate) above. A thumb on the gap between B and A presses both, and sliding between them works.
 - **Corners:** a pause button (START) and, where the browser supports it (Android), full screen.
 - Tapping the picture is A, so dialogue can be tapped through.

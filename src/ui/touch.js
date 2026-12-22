@@ -10,6 +10,7 @@
 import { LABELS } from '../engine/input.js';
 
 const CSS = `
+  html.touch { touch-action: none; overscroll-behavior: none; }
   body.touch { position: fixed; inset: 0; overscroll-behavior: none; touch-action: none;
     -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
     background: radial-gradient(ellipse at 50% 100%, #1a0d10 0%, #08080c 55%, #030408 100%); }
@@ -81,7 +82,7 @@ export function attachTouch(input, canvas, onShow) {
 
   const show = () => {
     if (document.body.classList.contains('touch')) return;
-    document.body.classList.add('touch'); LABELS.mode = 'pad';
+    document.documentElement.classList.add('touch'); document.body.classList.add('touch'); LABELS.mode = 'pad';
     if (document.fullscreenEnabled) document.body.classList.add('can-full');
     onShow?.();
   };
@@ -170,6 +171,27 @@ export function attachTouch(input, canvas, onShow) {
   // the picture itself: a tap is A
   canvas.style.touchAction = 'none';
   canvas.addEventListener('pointerdown', e => { e.preventDefault(); input.vtap('a'); });
+
+  // no zooming: iPhone Safari ignores user-scalable=no, so a quick second tap would zoom the page in and the
+  // controls (which swallow pinches) then left no way back out. Block double-tap and pinch zoom outright…
+  const nozoom = e => { if (e.cancelable) e.preventDefault(); };
+  let lastEnd = 0;
+  document.addEventListener('touchend', e => {
+    const now = e.timeStamp; if (now - lastEnd < 350 && e.cancelable) e.preventDefault(); lastEnd = now;
+  }, { passive: false });
+  document.addEventListener('touchmove', e => { if (e.touches.length > 1 || (e.scale && e.scale !== 1)) nozoom(e); }, { passive: false });
+  for (const ev of ['gesturestart', 'gesturechange', 'gestureend', 'dblclick']) document.addEventListener(ev, nozoom, { passive: false });
+  // …and if the page is already zoomed (Safari even keeps it across a refresh), snap back to normal size:
+  // rewriting the viewport tag makes Safari re-apply initial-scale=1.
+  const meta = document.querySelector('meta[name=viewport]');
+  const unzoom = () => {
+    if (!meta || !window.visualViewport || visualViewport.scale <= 1.01) return;
+    const c = meta.content;
+    meta.content = 'width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover';
+    setTimeout(() => { meta.content = c; }, 60);
+  };
+  unzoom(); addEventListener('pageshow', unzoom); addEventListener('load', unzoom);
+  window.visualViewport?.addEventListener('resize', () => setTimeout(unzoom, 120));
 
   // a phone or tablet: switch on now (last, once everything above is wired up)
   if (matchMedia?.('(pointer: coarse)').matches) show();
